@@ -390,6 +390,15 @@ class GenerationsTacomaYarisTest extends TestCase
             }
         }
 
+        // Et la ligne Lexus CT de la 90915-YZZE1, documentee par Toyota
+        // Boshoku et reposee de meme (`Toyota90915Yzze1PreuvesBoshoku`,
+        // 01/12/2026), quand sa generation existe.
+        foreach (\App\Support\Toyota90915Yzze1PreuvesBoshoku::nouvelles() as $application) {
+            if (VehicleModel::where('slug', $application['model_slug'])->exists()) {
+                $attendues++;
+            }
+        }
+
         $this->assertSame([], $introuvables, 'Des compatibilites designent un modele qui n\'existe pas.');
         $this->assertSame($attendues, PartFitment::count(), 'Le compte en base ne correspond pas au fichier.');
     }

@@ -207,14 +207,24 @@ class FiltresHuileBoutiqueTest extends TestCase
         $this->semer();
 
         // La YZZA6 a quitte cette liste : le catalogue de correspondance lui a
-        // donne quatre lignes confirmees.
-        $vides = ['90915-YZZF2', '90915-YZZE1', '90915-YZZD1', '90915-YZZN2'];
+        // donne quatre lignes confirmees. La 90915-YZZE1 aussi (01/12/2026) :
+        // elle porte sa ligne Lexus CT documentee par Toyota Boshoku, et la
+        // commande ne selectionne que les pieces sans aucune compatibilite.
+        $vides = ['90915-YZZF2', '90915-YZZD1', '90915-YZZN2'];
 
         foreach ($vides as $sku) {
             $this->assertCount(0, Part::where('sku', $sku)->firstOrFail()->fitments);
         }
 
+        $yzze1Avant = Part::where('sku', '90915-YZZE1')->firstOrFail()->fitments()
+            ->orderBy('id')->get(['vehicle_model_id', 'engine_code', 'year_from', 'year_to', 'source', 'evidence_level'])->toArray();
+
         $this->artisan('catalog:backfill-fitments --force')->assertSuccessful();
+
+        // La 90915-YZZE1 porte sa ligne documentee : la commande n'y ajoute rien.
+        $this->assertSame($yzze1Avant, Part::where('sku', '90915-YZZE1')->firstOrFail()->fitments()
+            ->orderBy('id')->get(['vehicle_model_id', 'engine_code', 'year_from', 'year_to', 'source', 'evidence_level'])->toArray());
+        $this->assertNotEmpty($yzze1Avant);
 
         $remplies = 0;
 
@@ -255,8 +265,11 @@ class FiltresHuileBoutiqueTest extends TestCase
         // meme jour (migration 2026_11_26_180100) : 99 - 4 = 95. Plus les
         // 8 couples generation x moteur de la 90915-YZZD2 documentes par
         // Toyota Boshoku et reposes par `Toyota90915Yzzd2PreuvesBoshoku`
-        // (migration 2026_11_26_230000) : 95 + 8 = 103.
-        $this->assertCount(103, $lignes,
+        // (migration 2026_11_26_230000) : 95 + 8 = 103. Plus la ligne Lexus
+        // CT ZWA10 2ZR-FXE de la 90915-YZZE1, documentee par Toyota Boshoku et
+        // reposee par `Toyota90915Yzze1PreuvesBoshoku` (migration
+        // 2026_12_01_171500) : 103 + 1 = 104.
+        $this->assertCount(104, $lignes,
             'Des compatibilites ont ete perdues : un slug ne se resout plus.');
 
         foreach ($lignes as $ligne) {
@@ -1087,7 +1100,13 @@ class FiltresHuileBoutiqueTest extends TestCase
         // Boshoku », du « Confirme moteur », du « Documente » et du
         // « Probable » ; la 51010 n'a que du « Documente » et du
         // « Probable », index par code moteur compris.
-        $enAttente = ['90915-YZZF2', '90915-YZZE1', '90915-YZZD1', '90915-YZZN2', '90915-10001',
+        //
+        // La 90915-YZZE1 quitte la liste le 01/12/2026, mais pas pour
+        // recevoir des approximations : elle porte UNE ligne, la seule que
+        // Toyota Boshoku donne sous ce numero (Lexus CT ZWA10 2ZR-FXE), au
+        // niveau aftermarket_crossref, donc candidate. Ce qui est verifie
+        // juste apres, ligne comprise.
+        $enAttente = ['90915-YZZF2', '90915-YZZD1', '90915-YZZN2', '90915-10001',
             '90915-30002', '04152-51010'];
 
         foreach ($enAttente as $sku) {
@@ -1095,6 +1114,17 @@ class FiltresHuileBoutiqueTest extends TestCase
 
             $this->assertCount(0, $piece->fitments,
                 "{$sku} attend une verification moteur par moteur : aucune compatibilite ne doit y figurer.");
+        }
+
+        $yzze1 = Part::where('sku', '90915-YZZE1')->with('fitments.vehicleModel')->firstOrFail();
+        $this->assertCount(count(\App\Support\Toyota90915Yzze1PreuvesBoshoku::nouvelles()), $yzze1->fitments,
+            '90915-YZZE1 : seules les lignes documentees par Toyota Boshoku sont posees.');
+        foreach ($yzze1->fitments as $ligne) {
+            $this->assertSame('ct-zwa10', $ligne->vehicleModel->slug);
+            $this->assertSame('2ZR-FXE', $ligne->engine_code);
+            $this->assertSame(\App\Support\FitmentEvidence::AFTERMARKET_CROSSREF, $ligne->evidence_level);
+            $this->assertFalse(\App\Support\FitmentEvidence::isDocumented($ligne),
+                '90915-YZZE1 : aucune ligne confirmable.');
         }
     }
 

@@ -191,7 +191,14 @@ class FiltresHuileBoutiqueSeeder extends Seeder
         [
             "sku"           => "90915-YZZE1",
             "nom"           => "Filtre a huile visse 90915-YZZE1",
-            "description"   => "Visse, compact. Remplace par le 90915-YZZN2 sur certains catalogues de service.",
+            // Texte repris de `Toyota90915Yzze1PreuvesBoshoku::DESCRIPTION_APRES`
+            // (01/12/2026). L'ancien disait « Remplace par le 90915-YZZN2 sur
+            // certains catalogues de service » : aucune source consultee ne
+            // l'etablit (Toyota Boshoku donne seulement le meme 90915-TA001 en
+            // face des deux numeros). La seule application documentee sous ce
+            // numero (Lexus CT ZWA10 2ZR-FXE, candidate) est reposee a la fin
+            // de `run()` ; aucune n'est reprise d'un numero equivalent.
+            "description"   => \App\Support\Toyota90915Yzze1PreuvesBoshoku::DESCRIPTION_APRES,
             "compatibilites" => [
             ],
         ],
@@ -897,6 +904,12 @@ class FiltresHuileBoutiqueSeeder extends Seeder
         // Sans effet tant que les colonnes de preuve n'existent pas encore
         // (migrations anterieures qui appellent ce seeder).
         \App\Support\Toyota90915Yzzd2PreuvesBoshoku::run();
+
+        // Meme raison pour la 90915-YZZE1 : sa seule ligne documentee (Lexus
+        // CT ZWA10 2ZR-FXE, Toyota Boshoku, migration 2026_12_01_171500) vient
+        // d'etre effacee par le `fitments()->delete()` ; elle est reposee
+        // depuis sa seule definition.
+        \App\Support\Toyota90915Yzze1PreuvesBoshoku::run();
     }
 
     /**
