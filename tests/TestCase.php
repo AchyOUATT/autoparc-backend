@@ -25,6 +25,12 @@ abstract class TestCase extends BaseTestCase
     {
         parent::setUp();
 
+        // Domaine de fixture des tests : toléré comme un domaine historique
+        // (voir config/preuves.php). La production n'en tolère aucun autre que
+        // la liste fermée de FitmentEvidenceSource::LEGACY_UNCLASSIFIED ;
+        // OrigineDesPreuvesTest vide cette liste pour éprouver la vraie règle.
+        config(['preuves.domaines_historiques_supplementaires' => ['exemple.test']]);
+
         // Symfony's synthetic request defaults to en-US. Existing assertions
         // describe the French app; language tests override or remove this header.
         $this->withHeader('Accept-Language', 'fr');

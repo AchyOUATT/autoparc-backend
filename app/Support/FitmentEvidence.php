@@ -27,7 +27,9 @@ use Illuminate\Database\Eloquent\Builder;
  *     d'autorité réglementaire (NHTSA : TSB, MFR_COMMS, rappels, vPIC ; EPA,
  *     fueleconomy.gov ; autres registres et homologations), d'équipementier,
  *     de distributeur ou de base communautaire ne suffit jamais à elle seule,
- *     quel que soit le niveau déclaré ;
+ *     quel que soit le niveau déclaré ; un domaine NON CLASSÉ ne confirme pas
+ *     non plus, sauf les domaines historiques de la liste fermée
+ *     FitmentEvidenceSource::LEGACY_UNCLASSIFIED ;
  *  4. pour human_verified seulement : `verified_by_id` (compte du personnel
  *     qui a validé) ET `verified_on` (date) sont renseignés.
  *
@@ -125,11 +127,13 @@ final class FitmentEvidence
         $lignes = $model::query()
             ->where('vehicle_model_id', $vehicleModelId)
             ->whereIn('evidence_level', self::SUFFICIENT)
-            ->whereNotNull('evidence_sources')
             ->get(['id', 'evidence_sources']);
         foreach ($lignes as $ligne) {
             $urls = self::urls($ligne->evidence_sources);
-            if ($urls !== [] && FitmentEvidenceSource::confirmingUrls($urls) === []) {
+            // Liste vide ou sans URL http(s) (donnée héritée : tableau JSON
+            // non vide mais sans URL) : isDocumented() la refuse, la liste
+            // aussi.
+            if ($urls === [] || FitmentEvidenceSource::confirmingUrls($urls) === []) {
                 $ids[] = (int) $ligne->id;
             }
         }

@@ -24,10 +24,19 @@ namespace App\Support;
  * La capacité ne REMPLACE PAS le niveau de preuve (`evidence_level`), qui reste
  * la classification actuelle et reste exigé (voir FitmentEvidence) : elle
  * empêche seulement qu'une ligne soit confirmée quand AUCUN de ses documents
- * n'est capable de le faire. Un domaine absent de la table n'est pas classé :
- * il garde le comportement d'avant (le niveau déclaré fait foi), ce qui ne
- * change aucune ligne existante. Classer un domaine est une décision humaine
- * documentée, jamais une déduction.
+ * n'est capable de le faire.
+ *
+ * La capacité vient de l'ORIGINE seulement : la `nature` est renseignée à titre
+ * d'information et n'entre PAS encore dans la décision. Le garde-fou filtre
+ * donc des hôtes connus ; il n'établit pas que la page citée documente
+ * réellement le montage.
+ *
+ * Un domaine absent de la table n'est pas classé (`unclassified`) et ne
+ * confirme PAS, sauf s'il figure dans LEGACY_UNCLASSIFIED : liste FERMÉE des
+ * domaines non classés déjà présents en production le 10/12/2026 sur une ligne
+ * confirmée, tolérés pour ne faire basculer aucun verdict existant. Aucun
+ * domaine ne s'y ajoute sans décision humaine documentée ; classer un domaine
+ * (table DOMAINS) est la sortie normale.
  *
  * Règle de correspondance : l'hôte de l'URL est égal au domaine de l'entrée ou
  * en est un sous-domaine ; un préfixe de chemin, s'il est donné, affine la
@@ -89,6 +98,34 @@ final class FitmentEvidenceSource
 
     public const UNCLASSIFIED = 'unclassified';
 
+    /** Non classé mais historique : voir LEGACY_UNCLASSIFIED. */
+    public const LEGACY = 'legacy_unclassified';
+
+    /**
+     * Liste fermée des domaines NON CLASSÉS qui soutiennent, en production au
+     * 10/12/2026 (lecture seule), au moins une ligne `part_fitments` de niveau
+     * fort (manufacturer_official ou dealer_catalog) : les 38 lignes
+     * documentées. Reproductions tierces d'EPC et boutiques dont l'exploitant
+     * n'a pas été vérifié. Tolérés pour les lignes existantes ; une NOUVELLE
+     * source d'un autre domaine non classé ne confirme pas. L'hôte est
+     * comparé comme pour DOMAINS (égalité ou sous-domaine).
+     *
+     * Les 9 lignes dealer_catalog de 90915-YZZD1 (ids 510, 511, 518, 536 à 541)
+     * n'ont que ces domaines comme source ; les domaines qui n'apparaissent
+     * que sur des lignes aftermarket_crossref (direct.toyota-indus.com,
+     * image.systemit.cz) n'y figurent volontairement pas : ces lignes ne
+     * confirment de toute façon pas.
+     *
+     * @var list<string>
+     */
+    public const LEGACY_UNCLASSIFIED = [
+        'toyota-epc.aftermarketcatalog.com',
+        'toyodiy.com',
+        'toyotapartsdeal.com',
+        'lexuspartsnow.com',
+        'japan-parts.eu',
+    ];
+
     /** Capacité de chaque origine : une seule source de vérité. */
     public const CAPACITY_BY_ORIGIN = [
         self::ORIGIN_MANUFACTURER => self::CAN_PROVE,
@@ -141,6 +178,7 @@ final class FitmentEvidenceSource
         ['greenvehicleguide.gov.au', null, self::ORIGIN_REGULATOR, self::NATURE_FUEL_ECONOMY, 'Green Vehicle Guide (Australie)'],
         ['ecosticker.go.th', null, self::ORIGIN_REGULATOR, self::NATURE_FUEL_ECONOMY, 'ECO Sticker, OIE (Thaïlande)'],
         ['saso.gov.sa', null, self::ORIGIN_REGULATOR, self::NATURE_REGULATORY_DATA, 'SASO (Arabie saoudite)'],
+        ['infrastructure.gov.au', null, self::ORIGIN_REGULATOR, self::NATURE_REGULATORY_DATA, 'ROVER, Department of Infrastructure (Australie)'],
         ['miit-eidc.org.cn', null, self::ORIGIN_REGULATOR, self::NATURE_REGULATORY_DATA, 'MIIT EIDC (Chine)'],
         ['natis.gov.za', null, self::ORIGIN_REGULATOR, self::NATURE_REGISTRATION_DATA, 'eNaTIS (Afrique du Sud)'],
 
@@ -204,6 +242,12 @@ final class FitmentEvidenceSource
             }
         }
         if ($meilleure === null) {
+            foreach (self::legacyDomains() as $domaine) {
+                if ($host === $domaine || str_ends_with($host, '.'.$domaine)) {
+                    return ['host' => $host, 'origin' => null, 'nature' => null, 'publisher' => null, 'capacity' => self::LEGACY];
+                }
+            }
+
             return $vide;
         }
 
@@ -218,12 +262,26 @@ final class FitmentEvidenceSource
 
     /**
      * L'URL peut-elle porter une confirmation ? Oui pour un document capable
-     * de prouver, et pour un domaine non classé (comportement inchangé) ;
-     * non pour un indice ou un document réglementaire.
+     * de prouver et pour un domaine historique de la liste fermée ; non pour
+     * un indice, un document réglementaire et tout domaine non classé nouveau.
      */
     public static function canSupportConfirmation(string $url): bool
     {
-        return in_array(self::classify($url)['capacity'], [self::CAN_PROVE, self::UNCLASSIFIED], true);
+        return in_array(self::classify($url)['capacity'], [self::CAN_PROVE, self::LEGACY], true);
+    }
+
+    /**
+     * Domaines historiques tolérés : la liste fermée, plus les domaines que la
+     * configuration `preuves.domaines_historiques_supplementaires` ajoute
+     * (vide en production ; les tests y posent leur domaine de fixture).
+     *
+     * @return list<string>
+     */
+    private static function legacyDomains(): array
+    {
+        $extra = function_exists('config') ? (array) config('preuves.domaines_historiques_supplementaires', []) : [];
+
+        return array_merge(self::LEGACY_UNCLASSIFIED, array_map('strtolower', $extra));
     }
 
     /**

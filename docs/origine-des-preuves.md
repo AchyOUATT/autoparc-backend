@@ -11,11 +11,21 @@ ajouté ici classe le document cité (`evidence_sources`) sur trois axes, dans
 | Nature | `epc`, `parts_catalog`, `application_guide`, `product_sheet`, `technical_bulletin`, `recall`, `complaint`, `defect_investigation`, `vin_decoder`, `fuel_economy`, `type_approval`, `registration_data`, `emissions_monitoring`, `regulatory_data`, `encyclopedia` |
 | Capacité | `can_prove` (constructeur, concessionnaire), `supports_only` (équipementier, distributeur, communauté), `cannot_prove` (autorité), `unclassified` (domaine absent de la table) |
 
+## Portée : l'origine décide, la nature n'entre pas encore dans la décision
+
+La capacité est déduite de l'**origine** seulement. La `nature` (EPC, catalogue,
+bulletin, rappel…) est renseignée à titre d'information et ne participe pas au
+verdict. Le garde-fou **filtre donc des hôtes connus** : il n'établit pas que la
+page citée documente réellement le montage (une fiche constructeur peut ne pas
+lister de véhicules, un schéma peut ne pas séparer deux moteurs). Vérifier le
+contenu du document reste un travail humain, couvert par le niveau de preuve.
+
 ## Règle
 
 Une ligne n'est confirmable que si, EN PLUS des règles existantes (origine
 `declared`, niveau fort, URL, valideur et date pour `human_verified`), au moins
-une de ses URL a la capacité `can_prove` ou `unclassified`.
+une de ses URL a la capacité `can_prove`, ou vient d'un domaine de la liste fermée
+des domaines historiques (`FitmentEvidenceSource::LEGACY_UNCLASSIFIED`).
 
 - Une URL NHTSA (TSB, MFR_COMMS, rappels, plaintes, enquêtes, vPIC) ou EPA
   (`epa.gov`, `fueleconomy.gov`) ne confirme jamais, quel que soit le niveau
@@ -25,8 +35,22 @@ une de ses URL a la capacité `can_prove` ou `unclassified`.
 - Un équipementier, un distributeur ou une base communautaire, seuls, ne
   confirment pas non plus.
 - Un document réglementaire AJOUTÉ à une source constructeur n'enlève rien.
-- Un domaine non classé garde le comportement d'avant : le niveau déclaré fait
-  foi. Classer un domaine est une décision humaine, jamais une déduction.
+- Un domaine **non classé nouveau ne confirme pas** : verdict `candidate`
+  (`insufficient_evidence`), absent des listes confirmées, et refus en 422 à
+  l'écriture d'un niveau fort qui ne s'appuie que sur lui.
+- Exception : la **liste fermée des domaines historiques**, ceux qui soutiennent
+  en production (lecture seule, 10/12/2026) au moins une ligne de niveau fort :
+  `toyota-epc.aftermarketcatalog.com`, `toyodiy.com`, `toyotapartsdeal.com`,
+  `lexuspartsnow.com`, `japan-parts.eu`. Ils sont tolérés pour que les 103
+  verdicts confirmés actuels ne bougent pas, en lecture comme en écriture
+  (réédition d'une pièce existante). Aucun domaine ne s'y ajoute sans décision
+  humaine documentée ; la sortie normale est de classer le domaine dans
+  `FitmentEvidenceSource::DOMAINS` (ou de le retirer de la liste après
+  décision). `config/preuves.php` ne sert qu'aux fixtures de test et reste vide
+  en production.
+- Une ligne dont `evidence_sources` est un tableau non vide **sans aucune URL
+  http(s)** (donnée héritée) n'est pas documentée : le verdict, la liste
+  paginée et l'API la traitent de la même façon.
 - `aftermarket_crossref` et `unverified` restent candidats, comme avant.
 
 Le verdict (`PartCompatibilityAssessment::assess`) et le pré-filtre des listes
@@ -36,12 +60,13 @@ niveau fort dont aucune source ne peut confirmer (`App\Rules\PreuveCapableDeConf
 
 Aucune migration : rien n'est écrit en base, la règle est évaluée à la lecture.
 
-## Domaines volontairement non classés
+## Domaines historiques non classés
 
 Reproductions d'EPC par des tiers (`toyota-epc.aftermarketcatalog.com`,
 `toyodiy.com`, `japan-parts.eu`) et boutiques en ligne dont l'exploitant n'a
-pas été vérifié (`toyotapartsdeal.com`, `lexuspartsnow.com`,
-`direct.toyota-indus.com`, `image.systemit.cz`). Les 9 lignes `dealer_catalog`
-de 90915-YZZD1 (ids 510, 511, 518, 536 à 541 au 10/12/2026) ne reposent que
-sur ces domaines : les classer `supports_only` les ferait basculer en
-candidate. Ce choix est laissé à une décision explicite.
+pas été vérifié (`toyotapartsdeal.com`, `lexuspartsnow.com`). Les 9 lignes
+`dealer_catalog` de 90915-YZZD1 (ids 510, 511, 518, 536 à 541 au 10/12/2026) ne
+reposent que sur ces domaines. Les classer `supports_only` les ferait basculer
+en candidate : décision laissée à l'utilisateur, hors de cette PR.
+`direct.toyota-indus.com` et `image.systemit.cz` ne figurent pas dans la liste :
+ils ne soutiennent que des lignes `aftermarket_crossref`, qui ne confirment pas.

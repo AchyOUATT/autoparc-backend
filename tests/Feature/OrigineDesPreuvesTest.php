@@ -50,6 +50,8 @@ class OrigineDesPreuvesTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        // Aucune tolérance de fixture : on éprouve la vraie règle de production.
+        config(['preuves.domaines_historiques_supplementaires' => []]);
         $brand = Brand::create(['name' => 'Toyota origine', 'slug' => 'toyota-origine-preuves']);
         $this->model = VehicleModel::create([
             'brand_id' => $brand->id, 'name' => 'Sienna', 'generation' => 'XL30', 'slug' => 'sienna-xl30-origine',
@@ -120,17 +122,26 @@ class OrigineDesPreuvesTest extends TestCase
             $this->assertSame([$origine, $nature, $capacite], [$c['origin'], $c['nature'], $c['capacity']], $url);
         }
 
-        // Non classés : le niveau déclaré continue de faire foi.
-        foreach (['https://exemple.test/catalogue-constructeur', 'https://toyota-epc.aftermarketcatalog.com/vehicle/US/622430/info',
-            'https://www.toyodiy.com/parts/xref?s=90915-20003', 'pas une url'] as $url) {
+        // Domaines historiques de la liste fermée : tolérés, jamais classés.
+        foreach (['https://toyota-epc.aftermarketcatalog.com/vehicle/US/622430/info', 'https://www.toyodiy.com/parts/xref?s=90915-20003',
+            'https://www.toyotapartsdeal.com/oem-toyota-4runner-oil_filter.html', 'https://www.lexuspartsnow.com/oem-lexus-es330-oil_filter.html',
+            'https://japan-parts.eu/toyota/us/2006/camry-nap/x'] as $url) {
+            $c = FitmentEvidenceSource::classify($url);
+            $this->assertSame(['legacy_unclassified', null], [$c['capacity'], $c['origin']], $url);
+        }
+        // Tout autre domaine non classé : sans capacité.
+        foreach (['https://exemple.test/catalogue-constructeur', 'https://nouveau-catalogue-inconnu.example/fiche', 'pas une url'] as $url) {
             $this->assertSame('unclassified', FitmentEvidenceSource::classify($url)['capacity'], $url);
         }
+        $rover = FitmentEvidenceSource::classify('https://www.infrastructure.gov.au/infrastructure-transport-vehicles/vehicles/vehicle-design-regulation/vehicle-portals');
+        $this->assertSame(['regulator', 'regulatory_data', 'cannot_prove'], [$rover['origin'], $rover['nature'], $rover['capacity']]);
     }
 
     public function test_le_domaine_se_lit_sur_l_hote_reel(): void
     {
         // Un nom qui RESSEMBLE à un domaine classé n'en est pas un…
-        foreach (['https://nhtsa.gov.exemple.test/x', 'https://faux-nhtsa.gov/x', 'https://exemple.test/static.nhtsa.gov/odi/tsbs/a.pdf'] as $url) {
+        foreach (['https://nhtsa.gov.exemple.test/x', 'https://faux-nhtsa.gov/x', 'https://exemple.test/static.nhtsa.gov/odi/tsbs/a.pdf',
+            'https://toyodiy.com.exemple.test/x', 'https://faux-toyodiy.com/x'] as $url) {
             $this->assertSame('unclassified', FitmentEvidenceSource::classify($url)['capacity'], $url);
         }
         // …et l'hôte réel l'emporte sur un nom d'utilisateur trompeur, la
@@ -200,7 +211,7 @@ class OrigineDesPreuvesTest extends TestCase
             'constructeur seul' => [self::CONSTRUCTEUR],
             // Un document réglementaire en plus n'enlève rien.
             'constructeur et TSB NHTSA' => [self::REGLEMENTAIRES['TSB NHTSA'], self::CONSTRUCTEUR],
-            'domaine non classé' => ['https://exemple.test/catalogue-constructeur'],
+            'domaine historique seul (non classé)' => ['https://www.toyodiy.com/parts/xref?s=90915-20003'],
             // Jeux de sources réels de lignes confirmées en production (lus
             // en SELECT le 10/12/2026) : aucun ne doit basculer.
             'Sienna XL30, 04152-YZZA1' => [
@@ -223,6 +234,85 @@ class OrigineDesPreuvesTest extends TestCase
             }
         }
         $this->assertCount(count($cas) * 4, $this->liste());
+    }
+
+    public function test_un_domaine_inconnu_nouveau_ne_confirme_plus(): void
+    {
+        $inconnus = ['https://nouveau-catalogue-inconnu.example/fiche', 'https://exemple.test/catalogue-constructeur'];
+        foreach ($this->niveauxForts($inconnus) as $niveau => $preuve) {
+            $part = $this->part($preuve);
+            $resultat = $this->assess($part);
+            $this->assertSame(['candidate', 'insufficient_evidence', ['evidence']], [$resultat['status'], $resultat['reason'], $resultat['missing_criteria']], $niveau);
+            $this->assertFalse(FitmentEvidence::isDocumented($part->fitments->sole()), $niveau);
+        }
+        $this->assertSame([], $this->liste());
+
+        // Inconnu + domaine historique : la source historique suffit.
+        $this->assertSame('confirmed', $this->assess($this->part([
+            'evidence_level' => 'dealer_catalog',
+            'evidence_sources' => [$inconnus[0], 'https://toyota-epc.aftermarketcatalog.com/vehicle/US/284460/info'],
+        ]))['status']);
+
+        // API : refus d'un niveau fort qui ne s'appuie que sur un domaine inconnu.
+        Sanctum::actingAs(User::factory()->create(['role' => 'admin']));
+        $categorie = PartCategory::firstOrCreate(['slug' => 'filtre-huile'], ['name' => 'Filtre à huile']);
+        $corps = fn (array $ligne) => [
+            'name' => 'Filtre inconnu', 'part_category_id' => $categorie->id, 'type' => 'aftermarket',
+            'condition' => 'new', 'selling_price' => 1000,
+            'fitments' => [['vehicle_model_id' => $this->model->id] + $ligne],
+        ];
+        $this->postJson('/api/parts', $corps(['evidence_level' => 'dealer_catalog', 'evidence_sources' => [$inconnus[0]]]))
+            ->assertUnprocessable()->assertJsonValidationErrors('fitments.0.evidence_sources');
+        $this->postJson('/api/oem-numbers', ['number' => '04152-ORIG4', 'fitments' => [[
+            'vehicle_model_id' => $this->model->id, 'evidence_level' => 'manufacturer_epc', 'evidence_sources' => [$inconnus[0]],
+        ]]])->assertUnprocessable()->assertJsonValidationErrors('fitments.0.evidence_sources');
+        // Un domaine historique reste acceptable en écriture (réédition d'une pièce existante).
+        $this->postJson('/api/parts', $corps(['evidence_level' => 'dealer_catalog', 'evidence_sources' => ['https://www.toyodiy.com/parts/xref?s=90915-20003']]))
+            ->assertCreated();
+    }
+
+    public function test_le_registre_australien_rover_ne_confirme_pas(): void
+    {
+        $rover = 'https://www.infrastructure.gov.au/infrastructure-transport-vehicles/vehicles/vehicle-design-regulation/vehicle-portals';
+        foreach ($this->niveauxForts([$rover]) as $niveau => $preuve) {
+            $resultat = $this->assess($this->part($preuve));
+            $this->assertSame(['candidate', 'insufficient_evidence'], [$resultat['status'], $resultat['reason']], $niveau);
+        }
+        $this->assertSame([], $this->liste());
+        $this->assertNotEmpty($this->liste(['include_candidates' => 1]));
+
+        Sanctum::actingAs(User::factory()->create(['role' => 'admin']));
+        $categorie = PartCategory::firstOrCreate(['slug' => 'filtre-huile'], ['name' => 'Filtre à huile']);
+        $this->postJson('/api/parts', [
+            'name' => 'Filtre ROVER', 'part_category_id' => $categorie->id, 'type' => 'aftermarket',
+            'condition' => 'new', 'selling_price' => 1000,
+            'fitments' => [['vehicle_model_id' => $this->model->id, 'evidence_level' => 'manufacturer_official', 'evidence_sources' => [$rover]]],
+        ])->assertUnprocessable()->assertJsonValidationErrors('fitments.0.evidence_sources');
+    }
+
+    public function test_donnees_heritees_sans_url_http_verdict_liste_et_api_concordent(): void
+    {
+        // Tableau JSON non vide mais sans aucune URL http(s) : passe le
+        // pré-filtre SQL (tableau non vide) mais n'est pas documenté.
+        $heritages = [
+            'texte libre' => ['catalogue papier'],
+            'ftp' => ['ftp://exemple.test/catalogue'],
+            'objets' => [['url' => 'https://exemple.test/x']],
+        ];
+        foreach ($heritages as $cas => $sources) {
+            $part = $this->part(['evidence_level' => 'manufacturer_epc', 'evidence_sources' => $sources]);
+            $ligne = $part->fitments->sole();
+
+            $this->assertFalse(FitmentEvidence::isDocumented($ligne), $cas);
+            $this->assertSame('candidate', $this->assess($part)['status'], $cas);
+            $this->assertSame([(int) $ligne->id], FitmentEvidence::idsWithoutConfirmingSource(PartFitment::class, $this->model->id), $cas);
+            $this->assertSame([], $this->liste(), $cas);
+            $candidates = collect($this->liste(['include_candidates' => 1]))->keyBy('id');
+            $this->assertSame('candidate', $candidates[$part->id]['compatibility_assessment']['status'], $cas);
+            $this->assertFalse($candidates[$part->id]['fitments'][0]['evidence_documented'] ?? false, $cas);
+
+            $part->forceDelete();
+        }
     }
 
     public function test_aftermarket_crossref_reste_candidate(): void

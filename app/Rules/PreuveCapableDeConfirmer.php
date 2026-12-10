@@ -14,7 +14,8 @@ use Illuminate\Support\Arr;
  * (FitmentEvidence::SUFFICIENT), au moins une URL doit venir d'un document
  * capable de démontrer une compatibilité (FitmentEvidenceSource). Une liste
  * faite uniquement de documents réglementaires (NHTSA, EPA…), d'équipementiers,
- * de distributeurs ou de bases communautaires est refusée : enregistrée, elle
+ * de distributeurs, de bases communautaires ou de domaines non classés (hors
+ * liste fermée des domaines historiques) est refusée : enregistrée, elle
  * annoncerait un niveau que ses documents ne portent pas.
  *
  * Les autres niveaux (aftermarket_crossref, unverified, vide) ne sont pas
@@ -45,7 +46,7 @@ final class PreuveCapableDeConfirmer implements DataAwareRule, ValidationRule
 
         $fail("Aucune de ces sources ne peut démontrer une compatibilité au niveau « {$niveau} » : "
             .'un document réglementaire (NHTSA, EPA, homologation…), d’équipementier, de distributeur '
-            .'ou de base communautaire ne confirme jamais. Ajoutez la source du constructeur ou du '
+            .'ou de base communautaire ne confirme jamais, et un domaine non encore classé non plus. Ajoutez la source du constructeur ou du '
             .'concessionnaire, ou choisissez un niveau qui ne confirme pas.');
     }
 }
