@@ -90,6 +90,20 @@ final class PreuvesHistoriques
     }
 
     /**
+     * Empreinte d'une ligne enregistrée, rattachée à la référence donnée
+     * (celle de la pièce au moment de la lecture).
+     */
+    private static function empreinteAvecReference(PartFitment $fitment, ?string $sku): string
+    {
+        $valeurs = [];
+        foreach (self::CHAMPS as $champ) {
+            $valeurs[$champ] = $fitment->{$champ};
+        }
+
+        return self::empreinte($sku, $fitment->vehicleModel?->slug, $fitment->trim?->name, self::colonnes($valeurs));
+    }
+
+    /**
      * Empreinte d'une ligne reçue par l'API, rattachée à la référence donnée.
      *
      * @param  array<string, mixed>  $ligne
@@ -155,6 +169,65 @@ final class PreuvesHistoriques
         }
 
         return $renvoyees <= $enPlace;
+    }
+
+    /**
+     * Contrôle de l'exception sur les lignes FINALES (revue de Dot sur
+     * 1ef739b) : celles qui seront écrites, APRÈS conservation des champs omis
+     * (ConservationChassisFitment, ConservationRestrictionsFitment) et AVANT
+     * le remplacement des lignes, dans la même transaction que l'écriture.
+     *
+     * Le contrôle de validation (reeditionInchangee) lit le corps de la
+     * requête : quand l'éditeur omet les champs de preuve, il ne voit pas la
+     * preuve que la conservation recopiera ensuite. Ici, pour chaque empreinte
+     * historique, le nombre de lignes finales qui la portent est comparé au
+     * nombre de lignes enregistrées qui la portent encore, sur cette pièce :
+     *  - autant ou moins : réédition, admise (même si les clés sont omises) ;
+     *  - plus : doublon obtenu par conservation, refusé en 422.
+     * L'empreinte des lignes en place est calculée avec la référence ACTUELLE
+     * de la pièce, celle des lignes finales avec la référence qu'aura la pièce
+     * après la mise à jour : renommer la référence sort de l'exception.
+     *
+     * @param  iterable<PartFitment>  $existantes  lignes enregistrées, lues dans la transaction
+     * @param  array<int|string, mixed>  $finales  lignes finales, indexées par leur rang dans la requête
+     * @return array<string, string> erreurs, clé « fitments.<rang>.evidence_sources »
+     */
+    public static function doublonsApresConservation(iterable $existantes, array $finales, ?string $skuEnPlace, ?string $skuFinal): array
+    {
+        if (self::EMPREINTES === []) {
+            return [];
+        }
+
+        $enPlace = [];
+        foreach ($existantes as $existante) {
+            $existante->loadMissing(['vehicleModel', 'trim']);
+            $empreinte = self::empreinteAvecReference($existante, $skuEnPlace);
+            if (isset(self::EMPREINTES[$empreinte])) {
+                $enPlace[$empreinte] = ($enPlace[$empreinte] ?? 0) + 1;
+            }
+        }
+
+        $skuFinal = ($skuFinal === null || $skuFinal === '') ? $skuEnPlace : $skuFinal;
+        $erreurs = [];
+        $finalesHistoriques = [];
+        foreach ($finales as $rang => $finale) {
+            if (! is_array($finale)) {
+                continue;
+            }
+            $empreinte = self::empreinteRecue($finale, $skuFinal);
+            if (! isset(self::EMPREINTES[$empreinte])) {
+                continue;
+            }
+            $finalesHistoriques[$empreinte] = ($finalesHistoriques[$empreinte] ?? 0) + 1;
+            if ($finalesHistoriques[$empreinte] > ($enPlace[$empreinte] ?? 0)) {
+                $erreurs["fitments.{$rang}.evidence_sources"] = 'Cette ligne reprendrait, après conservation des champs omis, une preuve '
+                    .'historique identifiée : il y aurait plus de lignes portant cette preuve que de lignes historiques encore en place '
+                    .'sur la pièce. L’exception historique ne se multiplie pas ; ajoutez une source du constructeur ou du '
+                    .'concessionnaire, ou choisissez un niveau qui ne confirme pas.';
+            }
+        }
+
+        return $erreurs;
     }
 
     /** @param  array<string, mixed>  $colonnes  sortie de colonnes() */

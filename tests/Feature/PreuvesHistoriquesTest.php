@@ -337,4 +337,48 @@ class PreuvesHistoriquesTest extends TestCase
             $this->assertSame($verdicts[$piece['id']], $piece['compatibility_assessment']['status'], (string) $piece['id']);
         }
     }
+
+    // ── Revue de Dot sur 1ef739b : contrôle sur les lignes FINALES ─────
+
+    public function test_des_doublons_avec_les_champs_de_preuve_omis_ne_multiplient_pas_l_exception(): void
+    {
+        $part = $this->piece('90915-YZZD1', $this->camry, self::LIGNE_CAMRY);
+        Sanctum::actingAs(User::factory()->create(['role' => 'admin']));
+        // Éditeur qui ignore les clés de preuve : la conservation les recopie
+        // depuis la ligne en place, sur CHACUNE des deux lignes envoyées.
+        $sans = ['vehicle_model_id' => $this->camry->id, 'chassis_code' => 'VCV10', 'engine_code' => '3VZ-FE', 'year_from' => 1991, 'year_to' => 1993];
+
+        // Réédition normale avec les champs omis : admise, preuve conservée.
+        $this->putJson("/api/parts/{$part->id}", $this->corps($part, [$sans]))->assertOk();
+        $this->assertTrue(PreuvesHistoriques::conserve($part->fresh()->fitments->sole()));
+        $this->assertSame('confirmed', $this->verdict($part, $this->camry, 1992)['status']);
+        $avant = $part->fitments()->orderBy('id')->get()->map->getAttributes()->all();
+
+        // Deux lignes identiques sans les clés de preuve : 422 sur la seconde.
+        $this->putJson("/api/parts/{$part->id}", $this->corps($part, [$sans, $sans]))
+            ->assertUnprocessable()->assertJsonValidationErrors('fitments.1.evidence_sources')
+            ->assertJsonMissingValidationErrors('fitments.0.evidence_sources');
+
+        // Le refus laisse les lignes en place, à l'identique.
+        $this->assertSame($avant, $part->fitments()->orderBy('id')->get()->map->getAttributes()->all());
+        $this->assertSame('confirmed', $this->verdict($part, $this->camry, 1992)['status']);
+
+        // Même chose si une seule des deux lignes omet les clés de preuve.
+        $explicite = ['vehicle_model_id' => $this->camry->id] + self::LIGNE_CAMRY;
+        $this->putJson("/api/parts/{$part->id}", $this->corps($part, [$explicite, $sans]))
+            ->assertUnprocessable()->assertJsonValidationErrors('fitments.1.evidence_sources');
+        $this->assertSame($avant, $part->fitments()->orderBy('id')->get()->map->getAttributes()->all());
+    }
+
+    public function test_le_refus_apres_conservation_annule_aussi_la_modification_de_la_piece(): void
+    {
+        $part = $this->piece('90915-YZZD1', $this->camry, self::LIGNE_CAMRY);
+        Sanctum::actingAs(User::factory()->create(['role' => 'admin']));
+        $sans = ['vehicle_model_id' => $this->camry->id, 'chassis_code' => 'VCV10', 'engine_code' => '3VZ-FE', 'year_from' => 1991, 'year_to' => 1993];
+
+        $this->putJson("/api/parts/{$part->id}", ['name' => 'Nom modifié'] + $this->corps($part, [$sans, $sans]))
+            ->assertUnprocessable();
+        $this->assertSame($part->name, $part->fresh()->name);
+        $this->assertCount(1, $part->fresh()->fitments);
+    }
 }

@@ -185,6 +185,14 @@ class PartController extends Controller
         $data = $request->validated();
 
         DB::transaction(function () use ($part, $data) {
+            // Verrou sur la pièce : les lignes en place sont lues dans la même
+            // transaction que leur remplacement (état non périmé).
+            $skuEnPlace = Part::query()->whereKey($part->getKey())->lockForUpdate()->value('sku');
+            // Lignes en place, lues AVANT toute modification de la pièce : leur
+            // empreinte historique dépend de la référence actuelle.
+            $existantes = array_key_exists('fitments', $data)
+                ? $part->fitments()->with(['vehicleModel', 'trim'])->get()
+                : null;
             $part->update(collect($data)->except(['oem_numbers', 'fitments'])->all());
 
             if (array_key_exists('oem_numbers', $data)) {
@@ -196,17 +204,33 @@ class PartController extends Controller
             // chaque ligne qu'il y a laissee. Toute ligne conservee devient
             // une declaration, meme si elle avait ete fabriquee.
             if (array_key_exists('fitments', $data)) {
-                $existantes = $part->fitments()->get();
                 $conserves = ConservationChassisFitment::index($existantes);
                 $restrictions = ConservationRestrictionsFitment::index($existantes);
-                $part->fitments()->delete();
-                foreach ($data['fitments'] as $fitment) {
-                    $part->fitments()->create($this->declaree(
+                // Lignes FINALES : celles qui seront écrites, conservation des
+                // champs omis comprise. L'exception historique est contrôlée
+                // sur elles, avant le remplacement (revue de Dot sur 1ef739b).
+                $finales = [];
+                foreach ($data['fitments'] as $rang => $fitment) {
+                    $finales[$rang] = $this->declaree(
                         ConservationRestrictionsFitment::appliquer(
                             ConservationChassisFitment::appliquer($fitment, $conserves),
                             $restrictions,
                         ),
-                    ));
+                    );
+                }
+                $erreurs = \App\Support\PreuvesHistoriques::doublonsApresConservation(
+                    $existantes,
+                    $finales,
+                    $skuEnPlace,
+                    array_key_exists('sku', $data) ? $data['sku'] : $skuEnPlace,
+                );
+                if ($erreurs !== []) {
+                    throw ValidationException::withMessages($erreurs);
+                }
+
+                $part->fitments()->delete();
+                foreach ($finales as $finale) {
+                    $part->fitments()->create($finale);
                 }
             }
         });

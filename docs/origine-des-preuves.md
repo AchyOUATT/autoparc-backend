@@ -78,6 +78,20 @@ Le contrôle se fait avant le remplacement des lignes et exige :
 - au plus autant de lignes renvoyées que de lignes en place : des doublons ne
   multiplient pas l'exception.
 
+Ce contrôle de validation lit le **corps de la requête**. Quand l'éditeur omet
+les clés de preuve, il ne voit pas la preuve que `ConservationRestrictionsFitment`
+recopiera ensuite depuis la ligne en place. Un second contrôle porte donc sur
+les lignes **finales**, c'est-à-dire celles qui seront écrites, conservation
+comprise (`PreuvesHistoriques::doublonsApresConservation`, appelé par
+`PartController::update()`). Il a lieu dans la transaction d'écriture, après la
+conservation des champs et avant le remplacement des lignes ; la pièce est
+verrouillée (`lockForUpdate`) et ses lignes en place sont lues avant toute
+modification. Pour chaque empreinte historique, le nombre de lignes finales qui
+la portent est comparé au nombre de lignes enregistrées qui la portent encore :
+autant ou moins, la réédition est admise (même avec les clés omises) ; plus, la
+requête est refusée en 422 (`fitments.N.evidence_sources`) et la transaction est
+annulée, lignes et pièce inchangées.
+
 **Limite connue** : seule l'API contrôle cela. Les chemins d'écriture qui
 passent par la base sans validation (migrations de données, seeders,
 commandes artisan, SQL direct) peuvent recréer une ligne portant une
