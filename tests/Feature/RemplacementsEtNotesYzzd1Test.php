@@ -14,6 +14,7 @@ use App\Support\Toyota90915Yzzd1Import;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Tests\TestCase;
 
 class RemplacementsEtNotesYzzd1Test extends TestCase
@@ -76,11 +77,11 @@ class RemplacementsEtNotesYzzd1Test extends TestCase
     {
         $cas = [
             ['camry-xv10', '3VZ-FE', 'VCV10', 1992, null, null],
-            ['camry-xv10', '1MZ-FE', 'MCV10', 1993, 8, 'US'],
+            ['camry-xv10', '1MZ-FE', 'MCV10', 1993, 8, 'USA'],
             ['rx-xu30', '3MZ-FE', 'MCU33', 2004, null, null],
-            ['es-xv20', '1MZ-FE', 'MCV20', 1998, null, 'US'],
+            ['es-xv20', '1MZ-FE', 'MCV20', 1998, null, 'USA'],
             ['es-xv30', '1MZ-FE', 'MCV30', 2002, null, null],
-            ['es-xv30', '3MZ-FE', 'MCV31', 2005, null, 'AU'],
+            ['es-xv30', '3MZ-FE', 'MCV31', 2005, null, 'AUS'],
             ['gs-s160', '2JZ-GE', 'JZS160', 2004, null, null],
             ['gs-s160', '2JZ-GE', 'JZS160', 2005, 1, null],
             ['is-xe10', '2JZ-GE', 'JCE10', 2004, null, null],
@@ -92,7 +93,7 @@ class RemplacementsEtNotesYzzd1Test extends TestCase
             $commun = array_filter([
                 'vehicle_model_id' => $modele->id, 'year' => $annee,
                 'engine_code' => $moteur, 'chassis_code' => $chassis,
-                'manufacturing_month' => $mois, 'market_code' => $marche, 'per_page' => 1,
+                'manufacturing_month' => $mois, 'specification_market' => $marche, 'per_page' => 1,
             ], fn ($valeur) => $valeur !== null);
             foreach ([0, 1] as $candidats) {
                 foreach ([1, 2] as $page) {
@@ -126,7 +127,7 @@ class RemplacementsEtNotesYzzd1Test extends TestCase
         $migration = $this->migration();
         $avant = $this->lignes();
         $historique = $this->filtre->fitments->filter(fn ($ligne) => PreuvesHistoriques::conserve($ligne))->pluck('id')->sort()->values()->all();
-        $this->assertNotEmpty($historique);
+        $this->assertCount(9, $historique);
         $verdicts = $this->compatibilites();
         $this->assertContains([$this->filtre->id, 'confirmed'], $verdicts['camry-xv10-3VZ-FE-1992'][0][1]['pieces']);
         $oemFitments = DB::table('oem_number_fitments')->orderBy('id')->get()->all();
@@ -181,5 +182,27 @@ class RemplacementsEtNotesYzzd1Test extends TestCase
         $this->assertSame(2, $annulation['relations_ecrites']);
         $this->assertSame('Note modifiée avant migration.', $ligne->fresh()->notes);
         $this->assertSame('Note modifiée après migration.', $autre->fresh()->notes);
+    }
+
+    public function test_up_journalise_le_rapport_si_la_piece_et_une_relation_sont_ignorees(): void
+    {
+        DB::table('parts')->where('id', $this->filtre->id)->update(['deleted_at' => now()]);
+        $relation = $this->relation('90915-20001');
+        DB::table('oem_number_relations')->where('id', $relation->id)
+            ->update(['source_note' => 'Correction extérieure préservée.']);
+        Log::spy();
+
+        $this->migration()->up();
+
+        Log::shouldHaveReceived('log')->once()->withArgs(fn ($niveau, $message, $rapport) =>
+            $niveau === 'warning'
+            && $message === 'Migration YZZD1 : notes et remplacements OEM.'
+            && $rapport['sens'] === 'up'
+            && $rapport['lignes_ecrites'] === 0
+            && $rapport['lignes_ignorees'] === ['90915-YZZD1 (pièce absente)']
+            && $rapport['relations_ecrites'] === 1
+            && count($rapport['relations_ignorees']) === 1
+        );
+        $this->assertSame('Correction extérieure préservée.', $this->relation('90915-20001')->source_note);
     }
 }
