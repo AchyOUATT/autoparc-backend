@@ -56,6 +56,11 @@ class PartCompatibilityAssessment
         $modelId = (int) $criteria['vehicle_model_id'];
         $dropPart = $this->restrictions->idsToDrop(PartFitment::class, $modelId, $criteria, 'not_confirmed');
         $dropOem = $this->restrictions->idsToDrop(OemNumberFitment::class, $modelId, $criteria, 'not_confirmed');
+        // Preuve dont aucun document ne peut démontrer une compatibilité
+        // (autorité réglementaire, équipementier, distributeur…) : jugée en
+        // PHP par FitmentEvidenceSource, écartée ici par identifiant.
+        $dropPart = array_merge($dropPart, FitmentEvidence::idsWithoutConfirmingSource(PartFitment::class, $modelId));
+        $dropOem = array_merge($dropOem, FitmentEvidence::idsWithoutConfirmingSource(OemNumberFitment::class, $modelId));
 
         $apply = function (Builder $fitment) use ($criteria, $engineCode): void {
             $fitment->where('vehicle_model_id', $criteria['vehicle_model_id']);
