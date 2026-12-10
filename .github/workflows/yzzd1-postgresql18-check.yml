@@ -1,0 +1,48 @@
+name: Validation YZZD1 PostgreSQL 18
+on:
+  push:
+    branches: ['test/yzzd1-postgresql18-c4555bf']
+permissions:
+  contents: read
+jobs:
+  yzzd1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: autoparc_test
+          POSTGRES_USER: autoparc_test
+          POSTGRES_PASSWORD: local_ci_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U autoparc_test -d autoparc_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 15
+    env:
+      APP_ENV: testing
+      DB_CONNECTION: pgsql
+      DB_HOST: 127.0.0.1
+      DB_PORT: '5432'
+      DB_DATABASE: autoparc_test
+      DB_USERNAME: autoparc_test
+      DB_PASSWORD: local_ci_only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_pgsql, pgsql, pdo_sqlite, sqlite3, mbstring, bcmath, gd
+      - run: cp .env.example .env
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: php artisan key:generate
+      - name: Vérifier le vrai moteur de la base de test
+        run: |
+          php -r '$pdo = new PDO("pgsql:host=127.0.0.1;port=5432;dbname=autoparc_test", "autoparc_test", "local_ci_only"); echo $pdo->query("SELECT version()")->fetchColumn(), PHP_EOL;'
+      - name: Tests YZZD1 et garde-fou historique
+        run: php artisan test --filter='RemplacementsEtNotesYzzd1Test|PreuvesHistoriquesTest'
