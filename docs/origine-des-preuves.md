@@ -129,10 +129,13 @@ rattachée aux preuves, pas à un domaine :
 
 **L'exception n'est pas une validation de leur contenu.** Elle fige l'état
 existant le temps d'une décision ; la qualification de ces lignes (borne de la
-GS S160, remplacement 90915-20001/20003 → 90915-YZZD1 attesté par des
-catalogues de distribution et non par la fiche officielle Toyota) est
-discutée sur la PR #58. Remplacer une de leurs URL, par exemple `/info` par
-`/g/15601`, fait perdre l'exception à la ligne : la nouvelle preuve est alors
+GS S160, remplacement 90915-20001/20003 → 90915-YZZD1) est
+discutée sur la PR #58. La [fiche officielle Toyota 90915-YZZD1](https://autoparts.toyota.com/products/product/filter-oil-90915yzzd1)
+liste `90915-20001`, `90915-20003` et `90915-03002` parmi les « Previous
+Version(s) » de `90915-YZZD1` : c'est une preuve de remplacement de référence,
+et non une preuve de compatibilité exacte pour les neuf lignes. Remplacer une
+de leurs URL, par exemple `/info` par `/g/15601`, fait perdre l'exception à la
+ligne : la nouvelle preuve est alors
 jugée comme toute preuve nouvelle. La liste ne s'allonge pas ; on en retire
 une empreinte quand la ligne est requalifiée.
 
