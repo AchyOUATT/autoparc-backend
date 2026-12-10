@@ -7,9 +7,9 @@ ajouté ici classe le document cité (`evidence_sources`) sur trois axes, dans
 
 | Axe | Valeurs |
 |---|---|
-| Origine | `manufacturer` (constructeur), `dealer` (concessionnaire), `supplier` (équipementier), `regulator` (autorité ou portail public), `community` (base communautaire), `distributor` (revendeur) |
+| Origine | `manufacturer` (constructeur), `dealer` (concessionnaire), `supplier` (équipementier), `regulator` (autorité ou portail public), `community` (base communautaire), `distributor` (revendeur), `third_party_epc` (reproduction d'un EPC par un tiers) |
 | Nature | `epc`, `parts_catalog`, `application_guide`, `product_sheet`, `technical_bulletin`, `recall`, `complaint`, `defect_investigation`, `vin_decoder`, `fuel_economy`, `type_approval`, `registration_data`, `emissions_monitoring`, `regulatory_data`, `encyclopedia` |
-| Capacité | `can_prove` (constructeur, concessionnaire), `supports_only` (équipementier, distributeur, communauté), `cannot_prove` (autorité), `unclassified` (domaine absent de la table) |
+| Capacité | `can_prove` (constructeur, concessionnaire), `supports_only` (équipementier, distributeur, communauté, reproduction tierce d'EPC), `cannot_prove` (autorité), `unclassified` (domaine absent de la table) |
 
 ## Portée : l'origine décide, la nature n'entre pas encore dans la décision
 
@@ -24,8 +24,8 @@ contenu du document reste un travail humain, couvert par le niveau de preuve.
 
 Une ligne n'est confirmable que si, EN PLUS des règles existantes (origine
 `declared`, niveau fort, URL, valideur et date pour `human_verified`), au moins
-une de ses URL a la capacité `can_prove`, ou vient d'un domaine de la liste fermée
-des domaines historiques (`FitmentEvidenceSource::LEGACY_UNCLASSIFIED`).
+une de ses URL a la capacité `can_prove`, ou si la ligne est une **preuve
+historique identifiée** (voir plus bas), inchangée.
 
 - Une URL NHTSA (TSB, MFR_COMMS, rappels, plaintes, enquêtes, vPIC) ou EPA
   (`epa.gov`, `fueleconomy.gov`) ne confirme jamais, quel que soit le niveau
@@ -34,20 +34,17 @@ des domaines historiques (`FitmentEvidenceSource::LEGACY_UNCLASSIFIED`).
   SASO, ECO Sticker, MIIT, eNaTIS, Green Vehicle Guide).
 - Un équipementier, un distributeur ou une base communautaire, seuls, ne
   confirment pas non plus.
+- Une **reproduction tierce d'EPC** (`toyota-epc.aftermarketcatalog.com`,
+  `toyodiy.com`, `japan-parts.eu`) est un **appui** (`supports_only`) : elle
+  reprend le contenu du constructeur sans en émaner et ne suffit pas à une
+  confirmation nouvelle.
+- Un **catalogue de concessionnaire identifié** (domaine classé `dealer`)
+  peut confirmer, à condition que sa page établisse le montage exact : le
+  garde-fou contrôle l'hôte, le contenu reste vérifié par la personne qui
+  déclare le niveau.
 - Un document réglementaire AJOUTÉ à une source constructeur n'enlève rien.
-- Un domaine **non classé nouveau ne confirme pas** : verdict `candidate`
-  (`insufficient_evidence`), absent des listes confirmées, et refus en 422 à
-  l'écriture d'un niveau fort qui ne s'appuie que sur lui.
-- Exception : la **liste fermée des domaines historiques**, ceux qui soutiennent
-  en production (lecture seule, 10/12/2026) au moins une ligne de niveau fort :
-  `toyota-epc.aftermarketcatalog.com`, `toyodiy.com`, `toyotapartsdeal.com`,
-  `lexuspartsnow.com`, `japan-parts.eu`. Ils sont tolérés pour que les 103
-  verdicts confirmés actuels ne bougent pas, en lecture comme en écriture
-  (réédition d'une pièce existante). Aucun domaine ne s'y ajoute sans décision
-  humaine documentée ; la sortie normale est de classer le domaine dans
-  `FitmentEvidenceSource::DOMAINS` (ou de le retirer de la liste après
-  décision). `config/preuves.php` ne sert qu'aux fixtures de test et reste vide
-  en production.
+- Un domaine **non classé ne confirme pas** : verdict `candidate`
+  (`insufficient_evidence`), absent des listes confirmées.
 - Une ligne dont `evidence_sources` est un tableau non vide **sans aucune URL
   http(s)** (donnée héritée) n'est pas documentée : le verdict, la liste
   paginée et l'API la traitent de la même façon.
@@ -55,18 +52,58 @@ des domaines historiques (`FitmentEvidenceSource::LEGACY_UNCLASSIFIED`).
 
 Le verdict (`PartCompatibilityAssessment::assess`) et le pré-filtre des listes
 confirmées (`constrainConfirmed`, avant la pagination) appliquent la même
-règle. L'API refuse en écriture (422 sur `fitments.N.evidence_sources`) un
-niveau fort dont aucune source ne peut confirmer (`App\Rules\PreuveCapableDeConfirmer`).
+règle, exception historique comprise.
+
+### Écriture : 422, pas de rétrogradation silencieuse
+
+L'API (`App\Rules\PreuveCapableDeConfirmer`, sur `POST`/`PUT /api/parts` et
+`POST /api/oem-numbers`) refuse en 422 (`fitments.N.evidence_sources`) une
+ligne qui demande explicitement un niveau fort sans aucune source capable de
+confirmer. Le serveur ne baisse jamais le niveau de lui-même : l'appelant
+choisit un niveau qui reste candidat (`aftermarket_crossref`, `unverified`) ou
+apporte une source constructeur ou concessionnaire.
+
+Seule exception en écriture : un `PUT /api/parts/{id}` qui renvoie **à
+l'identique** une preuve historique identifiée (le PUT supprime et recrée les
+lignes ; un éditeur qui omet les clés de preuve les voit conservées, voir
+`ConservationRestrictionsFitment`).
 
 Aucune migration : rien n'est écrit en base, la règle est évaluée à la lecture.
 
-## Domaines historiques non classés
+## Preuves historiques identifiées (`App\Support\PreuvesHistoriques`)
 
-Reproductions d'EPC par des tiers (`toyota-epc.aftermarketcatalog.com`,
-`toyodiy.com`, `japan-parts.eu`) et boutiques en ligne dont l'exploitant n'a
-pas été vérifié (`toyotapartsdeal.com`, `lexuspartsnow.com`). Les 9 lignes
-`dealer_catalog` de 90915-YZZD1 (ids 510, 511, 518, 536 à 541 au 10/12/2026) ne
-reposent que sur ces domaines. Les classer `supports_only` les ferait basculer
-en candidate : décision laissée à l'utilisateur, hors de cette PR.
-`direct.toyota-indus.com` et `image.systemit.cz` ne figurent pas dans la liste :
-ils ne soutiennent que des lignes `aftermarket_crossref`, qui ne confirment pas.
+Au 10/12/2026 (SELECT en production), 38 lignes `part_fitments` de niveau fort
+sont documentées. 29 ont une source constructeur. Les **9 lignes
+`dealer_catalog` de 90915-YZZD1** (Camry XV10 VCV10 et MCV10, ES XV20, ES XV30
+MCV30 et MCV31, GS S160, IS XE10, RX XU10, RX XU30 « RX 330 ») ne reposent que
+sur des reproductions tierces d'EPC et des boutiques non vérifiées
+(`toyotapartsdeal.com`, `lexuspartsnow.com`).
+
+Pour que les 103 verdicts confirmés actuels ne bougent pas sans décision, ces
+**lignes-là, avec ces preuves-là**, restent confirmables. L'exception est
+rattachée aux preuves, pas à un domaine :
+
+- chaque ligne est identifiée par l'empreinte SHA-256 de son contenu : pièce
+  (référence), modèle (slug), finition (nom), motorisation et transmission,
+  codes moteur et châssis, restriction châssis, marchés, années et mois,
+  niveau, et **liste exacte des URL, dans l'ordre**. Ni identifiant de base, ni
+  email, ni migration ; les notes n'y entrent pas ;
+- une **réédition à l'identique** (même contenu, ligne recréée par un PUT)
+  garde l'exception ;
+- **toute nouvelle ligne** (autre pièce, autre modèle, autres bornes) et
+  **toute preuve modifiée**, même sur le même domaine (URL remplacée, ajoutée,
+  retirée ou réordonnée ; niveau, bornes, mois, châssis, moteur, marché
+  changés), en sort : elle doit apporter une source capable de prouver, sinon
+  elle est candidate et l'API la refuse au niveau fort.
+
+**L'exception n'est pas une validation de leur contenu.** Elle fige l'état
+existant le temps d'une décision ; la qualification de ces lignes (borne de la
+GS S160, remplacement 90915-20001/20003 → 90915-YZZD1 attesté par des
+catalogues de distribution et non par la fiche officielle Toyota) est
+discutée sur la PR #58. Remplacer une de leurs URL, par exemple `/info` par
+`/g/15601`, fait perdre l'exception à la ligne : la nouvelle preuve est alors
+jugée comme toute preuve nouvelle. La liste ne s'allonge pas ; on en retire
+une empreinte quand la ligne est requalifiée.
+
+`config/preuves.php` ne sert qu'aux fixtures de test et reste vide en
+production.

@@ -32,11 +32,11 @@ namespace App\Support;
  * réellement le montage.
  *
  * Un domaine absent de la table n'est pas classé (`unclassified`) et ne
- * confirme PAS, sauf s'il figure dans LEGACY_UNCLASSIFIED : liste FERMÉE des
- * domaines non classés déjà présents en production le 10/12/2026 sur une ligne
- * confirmée, tolérés pour ne faire basculer aucun verdict existant. Aucun
- * domaine ne s'y ajoute sans décision humaine documentée ; classer un domaine
- * (table DOMAINS) est la sortie normale.
+ * confirme PAS. Les lignes existantes dont aucune source n'est capable de
+ * prouver ne sont conservées que par PreuvesHistoriques : une exception
+ * attachée à des PREUVES IDENTIFIÉES (empreinte de la ligne entière), pas à un
+ * domaine. Classer un domaine est une décision humaine documentée, jamais une
+ * déduction.
  *
  * Règle de correspondance : l'hôte de l'URL est égal au domaine de l'entrée ou
  * en est un sous-domaine ; un préfixe de chemin, s'il est donné, affine la
@@ -57,6 +57,8 @@ final class FitmentEvidenceSource
     public const ORIGIN_COMMUNITY = 'community';          // base communautaire
 
     public const ORIGIN_DISTRIBUTOR = 'distributor';      // revendeur, boutique
+
+    public const ORIGIN_THIRD_PARTY_EPC = 'third_party_epc'; // reproduction d'un EPC par un tiers
 
     // ── Nature ───────────────────────────────────────────────────────────
     public const NATURE_EPC = 'epc';
@@ -98,34 +100,6 @@ final class FitmentEvidenceSource
 
     public const UNCLASSIFIED = 'unclassified';
 
-    /** Non classé mais historique : voir LEGACY_UNCLASSIFIED. */
-    public const LEGACY = 'legacy_unclassified';
-
-    /**
-     * Liste fermée des domaines NON CLASSÉS qui soutiennent, en production au
-     * 10/12/2026 (lecture seule), au moins une ligne `part_fitments` de niveau
-     * fort (manufacturer_official ou dealer_catalog) : les 38 lignes
-     * documentées. Reproductions tierces d'EPC et boutiques dont l'exploitant
-     * n'a pas été vérifié. Tolérés pour les lignes existantes ; une NOUVELLE
-     * source d'un autre domaine non classé ne confirme pas. L'hôte est
-     * comparé comme pour DOMAINS (égalité ou sous-domaine).
-     *
-     * Les 9 lignes dealer_catalog de 90915-YZZD1 (ids 510, 511, 518, 536 à 541)
-     * n'ont que ces domaines comme source ; les domaines qui n'apparaissent
-     * que sur des lignes aftermarket_crossref (direct.toyota-indus.com,
-     * image.systemit.cz) n'y figurent volontairement pas : ces lignes ne
-     * confirment de toute façon pas.
-     *
-     * @var list<string>
-     */
-    public const LEGACY_UNCLASSIFIED = [
-        'toyota-epc.aftermarketcatalog.com',
-        'toyodiy.com',
-        'toyotapartsdeal.com',
-        'lexuspartsnow.com',
-        'japan-parts.eu',
-    ];
-
     /** Capacité de chaque origine : une seule source de vérité. */
     public const CAPACITY_BY_ORIGIN = [
         self::ORIGIN_MANUFACTURER => self::CAN_PROVE,
@@ -133,6 +107,10 @@ final class FitmentEvidenceSource
         self::ORIGIN_SUPPLIER => self::SUPPORTS_ONLY,
         self::ORIGIN_DISTRIBUTOR => self::SUPPORTS_ONLY,
         self::ORIGIN_COMMUNITY => self::SUPPORTS_ONLY,
+        // Une reproduction tierce d'EPC reprend le contenu du constructeur
+        // mais n'en émane pas : appui, jamais suffisante seule pour une
+        // confirmation nouvelle (avis Dot, PR #58).
+        self::ORIGIN_THIRD_PARTY_EPC => self::SUPPORTS_ONLY,
         self::ORIGIN_REGULATOR => self::CANNOT_PROVE,
     ];
 
@@ -141,11 +119,11 @@ final class FitmentEvidenceSource
      * nature, éditeur]. Chaque entrée correspond à un site relu ; ne pas en
      * ajouter par analogie de nom.
      *
-     * Volontairement NON classés (le niveau déclaré continue de faire foi) :
-     * les reproductions d'EPC par des tiers (toyota-epc.aftermarketcatalog.com,
-     * toyodiy.com, japan-parts.eu) et les boutiques en ligne dont
-     * l'exploitant (concessionnaire ou non) n'a pas été vérifié
-     * (toyotapartsdeal.com, lexuspartsnow.com, toyotapartsnow.com…).
+     * Volontairement NON classées (et donc sans capacité) : les boutiques en
+     * ligne dont l'exploitant (concessionnaire ou non) n'a pas été vérifié
+     * (toyotapartsdeal.com, lexuspartsnow.com, toyotapartsnow.com…). Les
+     * lignes existantes qui reposent sur elles relèvent de PreuvesHistoriques,
+     * pas d'une tolérance par domaine.
      *
      * @var list<array{0: string, 1: ?string, 2: string, 3: string, 4: string}>
      */
@@ -203,6 +181,11 @@ final class FitmentEvidenceSource
         ['mahle-aftermarket.com', null, self::ORIGIN_SUPPLIER, self::NATURE_APPLICATION_GUIDE, 'MAHLE Aftermarket'],
         ['cusco.co.jp', null, self::ORIGIN_SUPPLIER, self::NATURE_APPLICATION_GUIDE, 'CUSCO'],
 
+        // Reproductions d'EPC par des tiers : appui seulement.
+        ['toyota-epc.aftermarketcatalog.com', null, self::ORIGIN_THIRD_PARTY_EPC, self::NATURE_EPC, 'Reproduction tierce de l\'EPC Toyota'],
+        ['toyodiy.com', null, self::ORIGIN_THIRD_PARTY_EPC, self::NATURE_EPC, 'Reproduction tierce de l\'EPC Toyota'],
+        ['japan-parts.eu', null, self::ORIGIN_THIRD_PARTY_EPC, self::NATURE_EPC, 'Reproduction tierce d\'EPC'],
+
         // Distributeurs et boutiques en ligne.
         ['partoso.com', null, self::ORIGIN_DISTRIBUTOR, self::NATURE_PRODUCT_SHEET, 'Partoso'],
         ['autovaux.co.uk', null, self::ORIGIN_DISTRIBUTOR, self::NATURE_PRODUCT_SHEET, 'Autovaux'],
@@ -242,9 +225,11 @@ final class FitmentEvidenceSource
             }
         }
         if ($meilleure === null) {
-            foreach (self::legacyDomains() as $domaine) {
+            // Domaine de fixture des tests uniquement (config/preuves.php,
+            // vide en production).
+            foreach (self::testDomains() as $domaine) {
                 if ($host === $domaine || str_ends_with($host, '.'.$domaine)) {
-                    return ['host' => $host, 'origin' => null, 'nature' => null, 'publisher' => null, 'capacity' => self::LEGACY];
+                    return ['host' => $host, 'origin' => null, 'nature' => null, 'publisher' => null, 'capacity' => self::CAN_PROVE];
                 }
             }
 
@@ -261,27 +246,26 @@ final class FitmentEvidenceSource
     }
 
     /**
-     * L'URL peut-elle porter une confirmation ? Oui pour un document capable
-     * de prouver et pour un domaine historique de la liste fermée ; non pour
-     * un indice, un document réglementaire et tout domaine non classé nouveau.
+     * L'URL peut-elle porter une confirmation NOUVELLE ? Oui seulement pour un
+     * document capable de prouver (constructeur, concessionnaire). Les preuves
+     * historiques identifiées passent par PreuvesHistoriques.
      */
     public static function canSupportConfirmation(string $url): bool
     {
-        return in_array(self::classify($url)['capacity'], [self::CAN_PROVE, self::LEGACY], true);
+        return self::classify($url)['capacity'] === self::CAN_PROVE;
     }
 
     /**
-     * Domaines historiques tolérés : la liste fermée, plus les domaines que la
-     * configuration `preuves.domaines_historiques_supplementaires` ajoute
-     * (vide en production ; les tests y posent leur domaine de fixture).
+     * Domaines de fixture des tests, traités comme capables de prouver
+     * (config `preuves.domaines_de_test_capables`, vide en production).
      *
      * @return list<string>
      */
-    private static function legacyDomains(): array
+    private static function testDomains(): array
     {
-        $extra = function_exists('config') ? (array) config('preuves.domaines_historiques_supplementaires', []) : [];
+        $extra = function_exists('config') ? (array) config('preuves.domaines_de_test_capables', []) : [];
 
-        return array_merge(self::LEGACY_UNCLASSIFIED, array_map('strtolower', $extra));
+        return array_map('strtolower', $extra);
     }
 
     /**

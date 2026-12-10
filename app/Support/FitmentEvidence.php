@@ -27,9 +27,11 @@ use Illuminate\Database\Eloquent\Builder;
  *     d'autorité réglementaire (NHTSA : TSB, MFR_COMMS, rappels, vPIC ; EPA,
  *     fueleconomy.gov ; autres registres et homologations), d'équipementier,
  *     de distributeur ou de base communautaire ne suffit jamais à elle seule,
- *     quel que soit le niveau déclaré ; un domaine NON CLASSÉ ne confirme pas
- *     non plus, sauf les domaines historiques de la liste fermée
- *     FitmentEvidenceSource::LEGACY_UNCLASSIFIED ;
+ *     quel que soit le niveau déclaré ; une reproduction tierce d'EPC est un
+ *     appui ; un domaine NON CLASSÉ ne confirme pas non plus. Seule exception :
+ *     les preuves historiques identifiées de PreuvesHistoriques (ligne
+ *     inchangée depuis le 10/12/2026, empreinte exacte), qui ne valent pas
+ *     validation de leur contenu ;
  *  4. pour human_verified seulement : `verified_by_id` (compte du personnel
  *     qui a validé) ET `verified_on` (date) sont renseignés.
  *
@@ -80,7 +82,11 @@ final class FitmentEvidence
             return false;
         }
         $urls = self::urls($fitment->evidence_sources);
-        if ($urls === [] || FitmentEvidenceSource::confirmingUrls($urls) === []) {
+        if ($urls === []) {
+            return false;
+        }
+        if (FitmentEvidenceSource::confirmingUrls($urls) === []
+            && ! ($fitment instanceof PartFitment && PreuvesHistoriques::conserve($fitment))) {
             return false;
         }
         if ($level === self::HUMAN_VERIFIED) {
@@ -127,13 +133,16 @@ final class FitmentEvidence
         $lignes = $model::query()
             ->where('vehicle_model_id', $vehicleModelId)
             ->whereIn('evidence_level', self::SUFFICIENT)
-            ->get(['id', 'evidence_sources']);
+            ->get();
         foreach ($lignes as $ligne) {
             $urls = self::urls($ligne->evidence_sources);
             // Liste vide ou sans URL http(s) (donnée héritée : tableau JSON
             // non vide mais sans URL) : isDocumented() la refuse, la liste
             // aussi.
-            if ($urls === [] || FitmentEvidenceSource::confirmingUrls($urls) === []) {
+            if ($urls === []) {
+                $ids[] = (int) $ligne->id;
+            } elseif (FitmentEvidenceSource::confirmingUrls($urls) === []
+                && ! ($ligne instanceof PartFitment && PreuvesHistoriques::conserve($ligne))) {
                 $ids[] = (int) $ligne->id;
             }
         }

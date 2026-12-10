@@ -135,6 +135,7 @@ class PartCompatibilityAssessment
 
         $lignes = [];
         foreach ($part->fitments as $fitment) {
+            $fitment->setRelation('part', $part); // PreuvesHistoriques lit la référence sans requête
             $lignes[] = [$fitment, $fitment->source === FitmentSource::Declared, 'matching_declared_fitment'];
         }
         foreach ($part->oemNumbers as $oem) {

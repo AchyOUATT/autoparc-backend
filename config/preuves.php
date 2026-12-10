@@ -2,11 +2,10 @@
 
 return [
     /*
-     * Domaines NON CLASSÉS tolérés EN PLUS de la liste fermée
-     * FitmentEvidenceSource::LEGACY_UNCLASSIFIED. Vide en production : un
-     * domaine inconnu ne confirme pas. Ne pas l'utiliser pour contourner le
-     * garde-fou ; classer le domaine dans FitmentEvidenceSource::DOMAINS.
-     * Les tests y posent leur domaine de fixture (tests/TestCase.php).
+     * Domaines de FIXTURE des tests, traités comme capables de prouver une
+     * compatibilité. Vide en production : un domaine non classé n'y confirme
+     * jamais. Ne pas l'utiliser pour contourner le garde-fou ; classer le
+     * domaine dans FitmentEvidenceSource::DOMAINS. Posé par tests/TestCase.php.
      */
-    'domaines_historiques_supplementaires' => [],
+    'domaines_de_test_capables' => [],
 ];

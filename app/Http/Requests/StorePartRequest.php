@@ -142,7 +142,7 @@ class StorePartRequest extends FormRequest
             'fitments.*.evidence_level'     => ['nullable', Rule::in(\App\Support\FitmentEvidence::LEVELS)],
             'fitments.*.evidence_sources'   => ['nullable', 'array', 'max:20',
                 'required_if:fitments.*.evidence_level,'.implode(',', \App\Support\FitmentEvidence::SUFFICIENT),
-                new \App\Rules\PreuveCapableDeConfirmer()],
+                new \App\Rules\PreuveCapableDeConfirmer(lignesDePiece: true)],
             'fitments.*.evidence_sources.*' => ['string', 'url:http,https', 'max:500'],
             'fitments.*.verified_on'        => ['nullable', 'date', 'before_or_equal:today',
                 'required_if:fitments.*.evidence_level,'.\App\Support\FitmentEvidence::HUMAN_VERIFIED],

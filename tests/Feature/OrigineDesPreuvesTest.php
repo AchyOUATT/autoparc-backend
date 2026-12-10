@@ -51,7 +51,7 @@ class OrigineDesPreuvesTest extends TestCase
     {
         parent::setUp();
         // Aucune tolérance de fixture : on éprouve la vraie règle de production.
-        config(['preuves.domaines_historiques_supplementaires' => []]);
+        config(['preuves.domaines_de_test_capables' => []]);
         $brand = Brand::create(['name' => 'Toyota origine', 'slug' => 'toyota-origine-preuves']);
         $this->model = VehicleModel::create([
             'brand_id' => $brand->id, 'name' => 'Sienna', 'generation' => 'XL30', 'slug' => 'sienna-xl30-origine',
@@ -122,12 +122,17 @@ class OrigineDesPreuvesTest extends TestCase
             $this->assertSame([$origine, $nature, $capacite], [$c['origin'], $c['nature'], $c['capacity']], $url);
         }
 
-        // Domaines historiques de la liste fermée : tolérés, jamais classés.
+        // Reproductions tierces d'EPC : appui seulement (avis Dot, PR #58).
         foreach (['https://toyota-epc.aftermarketcatalog.com/vehicle/US/622430/info', 'https://www.toyodiy.com/parts/xref?s=90915-20003',
-            'https://www.toyotapartsdeal.com/oem-toyota-4runner-oil_filter.html', 'https://www.lexuspartsnow.com/oem-lexus-es330-oil_filter.html',
             'https://japan-parts.eu/toyota/us/2006/camry-nap/x'] as $url) {
             $c = FitmentEvidenceSource::classify($url);
-            $this->assertSame(['legacy_unclassified', null], [$c['capacity'], $c['origin']], $url);
+            $this->assertSame(['third_party_epc', 'epc', 'supports_only'], [$c['origin'], $c['nature'], $c['capacity']], $url);
+        }
+        // Boutiques dont l'exploitant n'est pas vérifié : non classées, et
+        // aucune tolérance par domaine (l'exception historique est par ligne).
+        foreach (['https://www.toyotapartsdeal.com/oem-toyota-4runner-oil_filter.html', 'https://www.lexuspartsnow.com/oem-lexus-es330-oil_filter.html'] as $url) {
+            $c = FitmentEvidenceSource::classify($url);
+            $this->assertSame(['unclassified', null], [$c['capacity'], $c['origin']], $url);
         }
         // Tout autre domaine non classé : sans capacité.
         foreach (['https://exemple.test/catalogue-constructeur', 'https://nouveau-catalogue-inconnu.example/fiche', 'pas une url'] as $url) {
@@ -211,7 +216,6 @@ class OrigineDesPreuvesTest extends TestCase
             'constructeur seul' => [self::CONSTRUCTEUR],
             // Un document réglementaire en plus n'enlève rien.
             'constructeur et TSB NHTSA' => [self::REGLEMENTAIRES['TSB NHTSA'], self::CONSTRUCTEUR],
-            'domaine historique seul (non classé)' => ['https://www.toyodiy.com/parts/xref?s=90915-20003'],
             // Jeux de sources réels de lignes confirmées en production (lus
             // en SELECT le 10/12/2026) : aucun ne doit basculer.
             'Sienna XL30, 04152-YZZA1' => [
@@ -219,11 +223,6 @@ class OrigineDesPreuvesTest extends TestCase
                 'https://toyota-epc.aftermarketcatalog.com/vehicle/US/622430/info',
                 'https://toyota-epc.aftermarketcatalog.com/vehicle/US/622430/f/151714B?pnc=04152',
                 'https://autoparts.toyota.com/products/product/replaceable-element-oil-filter-04152yzza1',
-            ],
-            'Lexus ES300, 90915-YZZD1 (catalogue)' => [
-                'https://toyota-epc.aftermarketcatalog.com/vehicle/US/284460/info',
-                'https://www.toyodiy.com/parts/p_U_2000_LEXUS_ES300_MCV20L-BTPGKA_1502.html',
-                'https://www.toyotapartsdeal.com/oem-toyota-4runner-oil_filter.html',
             ],
         ];
         foreach ($cas as $nom => $urls) {
@@ -247,8 +246,9 @@ class OrigineDesPreuvesTest extends TestCase
         }
         $this->assertSame([], $this->liste());
 
-        // Inconnu + domaine historique : la source historique suffit.
-        $this->assertSame('confirmed', $this->assess($this->part([
+        // Inconnu + reproduction tierce d'EPC : un appui ne suffit pas à une
+        // ligne nouvelle (les seules exceptions sont PreuvesHistoriques).
+        $this->assertSame('candidate', $this->assess($this->part([
             'evidence_level' => 'dealer_catalog',
             'evidence_sources' => [$inconnus[0], 'https://toyota-epc.aftermarketcatalog.com/vehicle/US/284460/info'],
         ]))['status']);
@@ -266,8 +266,12 @@ class OrigineDesPreuvesTest extends TestCase
         $this->postJson('/api/oem-numbers', ['number' => '04152-ORIG4', 'fitments' => [[
             'vehicle_model_id' => $this->model->id, 'evidence_level' => 'manufacturer_epc', 'evidence_sources' => [$inconnus[0]],
         ]]])->assertUnprocessable()->assertJsonValidationErrors('fitments.0.evidence_sources');
-        // Un domaine historique reste acceptable en écriture (réédition d'une pièce existante).
+        // Une reproduction tierce d'EPC seule non plus : 422, sans
+        // rétrogradation silencieuse…
         $this->postJson('/api/parts', $corps(['evidence_level' => 'dealer_catalog', 'evidence_sources' => ['https://www.toyodiy.com/parts/xref?s=90915-20003']]))
+            ->assertUnprocessable()->assertJsonValidationErrors('fitments.0.evidence_sources');
+        // …l'appelant choisit un niveau qui reste candidat.
+        $this->postJson('/api/parts', $corps(['evidence_level' => 'aftermarket_crossref', 'evidence_sources' => ['https://www.toyodiy.com/parts/xref?s=90915-20003']]))
             ->assertCreated();
     }
 
