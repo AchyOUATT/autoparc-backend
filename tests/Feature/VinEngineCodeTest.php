@@ -31,8 +31,11 @@ class VinEngineCodeTest extends TestCase
         Http::assertSentCount(1);
     }
 
-    public function test_un_code_nhtsa_reste_brut_sans_correspondance_constructeur_verifiee(): void
+    public function test_une_cle_enginecode_inexistante_chez_vpic_ne_remplit_aucun_code(): void
     {
+        // Test d'origine reecrit : il supposait que vPIC renvoie `EngineCode`.
+        // Cette cle n'existe pas ; si elle apparaissait, elle ne devrait pas
+        // etre recopiee comme code moteur.
         Http::fake(['vpic.nhtsa.dot.gov/*' => Http::response([
             'Results' => [[
                 'ModelYear' => '2014',
@@ -45,7 +48,8 @@ class VinEngineCodeTest extends TestCase
             ->assertOk()
             ->assertJsonPath('vin_engine_character', '7')
             ->assertJsonPath('engine_code', null)
-            ->assertJsonPath('nhtsa.engine_code_nhtsa', '  PE-VPS  ');
+            ->assertJsonPath('nhtsa.engine_code_nhtsa', null)
+            ->assertJsonPath('nhtsa.engine_model_nhtsa', null);
     }
 
     public function test_le_caractere_zero_est_conserve_comme_information_brute(): void

@@ -62,9 +62,13 @@ Le décodage retourne désormais :
 
 `vin_engine_character` est le caractère brut en huitième position, y compris
 `0` lorsqu'il y figure. Il n'est pas directement comparable à `2AR-FE`,
-`A25A-FKS`, etc. Le champ NHTSA éventuel
-`nhtsa.engine_code_nhtsa` reste une donnée brute distincte, pas un code
-constructeur certifié par l'application.
+`A25A-FKS`, etc. vPIC ne renvoie aucune clé `EngineCode` : son champ moteur
+est `EngineModel`, qui vaut selon les constructeurs un code complet
+(`2AR-FE`), un préfixe de famille (`PE`) ou une description
+(`DOHC GDI THETA-II`). Il est exposé en `nhtsa.engine_model_nhtsa`, avec
+`nhtsa.engine_model_status = "unconfirmed_indication"` et un avertissement,
+mais n'est jamais recopié dans `engine_code`. `nhtsa.engine_code_nhtsa` est
+conservé pour les clients existants et reste toujours `null`.
 
 En l'absence de correspondance constructeur vérifiée, `engine_code` reste
 donc `null` et un avertissement invite à vérifier le vrai code sur le véhicule.
