@@ -68,6 +68,17 @@ class StorePartRequest extends FormRequest
         });
     }
 
+    /** La pièce de la route de mise à jour, null à la création. */
+    private function pieceMiseAJour(): ?\App\Models\Part
+    {
+        $route = $this->route('part');
+        if ($route instanceof \App\Models\Part) {
+            return $route;
+        }
+
+        return is_scalar($route) ? \App\Models\Part::query()->find($route) : null;
+    }
+
     public function authorize(): bool
     {
         return true;
@@ -135,9 +146,14 @@ class StorePartRequest extends FormRequest
             // Un niveau qui peut confirmer exige au moins une URL source ;
             // human_verified exige aussi la date de validation, et le compte
             // qui valide est posé par le serveur (jamais par le client).
+            // Une liste faite uniquement de documents qui ne peuvent pas
+            // démontrer une compatibilité (NHTSA, EPA, équipementier,
+            // distributeur…) est refusée pour ces niveaux (voir
+            // FitmentEvidenceSource et PreuveCapableDeConfirmer).
             'fitments.*.evidence_level'     => ['nullable', Rule::in(\App\Support\FitmentEvidence::LEVELS)],
             'fitments.*.evidence_sources'   => ['nullable', 'array', 'max:20',
-                'required_if:fitments.*.evidence_level,'.implode(',', \App\Support\FitmentEvidence::SUFFICIENT)],
+                'required_if:fitments.*.evidence_level,'.implode(',', \App\Support\FitmentEvidence::SUFFICIENT),
+                new \App\Rules\PreuveCapableDeConfirmer($this->pieceMiseAJour())],
             'fitments.*.evidence_sources.*' => ['string', 'url:http,https', 'max:500'],
             'fitments.*.verified_on'        => ['nullable', 'date', 'before_or_equal:today',
                 'required_if:fitments.*.evidence_level,'.\App\Support\FitmentEvidence::HUMAN_VERIFIED],

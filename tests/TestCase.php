@@ -25,6 +25,11 @@ abstract class TestCase extends BaseTestCase
     {
         parent::setUp();
 
+        // Domaine de fixture des tests, traité comme capable de prouver (voir
+        // config/preuves.php ; vide en production). OrigineDesPreuvesTest et
+        // PreuvesHistoriquesTest le vident pour éprouver la vraie règle.
+        config(['preuves.domaines_de_test_capables' => ['exemple.test']]);
+
         // Symfony's synthetic request defaults to en-US. Existing assertions
         // describe the French app; language tests override or remove this header.
         $this->withHeader('Accept-Language', 'fr');

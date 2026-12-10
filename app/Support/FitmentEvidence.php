@@ -22,7 +22,16 @@ use Illuminate\Database\Eloquent\Builder;
  *       manufacturer_epc      (catalogue électronique de pièces constructeur),
  *       dealer_catalog        (catalogue concessionnaire de la marque),
  *       human_verified        (validation humaine documentée) ;
- *  3. `evidence_sources` contient au moins une URL http(s) ;
+ *  3. `evidence_sources` contient au moins une URL http(s) dont le document
+ *     PEUT démontrer une compatibilité (voir FitmentEvidenceSource) : une URL
+ *     d'autorité réglementaire (NHTSA : TSB, MFR_COMMS, rappels, vPIC ; EPA,
+ *     fueleconomy.gov ; autres registres et homologations), d'équipementier,
+ *     de distributeur ou de base communautaire ne suffit jamais à elle seule,
+ *     quel que soit le niveau déclaré ; une reproduction tierce d'EPC est un
+ *     appui ; un domaine NON CLASSÉ ne confirme pas non plus. Seule exception :
+ *     les preuves historiques identifiées de PreuvesHistoriques (ligne
+ *     inchangée depuis le 10/12/2026, empreinte exacte), qui ne valent pas
+ *     validation de leur contenu ;
  *  4. pour human_verified seulement : `verified_by_id` (compte du personnel
  *     qui a validé) ET `verified_on` (date) sont renseignés.
  *
@@ -72,7 +81,12 @@ final class FitmentEvidence
         if (! in_array($level, self::SUFFICIENT, true)) {
             return false;
         }
-        if (self::urls($fitment->evidence_sources) === []) {
+        $urls = self::urls($fitment->evidence_sources);
+        if ($urls === []) {
+            return false;
+        }
+        if (FitmentEvidenceSource::confirmingUrls($urls) === []
+            && ! ($fitment instanceof PartFitment && PreuvesHistoriques::conserve($fitment))) {
             return false;
         }
         if ($level === self::HUMAN_VERIFIED) {
@@ -99,7 +113,47 @@ final class FitmentEvidence
         return $fitment;
     }
 
-    /** Même règle, en SQL (pré-filtre des listes confirmées). */
+    /**
+     * Lignes d'un modèle de véhicule qui passent le pré-filtre SQL
+     * (constrainDocumented) mais dont AUCUNE URL ne peut porter une
+     * confirmation (règle 3, jugée en PHP par FitmentEvidenceSource) : les
+     * listes confirmées les écartent par identifiant, avant la pagination,
+     * comme FitmentRestrictions::idsToDrop.
+     *
+     * @param  class-string<PartFitment|OemNumberFitment>  $model
+     * @return list<int>
+     */
+    public static function idsWithoutConfirmingSource(string $model, ?int $vehicleModelId): array
+    {
+        if ($vehicleModelId === null) {
+            return [];
+        }
+
+        $ids = [];
+        $lignes = $model::query()
+            ->where('vehicle_model_id', $vehicleModelId)
+            ->whereIn('evidence_level', self::SUFFICIENT)
+            ->get();
+        foreach ($lignes as $ligne) {
+            $urls = self::urls($ligne->evidence_sources);
+            // Liste vide ou sans URL http(s) (donnée héritée : tableau JSON
+            // non vide mais sans URL) : isDocumented() la refuse, la liste
+            // aussi.
+            if ($urls === []) {
+                $ids[] = (int) $ligne->id;
+            } elseif (FitmentEvidenceSource::confirmingUrls($urls) === []
+                && ! ($ligne instanceof PartFitment && PreuvesHistoriques::conserve($ligne))) {
+                $ids[] = (int) $ligne->id;
+            }
+        }
+
+        return $ids;
+    }
+
+    /**
+     * Même règle, en SQL (pré-filtre des listes confirmées). L'origine des
+     * documents (règle 3) n'y est pas jugée : voir idsWithoutConfirmingSource.
+     */
     public static function constrainDocumented(Builder $fitment): Builder
     {
         $table = $fitment->getModel()->getTable();
