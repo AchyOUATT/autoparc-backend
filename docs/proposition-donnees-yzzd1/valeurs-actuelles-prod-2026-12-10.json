@@ -1,0 +1,263 @@
+{
+ "meta": {
+  "source": "SELECT en lecture seule (outil query_render_postgres) sur la base de production Render dpg-dacrpbsmqu1s73bkdjq0-a",
+  "lu_le": "2026-12-10",
+  "note": "Aucune écriture. Aucune donnée personnelle (pas de VIN, de plaque ni de compte).",
+  "part_fitments_total": 194,
+  "part_fitments_avec_market_codes_ou_mois": 0,
+  "vehicles": {
+   "total": 31,
+   "avec_specification_market": 0,
+   "avec_manufacturing_month": 0
+  },
+  "owned_vehicles": {
+   "total": 7,
+   "avec_specification_market": 0,
+   "avec_manufacturing_month": 0
+  },
+  "marches_references": [
+   "JPN",
+   "EUR",
+   "GEN",
+   "USA",
+   "CAN",
+   "MDE",
+   "AFR",
+   "AUS"
+  ]
+ },
+ "part_fitments": [
+  {
+   "chassis_code": "VCV10",
+   "chassis_restricted": null,
+   "engine_code": "3VZ-FE",
+   "evidence_level": "dealer_catalog",
+   "evidence_sources": [
+    "https://toyota-epc.aftermarketcatalog.com/vehicle/US/283450/info",
+    "https://www.toyodiy.com/parts/xref?mU=on&s=90915-20001",
+    "https://www.toyotapartsdeal.com/oem-toyota-4runner-oil_filter.html"
+   ],
+   "id": 510,
+   "market_codes": null,
+   "model_slug": "camry-xv10",
+   "month_from": null,
+   "month_to": null,
+   "notes": "Camry V6 3.0 l 3VZ-FE, châssis VCV10, marché Amérique du Nord (USA). Période EPC Toyota (catalogue 283450, https://toyota-epc.aftermarketcatalog.com/vehicle/US/283450/info) : VCV10L NAP 09/1991-09/1993 ; catalogue 281450 JPP 06/1991-08/1993. EPC Amérique du Nord : filtre 90915-20001 / 90915-03002 au schéma 15-02 des SXV10/VCV10/MCV10 (https://www.toyodiy.com/parts/xref?mU=on&s=90915-20001). Le schéma EPC porte l'ancien numéro : 90915-20001 / 90915-20003 (et 90915-03002) sont remplacés par 90915-YZZD1 — remplacement attesté par les catalogues de distribution Toyota (https://www.toyotapartsdeal.com/oem-toyota-4runner-oil_filter.html), non par la fiche officielle Toyota. Le catalogue PDF Toyota ne remonte pas avant 1997. Les 3VZ-FE des autres marchés ne sont pas posés. Le 4 cylindres 5S-FE (SXV10) est exclu. Bornes annuelles : contrôler le VIN, le code moteur et la date de fabrication aux bornes.",
+   "sku": "90915-YZZD1",
+   "source": "declared",
+   "trim_id": null,
+   "year_from": 1991,
+   "year_to": 1993
+  },
+  {
+   "chassis_code": "MCV10",
+   "chassis_restricted": null,
+   "engine_code": "1MZ-FE",
+   "evidence_level": "dealer_catalog",
+   "evidence_sources": [
+    "https://toyota-epc.aftermarketcatalog.com/vehicle/US/283450/info",
+    "https://www.toyodiy.com/parts/xref?mU=on&s=90915-20001",
+    "https://www.toyotapartsdeal.com/oem-toyota-4runner-oil_filter.html"
+   ],
+   "id": 511,
+   "market_codes": null,
+   "model_slug": "camry-xv10",
+   "month_from": null,
+   "month_to": null,
+   "notes": "Camry V6 3.0 l 1MZ-FE, châssis MCV10, marché Amérique du Nord (USA). Période EPC Toyota (catalogue 283450, https://toyota-epc.aftermarketcatalog.com/vehicle/US/283450/info) : MCV10L NAP 09/1993-07/1996 ; catalogue 281450 JPP 08/1993-08/1996. EPC Amérique du Nord : filtre 90915-20001 / 90915-03002 au schéma 15-02 (https://www.toyodiy.com/parts/xref?mU=on&s=90915-20001). Le schéma EPC porte l'ancien numéro : 90915-20001 / 90915-20003 (et 90915-03002) sont remplacés par 90915-YZZD1 — remplacement attesté par les catalogues de distribution Toyota (https://www.toyotapartsdeal.com/oem-toyota-4runner-oil_filter.html), non par la fiche officielle Toyota. Le 4 cylindres 5S-FE (SXV10) est exclu. Bornes annuelles : contrôler le VIN, le code moteur et la date de fabrication aux bornes.",
+   "sku": "90915-YZZD1",
+   "source": "declared",
+   "trim_id": null,
+   "year_from": 1993,
+   "year_to": 1996
+  },
+  {
+   "chassis_code": "MCU33/MCU38",
+   "chassis_restricted": null,
+   "engine_code": "3MZ-FE",
+   "evidence_level": "dealer_catalog",
+   "evidence_sources": [
+    "https://toyota-epc.aftermarketcatalog.com/vehicle/US/521420/info",
+    "https://www.toyodiy.com/parts/xref?mU=on&s=90915-20003",
+    "https://www.lexuspartsnow.com/oem-lexus-rx330-oil_filter.html"
+   ],
+   "id": 518,
+   "market_codes": null,
+   "model_slug": "rx-xu30",
+   "month_from": null,
+   "month_to": null,
+   "notes": "Lexus RX 330, 3.3 l V6 3MZ-FE, châssis MCU33/MCU38, marché USA. Période EPC Toyota (catalogue 521420, https://toyota-epc.aftermarketcatalog.com/vehicle/US/521420/info) : MCU33L/MCU38L 02/2003-01/2006 ; catalogue 523410 09/2003-02/2006. EPC Amérique du Nord : 90915-20003 au schéma 15-02 des RX330/350 MCU3# (https://www.toyodiy.com/parts/xref?mU=on&s=90915-20003) ; https://www.lexuspartsnow.com/oem-lexus-rx330-oil_filter.html (90915-20003 remplacé par 90915-YZZD1). Le catalogue PDF Toyota ne couvre pas Lexus. La RX 350 (2GR-FE, GSU3#) est exclue. Bornes annuelles : contrôler le VIN, le code moteur et la date de fabrication aux bornes.",
+   "sku": "90915-YZZD1",
+   "source": "declared",
+   "trim_id": 168,
+   "year_from": 2003,
+   "year_to": 2006
+  },
+  {
+   "chassis_code": "MCV20",
+   "chassis_restricted": null,
+   "engine_code": "1MZ-FE",
+   "evidence_level": "dealer_catalog",
+   "evidence_sources": [
+    "https://toyota-epc.aftermarketcatalog.com/vehicle/US/284460/info",
+    "https://www.toyodiy.com/parts/p_U_2000_LEXUS_ES300_MCV20L-BTPGKA_1502.html",
+    "https://www.toyotapartsdeal.com/oem-toyota-4runner-oil_filter.html"
+   ],
+   "id": 536,
+   "market_codes": null,
+   "model_slug": "es-xv20",
+   "month_from": null,
+   "month_to": null,
+   "notes": "Lexus ES 300 V6 3.0 l 1MZ-FE, châssis MCV20, marchés USA et Général. Période EPC Toyota US (catalogue 284460, https://toyota-epc.aftermarketcatalog.com/vehicle/US/284460/info) : MCV20L 08/1996-07/2001. Filtre au schéma 15-02 de l'EPC : 90915-20001 (08/1996-07/1999) puis 90915-20003 (08/1999-) sur le MCV20L-BTPGKA (https://www.toyodiy.com/parts/p_U_2000_LEXUS_ES300_MCV20L-BTPGKA_1502.html). 90915-20001 / 90915-20003 sont remplacés par 90915-YZZD1 — remplacement attesté par les catalogues de distribution Toyota (https://www.toyotapartsdeal.com/oem-toyota-4runner-oil_filter.html), non par la fiche officielle Toyota. Le catalogue PDF Toyota ne couvre pas Lexus. Le 2MZ-FE japonais (Windom) n'est pas couvert : exclu. Bornes annuelles : contrôler le VIN, le code moteur et la date de fabrication aux bornes.",
+   "sku": "90915-YZZD1",
+   "source": "declared",
+   "trim_id": null,
+   "year_from": 1996,
+   "year_to": 2001
+  },
+  {
+   "chassis_code": "MCV30",
+   "chassis_restricted": null,
+   "engine_code": "1MZ-FE",
+   "evidence_level": "dealer_catalog",
+   "evidence_sources": [
+    "https://toyota-epc.aftermarketcatalog.com/vehicle/US/282470/info",
+    "https://www.toyodiy.com/parts/p_U_2002_LEXUS_ES300~330_MCV30L-BEAGKA_1502.html",
+    "https://www.toyotapartsdeal.com/oem-toyota-4runner-oil_filter.html"
+   ],
+   "id": 537,
+   "market_codes": null,
+   "model_slug": "es-xv30",
+   "month_from": null,
+   "month_to": null,
+   "notes": "Lexus ES 300 V6 3.0 l 1MZ-FE, châssis MCV30, marchés USA et Général. Période EPC Toyota US (catalogue 282470, https://toyota-epc.aftermarketcatalog.com/vehicle/US/282470/info) : MCV30L 07/2001-07/2003. Filtre au schéma 15-02 de l'EPC : 90915-20003 sur le MCV30L-BEAGKA (https://www.toyodiy.com/parts/p_U_2002_LEXUS_ES300~330_MCV30L-BEAGKA_1502.html). 90915-20001 / 90915-20003 sont remplacés par 90915-YZZD1 — remplacement attesté par les catalogues de distribution Toyota (https://www.toyotapartsdeal.com/oem-toyota-4runner-oil_filter.html), non par la fiche officielle Toyota. Le catalogue PDF Toyota ne couvre pas Lexus. Bornes annuelles : contrôler le VIN, le code moteur et la date de fabrication aux bornes.",
+   "sku": "90915-YZZD1",
+   "source": "declared",
+   "trim_id": null,
+   "year_from": 2001,
+   "year_to": 2003
+  },
+  {
+   "chassis_code": "MCV31",
+   "chassis_restricted": null,
+   "engine_code": "3MZ-FE",
+   "evidence_level": "dealer_catalog",
+   "evidence_sources": [
+    "https://toyota-epc.aftermarketcatalog.com/vehicle/US/282470/info",
+    "https://www.toyodiy.com/parts/xref?mU=on&s=90915-20003",
+    "https://www.lexuspartsnow.com/oem-lexus-es330-oil_filter.html"
+   ],
+   "id": 538,
+   "market_codes": null,
+   "model_slug": "es-xv30",
+   "month_from": null,
+   "month_to": null,
+   "notes": "Lexus ES 330 V6 3.3 l 3MZ-FE, châssis MCV31, marché USA. Période EPC Toyota US (catalogue 282470, https://toyota-epc.aftermarketcatalog.com/vehicle/US/282470/info) : MCV31L 07/2003-03/2006. Filtre au schéma 15-02 de l'EPC : 90915-20003 pour ES300/330 MCV3# 07/2001-02/2006 (https://www.toyodiy.com/parts/xref?mU=on&s=90915-20003) ; MCV31L-BEAGKA, https://www.lexuspartsnow.com/oem-lexus-es330-oil_filter.html. Le catalogue PDF Toyota ne couvre pas Lexus. Bornes annuelles : contrôler le VIN, le code moteur et la date de fabrication aux bornes.",
+   "sku": "90915-YZZD1",
+   "source": "declared",
+   "trim_id": null,
+   "year_from": 2003,
+   "year_to": 2006
+  },
+  {
+   "chassis_code": "JZS160",
+   "chassis_restricted": null,
+   "engine_code": "2JZ-GE",
+   "evidence_level": "dealer_catalog",
+   "evidence_sources": [
+    "https://toyota-epc.aftermarketcatalog.com/vehicle/US/332490/info",
+    "https://www.toyodiy.com/parts/p_U_199708_LEXUS_GS300~400~430_JZS160L-BEAQFA_1502.html",
+    "https://www.toyodiy.com/parts/xref?mG=on&s=90915-20003",
+    "https://www.toyotapartsdeal.com/oem-toyota-4runner-oil_filter.html"
+   ],
+   "id": 539,
+   "market_codes": null,
+   "model_slug": "gs-s160",
+   "month_from": null,
+   "month_to": null,
+   "notes": "Lexus GS 300 3.0 l 2JZ-GE, châssis JZS160, marchés USA et Général. Période EPC Toyota US (catalogue 332490, https://toyota-epc.aftermarketcatalog.com/vehicle/US/332490/info) : JZS160L 08/1997-12/2004. Filtre au schéma 15-02 de l'EPC : 90915-20001 au groupe « (9708- ) 2JZGE » du JZS160L-BEAQFA (https://www.toyodiy.com/parts/p_U_199708_LEXUS_GS300~400~430_JZS160L-BEAQFA_1502.html) ; 90915-20003 pour JZS160 au marché Général (https://www.toyodiy.com/parts/xref?mG=on&s=90915-20003). 90915-20001 / 90915-20003 sont remplacés par 90915-YZZD1 — remplacement attesté par les catalogues de distribution Toyota (https://www.toyotapartsdeal.com/oem-toyota-4runner-oil_filter.html), non par la fiche officielle Toyota. Le millésime 2005 a été fabriqué jusqu'en 12/2004. Les V8 GS 400 / 430 (UZS16#) et le 2JZ-GTE de l'Aristo japonaise sont exclus. Le catalogue PDF Toyota ne couvre pas Lexus. Bornes annuelles : contrôler le VIN, le code moteur et la date de fabrication aux bornes.",
+   "sku": "90915-YZZD1",
+   "source": "declared",
+   "trim_id": null,
+   "year_from": 1997,
+   "year_to": 2004
+  },
+  {
+   "chassis_code": "JCE10",
+   "chassis_restricted": null,
+   "engine_code": "2JZ-GE",
+   "evidence_level": "dealer_catalog",
+   "evidence_sources": [
+    "https://toyota-epc.aftermarketcatalog.com/vehicle/US/242410/info",
+    "https://www.toyodiy.com/parts/p_U_200403_LEXUS_IS300_JCE10L-AEAVFA_1502.html",
+    "https://www.toyodiy.com/parts/xref?mU=on&s=90915-20003",
+    "https://www.toyotapartsdeal.com/oem-toyota-4runner-oil_filter.html"
+   ],
+   "id": 540,
+   "market_codes": null,
+   "model_slug": "is-xe10",
+   "month_from": null,
+   "month_to": null,
+   "notes": "Lexus IS 300 3.0 l 2JZ-GE, châssis JCE10, marché USA. Période EPC Toyota US (catalogue 242410, https://toyota-epc.aftermarketcatalog.com/vehicle/US/242410/info) : JCE10L 05/2000-07/2005. Filtre au schéma 15-02 de l'EPC : 90915-20003 sur le JCE10L-AEAVFA (https://www.toyodiy.com/parts/p_U_200403_LEXUS_IS300_JCE10L-AEAVFA_1502.html) et pour IS300 JCE10 05/2000-06/2005 (https://www.toyodiy.com/parts/xref?mU=on&s=90915-20003). 90915-20001 / 90915-20003 sont remplacés par 90915-YZZD1 — remplacement attesté par les catalogues de distribution Toyota (https://www.toyotapartsdeal.com/oem-toyota-4runner-oil_filter.html), non par la fiche officielle Toyota. L'IS 200 (GXE10, 1G-FE) est exclu. Le catalogue PDF Toyota ne couvre pas Lexus. Bornes annuelles : contrôler le VIN, le code moteur et la date de fabrication aux bornes.",
+   "sku": "90915-YZZD1",
+   "source": "declared",
+   "trim_id": null,
+   "year_from": 2000,
+   "year_to": 2005
+  },
+  {
+   "chassis_code": "MCU10/MCU15",
+   "chassis_restricted": null,
+   "engine_code": "1MZ-FE",
+   "evidence_level": "dealer_catalog",
+   "evidence_sources": [
+    "https://toyota-epc.aftermarketcatalog.com/vehicle/US/521410/info",
+    "https://www.toyodiy.com/parts/p_U_1999_LEXUS_RX300_MCU10L-AWPGKA_1502.html",
+    "https://www.toyotapartsdeal.com/oem-toyota-4runner-oil_filter.html"
+   ],
+   "id": 541,
+   "market_codes": null,
+   "model_slug": "rx-xu10",
+   "month_from": null,
+   "month_to": null,
+   "notes": "Lexus RX 300 V6 3.0 l 1MZ-FE, châssis MCU10 (traction) / MCU15 (intégrale), marché USA. Période EPC Toyota US (catalogue 521410, https://toyota-epc.aftermarketcatalog.com/vehicle/US/521410/info) : MCU10L/MCU15L 01/1998-02/2003. Filtre au schéma 15-02 de l'EPC : 90915-20001 (01/1998-07/1999) puis 90915-20003 (08/1999-) sur le MCU10L-AWPGKA (https://www.toyodiy.com/parts/p_U_1999_LEXUS_RX300_MCU10L-AWPGKA_1502.html). 90915-20001 / 90915-20003 sont remplacés par 90915-YZZD1 — remplacement attesté par les catalogues de distribution Toyota (https://www.toyotapartsdeal.com/oem-toyota-4runner-oil_filter.html), non par la fiche officielle Toyota. Les 4 cylindres du Harrier japonais ne sont pas couverts. Le catalogue PDF Toyota ne couvre pas Lexus. Bornes annuelles : contrôler le VIN, le code moteur et la date de fabrication aux bornes.",
+   "sku": "90915-YZZD1",
+   "source": "declared",
+   "trim_id": null,
+   "year_from": 1998,
+   "year_to": 2003
+  }
+ ],
+ "oem_number_relations": [
+  {
+   "from": "90915-20001",
+   "to": "90915-YZZD1",
+   "kind": "distributor_replacement",
+   "evidence_level": "dealer_catalog",
+   "sources": [
+    "https://www.toyotapartsdeal.com/oem/toyota~filter~sub~assy~oil~90915-20001.html",
+    "https://www.toyotapartsdeal.com/parts-list/2006-toyota-highlander-jpp_hybrid/engine_fuel_tool/oil_filter.html",
+    "https://www.toyotapartsnow.com/oem/toyota~filter-oil~90915-yzzd1",
+    "https://parts.frontiertoyota.com/oem-parts/toyota-oil-filter-90915yzzd1",
+    "https://toyotaparts.nucar.com/parts/toyota-oil-filter-90915yzzd1"
+   ],
+   "source_note": "Absent de la fiche officielle Toyota ; remplacement déclaré par les catalogues de distribution Toyota.",
+   "verified_on": "2026-11-26"
+  },
+  {
+   "from": "90915-20003",
+   "to": "90915-YZZD1",
+   "kind": "distributor_replacement",
+   "evidence_level": "dealer_catalog",
+   "sources": [
+    "https://www.toyotapartsdeal.com/oem/toyota~filter~sub~assy~oil~90915-20001.html",
+    "https://www.toyotapartsdeal.com/parts-list/2006-toyota-highlander-jpp_hybrid/engine_fuel_tool/oil_filter.html",
+    "https://www.toyotapartsnow.com/oem/toyota~filter-oil~90915-yzzd1",
+    "https://parts.frontiertoyota.com/oem-parts/toyota-oil-filter-90915yzzd1",
+    "https://toyotaparts.nucar.com/parts/toyota-oil-filter-90915yzzd1"
+   ],
+   "source_note": "Absent de la fiche officielle Toyota ; remplacement déclaré par les catalogues de distribution Toyota.",
+   "verified_on": "2026-11-26"
+  }
+ ]
+}
