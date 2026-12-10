@@ -216,6 +216,93 @@ class PreuvesHistoriquesTest extends TestCase
         $this->putJson("/api/parts/{$part->id}", $this->corps($part, [$remplacee]))->assertUnprocessable();
     }
 
+    // ── Revue de Dot sur cf7d296 : « ligne historique encore en place » ─
+
+    public function test_une_ligne_historique_supprimee_puis_recreee_n_est_pas_admise_au_niveau_fort(): void
+    {
+        $part = $this->piece('90915-YZZD1', $this->camry, self::LIGNE_CAMRY);
+        Sanctum::actingAs(User::factory()->create(['role' => 'admin']));
+        $historique = ['vehicle_model_id' => $this->camry->id] + self::LIGNE_CAMRY;
+        $autre = ['vehicle_model_id' => $this->camry->id, 'chassis_code' => 'MCV10', 'engine_code' => '1MZ-FE',
+            'year_from' => 1993, 'year_to' => 1996, 'evidence_level' => 'aftermarket_crossref', 'evidence_sources' => self::SOURCES_CAMRY];
+
+        // Encore en place : la réédition à l'identique est admise.
+        $this->putJson("/api/parts/{$part->id}", $this->corps($part, [$historique]))->assertOk();
+
+        // Un éditeur la retire (PUT sans elle) : elle disparaît, le verdict aussi.
+        $this->putJson("/api/parts/{$part->id}", $this->corps($part, [$autre]))->assertOk();
+        $this->assertSame(0, $part->fresh()->fitments()->where('chassis_code', 'VCV10')->count());
+        $this->assertNotSame('confirmed', $this->verdict($part, $this->camry, 1992)['status']);
+
+        // La renvoyer ensuite, à l'identique, ne la fait PAS revenir au niveau fort.
+        $this->putJson("/api/parts/{$part->id}", $this->corps($part, [$historique, $autre]))
+            ->assertUnprocessable()->assertJsonValidationErrors('fitments.0.evidence_sources');
+        $this->assertSame(0, $part->fresh()->fitments()->where('chassis_code', 'VCV10')->count());
+
+        // Même chose si la ligne a été retirée hors API : suppression directe.
+        $part->fitments()->create(['source' => FitmentSource::Declared] + $historique);
+        $this->assertTrue(PreuvesHistoriques::conserve($part->fresh()->fitments->firstWhere('chassis_code', 'VCV10')));
+        $part->fitments()->where('chassis_code', 'VCV10')->delete();
+        $this->putJson("/api/parts/{$part->id}", $this->corps($part, [$historique]))->assertUnprocessable();
+    }
+
+    public function test_une_ligne_requalifiee_ne_retrouve_pas_le_niveau_fort(): void
+    {
+        $part = $this->piece('90915-YZZD1', $this->camry, self::LIGNE_CAMRY);
+        Sanctum::actingAs(User::factory()->create(['role' => 'admin']));
+        $historique = ['vehicle_model_id' => $this->camry->id] + self::LIGNE_CAMRY;
+
+        // La ligne en place est requalifiée (niveau candidat, ou bornes) : elle
+        // n'est plus l'empreinte historique.
+        $part->fitments()->sole()->update(['evidence_level' => 'aftermarket_crossref']);
+        $this->putJson("/api/parts/{$part->id}", $this->corps($part, [$historique]))
+            ->assertUnprocessable()->assertJsonValidationErrors('fitments.0.evidence_sources');
+
+        $part->fitments()->sole()->update(['evidence_level' => 'dealer_catalog', 'year_to' => 1994]);
+        $this->putJson("/api/parts/{$part->id}", $this->corps($part, [$historique]))->assertUnprocessable();
+        $this->assertSame('candidate', $this->verdict($part, $this->camry, 1992)['status']);
+    }
+
+    public function test_la_creation_et_les_autres_ecritures_n_heritent_pas_de_l_exception(): void
+    {
+        $part = $this->piece('90915-YZZD1', $this->camry, self::LIGNE_CAMRY);
+        Sanctum::actingAs(User::factory()->create(['role' => 'admin']));
+        $historique = ['vehicle_model_id' => $this->camry->id] + self::LIGNE_CAMRY;
+
+        // Création, même avec la référence et la ligne de l'historique, une
+        // fois la pièce d'origine disparue.
+        $corps = $this->corps($part, [$historique]);
+        $part->fitments()->delete();
+        $part->forceDelete();
+        $this->postJson('/api/parts', $corps)->assertUnprocessable()->assertJsonValidationErrors('fitments.0.evidence_sources');
+
+        // Mise à jour d'UNE AUTRE pièce, sans ligne historique en place.
+        $this->piece('90915-YZZD1', $this->camry, self::LIGNE_CAMRY);
+        $autre = $this->piece('AUTRE-YZZD9', $this->modele('es-xv20', 'ES', 'XV20'), ['evidence_level' => 'aftermarket_crossref', 'evidence_sources' => self::SOURCES_CAMRY]);
+        $this->putJson("/api/parts/{$autre->id}", $this->corps($autre, [$historique]))->assertUnprocessable();
+
+        // Changer la référence de la pièce en même temps : l'empreinte change.
+        $pieceHistorique = Part::where('sku', '90915-YZZD1')->firstOrFail();
+        $this->putJson("/api/parts/{$pieceHistorique->id}", ['sku' => 'RENOMMEE-YZZD1'] + $this->corps($pieceHistorique, [$historique]))
+            ->assertUnprocessable();
+
+        // Numéros OEM : jamais d'exception.
+        $this->postJson('/api/oem-numbers', ['number' => '90915-YZZD1', 'fitments' => [$historique]])
+            ->assertUnprocessable()->assertJsonValidationErrors('fitments.0.evidence_sources');
+    }
+
+    public function test_des_doublons_ne_multiplient_pas_l_exception(): void
+    {
+        $part = $this->piece('90915-YZZD1', $this->camry, self::LIGNE_CAMRY);
+        Sanctum::actingAs(User::factory()->create(['role' => 'admin']));
+        $historique = ['vehicle_model_id' => $this->camry->id] + self::LIGNE_CAMRY;
+
+        $this->putJson("/api/parts/{$part->id}", $this->corps($part, [$historique, $historique]))
+            ->assertUnprocessable()->assertJsonValidationErrors('fitments.1.evidence_sources')
+            ->assertJsonMissingValidationErrors('fitments.0.evidence_sources');
+        $this->assertCount(1, $part->fresh()->fitments);
+    }
+
     // ── 3. Verdict et liste paginée cohérents ─────────────────────────
 
     public function test_le_verdict_et_la_liste_paginee_restent_coherents(): void

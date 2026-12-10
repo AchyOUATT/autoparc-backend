@@ -30,10 +30,11 @@ final class PreuveCapableDeConfirmer implements DataAwareRule, ValidationRule
     private array $data = [];
 
     /**
-     * @param  bool  $lignesDePiece  true pour /api/parts : seules les lignes
-     *                               `part_fitments` peuvent relever de PreuvesHistoriques.
+     * @param  ?Part  $piece  la pièce de la route de MISE À JOUR (PUT /api/parts/{part}).
+     *                        null pour une création et pour les numéros OEM : ils n'héritent
+     *                        jamais de l'exception historique.
      */
-    public function __construct(private readonly bool $lignesDePiece = false) {}
+    public function __construct(private readonly ?Part $piece = null) {}
 
     public function setData(array $data): static
     {
@@ -52,9 +53,9 @@ final class PreuveCapableDeConfirmer implements DataAwareRule, ValidationRule
         if ($urls === [] || FitmentEvidenceSource::confirmingUrls($urls) !== []) {
             return; // l'absence de source est déjà refusée par required_if
         }
-        // Réédition À L'IDENTIQUE d'une preuve historique identifiée (PUT qui
-        // renvoie la ligne telle quelle) : admise, sans valoir validation.
-        // Toute ligne nouvelle ou modifiée sort de l'exception.
+        // Réédition À L'IDENTIQUE d'une preuve historique identifiée ENCORE EN
+        // PLACE sur la pièce mise à jour : admise, sans valoir validation.
+        // Création, ligne nouvelle, retirée ou modifiée : hors exception.
         if ($this->ligneHistoriqueInchangee($attribute)) {
             return;
         }
@@ -67,16 +68,15 @@ final class PreuveCapableDeConfirmer implements DataAwareRule, ValidationRule
 
     private function ligneHistoriqueInchangee(string $attribute): bool
     {
-        $ligne = Arr::get($this->data, preg_replace('/\.evidence_sources$/', '', $attribute));
-        if (! $this->lignesDePiece || ! is_array($ligne)) {
+        if ($this->piece === null || ! preg_match('/^fitments\.(\d+)\.evidence_sources$/', $attribute, $m)) {
             return false;
         }
-        $sku = $this->data['sku'] ?? null;
-        if (! is_string($sku) || $sku === '') {
-            $route = request()->route('part');
-            $sku = $route instanceof Part ? $route->sku : (is_scalar($route) ? Part::query()->whereKey($route)->value('sku') : null);
+        $lignes = $this->data['fitments'] ?? null;
+        $rang = (int) $m[1];
+        if (! is_array($lignes) || ! is_array($lignes[$rang] ?? null)) {
+            return false;
         }
 
-        return is_string($sku) && PreuvesHistoriques::conserveTableau($ligne, $sku);
+        return PreuvesHistoriques::reeditionInchangee($lignes[$rang], $rang, array_values($lignes), $this->piece, $this->data['sku'] ?? null);
     }
 }

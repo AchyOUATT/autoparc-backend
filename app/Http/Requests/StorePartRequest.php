@@ -68,6 +68,17 @@ class StorePartRequest extends FormRequest
         });
     }
 
+    /** La pièce de la route de mise à jour, null à la création. */
+    private function pieceMiseAJour(): ?\App\Models\Part
+    {
+        $route = $this->route('part');
+        if ($route instanceof \App\Models\Part) {
+            return $route;
+        }
+
+        return is_scalar($route) ? \App\Models\Part::query()->find($route) : null;
+    }
+
     public function authorize(): bool
     {
         return true;
@@ -142,7 +153,7 @@ class StorePartRequest extends FormRequest
             'fitments.*.evidence_level'     => ['nullable', Rule::in(\App\Support\FitmentEvidence::LEVELS)],
             'fitments.*.evidence_sources'   => ['nullable', 'array', 'max:20',
                 'required_if:fitments.*.evidence_level,'.implode(',', \App\Support\FitmentEvidence::SUFFICIENT),
-                new \App\Rules\PreuveCapableDeConfirmer(lignesDePiece: true)],
+                new \App\Rules\PreuveCapableDeConfirmer($this->pieceMiseAJour())],
             'fitments.*.evidence_sources.*' => ['string', 'url:http,https', 'max:500'],
             'fitments.*.verified_on'        => ['nullable', 'date', 'before_or_equal:today',
                 'required_if:fitments.*.evidence_level,'.\App\Support\FitmentEvidence::HUMAN_VERIFIED],

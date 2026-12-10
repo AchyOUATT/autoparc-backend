@@ -64,9 +64,26 @@ choisit un niveau qui reste candidat (`aftermarket_crossref`, `unverified`) ou
 apporte une source constructeur ou concessionnaire.
 
 Seule exception en écriture : un `PUT /api/parts/{id}` qui renvoie **à
-l'identique** une preuve historique identifiée (le PUT supprime et recrée les
-lignes ; un éditeur qui omet les clés de preuve les voit conservées, voir
-`ConservationRestrictionsFitment`).
+l'identique** une preuve historique identifiée **encore en place** sur la pièce
+mise à jour (le PUT supprime et recrée les lignes ; un éditeur qui omet les
+clés de preuve les voit conservées, voir `ConservationRestrictionsFitment`).
+Le contrôle se fait avant le remplacement des lignes et exige :
+
+- une pièce existante (la route de mise à jour) : la **création**, et
+  `POST /api/oem-numbers`, n'héritent jamais de l'exception ;
+- une ligne **enregistrée aujourd'hui** sur cette pièce, de même modèle, même
+  finition et même empreinte que la ligne reçue : une ligne retirée, requalifiée
+  ou jamais enregistrée ne revient pas au niveau fort par l'API ;
+- la référence de la pièce inchangée (elle entre dans l'empreinte) ;
+- au plus autant de lignes renvoyées que de lignes en place : des doublons ne
+  multiplient pas l'exception.
+
+**Limite connue** : seule l'API contrôle cela. Les chemins d'écriture qui
+passent par la base sans validation (migrations de données, seeders,
+commandes artisan, SQL direct) peuvent recréer une ligne portant une
+empreinte historique, et la lecture (verdict, listes) la traiterait alors
+comme historique. Ces chemins relèvent de la revue de code ; le garde-fou
+d'API ne les couvre pas, et rien n'est écrit en base pour s'en prémunir.
 
 Aucune migration : rien n'est écrit en base, la règle est évaluée à la lecture.
 

@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\Part;
 use App\Models\PartFitment;
 use App\Models\Trim;
 use App\Models\VehicleModel;
@@ -65,41 +66,95 @@ final class PreuvesHistoriques
         if (self::EMPREINTES === []) {
             return false;
         }
-        $valeurs = [];
-        foreach (self::CHAMPS as $champ) {
-            $valeurs[$champ] = $fitment->{$champ}; // valeurs castées (booléen, liste)
-        }
-        $colonnes = self::colonnes($valeurs);
-        if (! in_array(self::hacher($colonnes), array_column(self::EMPREINTES, 0), true)) {
-            return false;
-        }
 
-        return isset(self::EMPREINTES[self::empreinte(
-            $fitment->part?->sku,
-            $fitment->vehicleModel?->slug,
-            $fitment->trim?->name,
-            $colonnes,
-        )]);
+        return isset(self::EMPREINTES[self::empreinteEnregistree($fitment)]);
     }
 
     /**
-     * Même question pour une ligne reçue par l'API (avant enregistrement).
+     * Empreinte d'une ligne enregistrée, ou null si elle ne peut pas en avoir
+     * une (aucune empreinte historique ne partage ses colonnes).
+     */
+    public static function empreinteEnregistree(PartFitment $fitment): ?string
+    {
+        $valeurs = [];
+        foreach (self::CHAMPS as $champ) {
+            $valeurs[$champ] = $fitment->{$champ};
+        }
+
+        return self::empreinte(
+            $fitment->part?->sku,
+            $fitment->vehicleModel?->slug,
+            $fitment->trim?->name,
+            self::colonnes($valeurs),
+        );
+    }
+
+    /**
+     * Empreinte d'une ligne reçue par l'API, rattachée à la référence donnée.
      *
      * @param  array<string, mixed>  $ligne
      */
-    public static function conserveTableau(array $ligne, ?string $sku): bool
+    public static function empreinteRecue(array $ligne, ?string $sku): string
     {
-        if (self::EMPREINTES === []) {
-            return false;
-        }
-        $colonnes = self::colonnes($ligne);
-        if (! in_array(self::hacher($colonnes), array_column(self::EMPREINTES, 0), true)) {
-            return false;
-        }
-        $modele = isset($ligne['vehicle_model_id']) ? VehicleModel::query()->whereKey($ligne['vehicle_model_id'])->value('slug') : null;
-        $finition = isset($ligne['trim_id']) ? Trim::query()->whereKey($ligne['trim_id'])->value('name') : null;
+        $modele = ! empty($ligne['vehicle_model_id']) ? VehicleModel::query()->whereKey($ligne['vehicle_model_id'])->value('slug') : null;
+        $finition = ! empty($ligne['trim_id']) ? Trim::query()->whereKey($ligne['trim_id'])->value('name') : null;
 
-        return isset(self::EMPREINTES[self::empreinte($sku, $modele, $finition, $colonnes)]);
+        return self::empreinte($sku, $modele, $finition, self::colonnes($ligne));
+    }
+
+    /**
+     * Réédition à l'identique, à l'ÉCRITURE : la ligne reçue est-elle une
+     * preuve historique qui est ENCORE EN PLACE sur cette pièce ?
+     *
+     * Trois conditions, toutes jugées AVANT le remplacement des lignes (le PUT
+     * supprime puis recrée) :
+     *  1. la pièce existe déjà : la création n'hérite jamais de l'exception ;
+     *  2. la pièce porte aujourd'hui une ligne enregistrée de même modèle et
+     *     de même finition, historique, dont l'empreinte est celle de la ligne
+     *     reçue : une ligne retirée, requalifiée ou jamais enregistrée ne
+     *     revient pas par l'API ;
+     *  3. chaque ligne existante n'est « renvoyée » qu'une fois : des doublons
+     *     ne multiplient pas l'exception.
+     * La référence est celle de la pièce existante : un PUT qui la change
+     * crée des lignes dont l'empreinte n'est plus la même (donc refusées).
+     *
+     * @param  array<string, mixed>  $ligne  la ligne reçue
+     * @param  list<mixed>  $lignesRecues  toutes les lignes du même appel
+     */
+    public static function reeditionInchangee(array $ligne, int $rang, array $lignesRecues, ?Part $piece, mixed $skuRecu): bool
+    {
+        if (self::EMPREINTES === [] || $piece === null || ! $piece->exists || $piece->sku === null || $piece->sku === '') {
+            return false;
+        }
+        if ($skuRecu !== null && $skuRecu !== '' && $skuRecu !== $piece->sku) {
+            return false;
+        }
+        $empreinte = self::empreinteRecue($ligne, $piece->sku);
+        if (! isset(self::EMPREINTES[$empreinte])) {
+            return false;
+        }
+
+        $enPlace = 0;
+        foreach ($piece->fitments()->with(['vehicleModel', 'trim'])->get() as $existante) {
+            $existante->setRelation('part', $piece);
+            if ((int) $existante->vehicle_model_id === (int) ($ligne['vehicle_model_id'] ?? 0)
+                && (int) $existante->trim_id === (int) ($ligne['trim_id'] ?? 0)
+                && self::empreinteEnregistree($existante) === $empreinte) {
+                $enPlace++;
+            }
+        }
+
+        $renvoyees = 0;
+        foreach (array_slice($lignesRecues, 0, $rang + 1) as $autre) {
+            if (is_array($autre)
+                && (int) ($autre['vehicle_model_id'] ?? 0) === (int) ($ligne['vehicle_model_id'] ?? 0)
+                && (int) ($autre['trim_id'] ?? 0) === (int) ($ligne['trim_id'] ?? 0)
+                && self::empreinteRecue($autre, $piece->sku) === $empreinte) {
+                $renvoyees++;
+            }
+        }
+
+        return $renvoyees <= $enPlace;
     }
 
     /** @param  array<string, mixed>  $colonnes  sortie de colonnes() */
