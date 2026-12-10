@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Services\VinDecodeService;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
@@ -54,6 +55,7 @@ class VinDecodeEngineModelTest extends TestCase
             ->assertOk()
             ->assertJsonPath('engine_code', null)
             ->assertJsonPath('nhtsa.engine_code_nhtsa', null)
+            ->assertJsonStructure(['nhtsa' => ['engine_code_nhtsa']])
             ->assertJsonPath('nhtsa.engine_model_nhtsa', $engineModel)
             ->assertJsonPath('nhtsa.engine_model_status', 'unconfirmed_indication');
 
@@ -98,6 +100,7 @@ class VinDecodeEngineModelTest extends TestCase
             ->assertOk()
             ->assertJsonPath('engine_code', null)
             ->assertJsonPath('nhtsa.engine_code_nhtsa', null)
+            ->assertJsonStructure(['nhtsa' => ['engine_code_nhtsa']])
             ->assertJsonPath('nhtsa.engine_model_nhtsa', null)
             ->assertJsonPath('nhtsa.engine_model_status', null)
             ->assertJsonPath('nhtsa.engine_configuration', null)
@@ -125,7 +128,77 @@ class VinDecodeEngineModelTest extends TestCase
             ->assertOk()
             ->assertJsonPath('engine_code', null)
             ->assertJsonPath('nhtsa.engine_code_nhtsa', null)
+            ->assertJsonStructure(['nhtsa' => ['engine_code_nhtsa']])
             ->assertJsonPath('nhtsa.engine_model_nhtsa', null);
+    }
+
+    /**
+     * Revue Dot (PR #56) : vpicDecimal() ne doit accepter que les chaînes
+     * numériques, les entiers et les flottants finis.
+     *
+     * Le corps vPIC est fourni en JSON brut pour pouvoir porter un nombre
+     * hors plage (1e400, décodé en INF) ou un booléen.
+     */
+    public static function displacementsVpic(): array
+    {
+        return [
+            'chaine "2.5"' => ['"2.5"', 2.5],
+            'entier 2' => ['2', 2],
+            'flottant 1.8' => ['1.8', 1.8],
+            'booleen true' => ['true', null],
+            'booleen false' => ['false', null],
+            'chaine "abc"' => ['"abc"', null],
+            'chaine vide' => ['""', null],
+            'nombre 1e400 (INF)' => ['1e400', null],
+            'chaine "1e400" (INF)' => ['"1e400"', null],
+            'nombre -1e400 (-INF)' => ['-1e400', null],
+            'tableau' => ['["2.5"]', null],
+            'null' => ['null', null],
+        ];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('displacementsVpic')]
+    public function test_displacement_l_n_accepte_que_des_nombres_finis(string $jsonValue, int|float|null $expected): void
+    {
+        Http::fake(['vpic.nhtsa.dot.gov/*' => Http::response(
+            '{"Results":[{"ModelYear":"2014","ErrorCode":"0","ErrorText":"0 - VIN decoded clean.","DisplacementL":'.$jsonValue.'}]}',
+            200,
+            ['Content-Type' => 'application/json'],
+        )]);
+
+        $this->getJson('/api/catalog/vin-decode/'.self::FAKE_VIN)
+            ->assertOk()
+            ->assertJsonPath('nhtsa.displacement_l', $expected);
+    }
+
+    /**
+     * NAN ne peut pas figurer dans un corps JSON : appel direct de la méthode
+     * privée pour couvrir ce cas, ainsi que les flottants INF et NAN.
+     */
+    public static function valeursDecimalDirectes(): array
+    {
+        return [
+            'NAN' => [NAN, null],
+            'INF' => [INF, null],
+            '-INF' => [-INF, null],
+            'true' => [true, null],
+            'false' => [false, null],
+            'tableau' => [[2.5], null],
+            'null' => [null, null],
+            'objet' => [new \stdClass, null],
+            '"2.5"' => ['2.5', 2.5],
+            ' 2.5 avec espaces ' => [' 2.5 ', 2.5],
+            '2' => [2, 2.0],
+            '1.8' => [1.8, 1.8],
+        ];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('valeursDecimalDirectes')]
+    public function test_vpicdecimal_rejette_les_types_non_numeriques_et_les_valeurs_non_finies(mixed $value, ?float $expected): void
+    {
+        $methode = new \ReflectionMethod(VinDecodeService::class, 'vpicDecimal');
+
+        $this->assertSame($expected, $methode->invoke(new VinDecodeService, $value));
     }
 
     public function test_nhtsa_indisponible_ne_donne_aucune_indication_moteur(): void

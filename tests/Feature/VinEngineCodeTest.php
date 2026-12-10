@@ -49,6 +49,7 @@ class VinEngineCodeTest extends TestCase
             ->assertJsonPath('vin_engine_character', '7')
             ->assertJsonPath('engine_code', null)
             ->assertJsonPath('nhtsa.engine_code_nhtsa', null)
+            ->assertJsonStructure(['nhtsa' => ['engine_code_nhtsa']])
             ->assertJsonPath('nhtsa.engine_model_nhtsa', null);
     }
 

@@ -294,12 +294,31 @@ class VinDecodeService
         return $value === '' || strcasecmp($value, 'Not Applicable') === 0 ? null : $value;
     }
 
-    /** Décimal vPIC (« 2.5 ») → float, null si absent ou non numérique. */
+    /**
+     * Décimal vPIC (« 2.5 ») → float fini, null sinon.
+     *
+     * Seuls les entiers, les flottants et les chaînes numériques sont acceptés.
+     * Les booléens (true serait converti en « 1 »), les tableaux et null sont
+     * rejetés, ainsi que tout résultat non fini (INF, NAN : « 1e400 »), qui ne
+     * peut pas être sérialisé en JSON.
+     */
     private function vpicDecimal(mixed $value): ?float
     {
-        $value = $this->cleanVpicText(is_scalar($value) ? (string) $value : null);
+        if (is_int($value) || is_float($value)) {
+            $decimal = (float) $value;
+        } elseif (is_string($value)) {
+            $text = $this->cleanVpicText($value);
 
-        return $value !== null && is_numeric($value) ? (float) $value : null;
+            if ($text === null || ! is_numeric($text)) {
+                return null;
+            }
+
+            $decimal = (float) $text;
+        } else {
+            return null;
+        }
+
+        return is_finite($decimal) ? $decimal : null;
     }
 
     // -----------------------------------------------------------------------
