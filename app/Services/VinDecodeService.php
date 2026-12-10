@@ -72,7 +72,7 @@ class VinDecodeService
      *   year_candidates: int[],
      *   vin_engine_character: string|null,
      *   engine_code:     string|null,
-     *   nhtsa:           array|null,
+     *   nhtsa:           array|null (engine_model_nhtsa = indication non confirmée ; engine_code_nhtsa toujours null),
      *   brand:           array|null,
      *   vehicle_model:   array|null,
      *   engine_type:     array|null,
@@ -148,6 +148,13 @@ class VinDecodeService
                 . "la {$generation} est proposée par défaut, vérifiez-la.";
         }
 
+        $engineModelNhtsa = $this->cleanVpicText($nhtsa['EngineModel'] ?? null);
+
+        if ($engineModelNhtsa !== null) {
+            $warnings[] = "NHTSA indique le modèle moteur « {$engineModelNhtsa} » : indication non confirmée, "
+                . "qui n'est pas forcément le code moteur constructeur complet. Vérifiez-la sur le véhicule.";
+        }
+
         // 7. Résumé NHTSA brut (utile pour pré-remplir des champs hors-base côté Flutter)
         $nhtsaSummary = $nhtsa ? [
             'make'               => $nhtsaMake,
@@ -159,7 +166,17 @@ class VinDecodeService
             'displacement_cc'    => isset($nhtsa['DisplacementCC'])  && $nhtsa['DisplacementCC']  !== '' ? (int) $nhtsa['DisplacementCC']  : null,
             'cylinders'          => isset($nhtsa['EngineCylinders']) && $nhtsa['EngineCylinders'] !== '' ? (int) $nhtsa['EngineCylinders'] : null,
             'transmission_style' => $nhtsa['TransmissionStyle']  ?? null,
-            'engine_code_nhtsa'  => $nhtsa['EngineCode']         ?? null,
+            // Contrat historique conserve : le client mobile recopie ce champ dans
+            // le code moteur. vPIC ne renvoie aucune cle `EngineCode`, et son
+            // `EngineModel` n'est pas toujours un code constructeur complet
+            // (« PE », « DOHC GDI THETA-II »). Il reste donc toujours null ;
+            // l'indication brute est exposee a part, sans valeur de code.
+            'engine_code_nhtsa'  => null,
+            'engine_model_nhtsa' => $this->cleanVpicText($nhtsa['EngineModel'] ?? null),
+            'engine_model_status' => $engineModelNhtsa !== null ? 'unconfirmed_indication' : null,
+            'engine_configuration' => $this->cleanVpicText($nhtsa['EngineConfiguration'] ?? null),
+            'engine_manufacturer' => $this->cleanVpicText($nhtsa['EngineManufacturer'] ?? null),
+            'displacement_l'     => $this->vpicDecimal($nhtsa['DisplacementL'] ?? null),
             'error_code'         => $nhtsa['ErrorCode']          ?? null,
             'error_text'         => ($nhtsa['ErrorText'] ?? '') !== '0' ? ($nhtsa['ErrorText'] ?? null) : null,
         ] : null;
@@ -263,6 +280,45 @@ class VinDecodeService
         } catch (\Throwable) {
             return null;
         }
+    }
+
+    /** Valeur texte vPIC nettoyée : espaces retirés, vide ou « Not Applicable » → null. */
+    private function cleanVpicText(mixed $value): ?string
+    {
+        if (! is_string($value)) {
+            return null;
+        }
+
+        $value = trim($value);
+
+        return $value === '' || strcasecmp($value, 'Not Applicable') === 0 ? null : $value;
+    }
+
+    /**
+     * Décimal vPIC (« 2.5 ») → float fini, null sinon.
+     *
+     * Seuls les entiers, les flottants et les chaînes numériques sont acceptés.
+     * Les booléens (true serait converti en « 1 »), les tableaux et null sont
+     * rejetés, ainsi que tout résultat non fini (INF, NAN : « 1e400 »), qui ne
+     * peut pas être sérialisé en JSON.
+     */
+    private function vpicDecimal(mixed $value): ?float
+    {
+        if (is_int($value) || is_float($value)) {
+            $decimal = (float) $value;
+        } elseif (is_string($value)) {
+            $text = $this->cleanVpicText($value);
+
+            if ($text === null || ! is_numeric($text)) {
+                return null;
+            }
+
+            $decimal = (float) $text;
+        } else {
+            return null;
+        }
+
+        return is_finite($decimal) ? $decimal : null;
     }
 
     // -----------------------------------------------------------------------

@@ -40,8 +40,12 @@ use Illuminate\Http\JsonResponse;
  *
  * `vin_engine_character` est le caractere VDS brut en position 8, pas un code
  * moteur complet. `engine_code` reste null en l'absence de correspondance
- * constructeur verifiee. `nhtsa.engine_code_nhtsa`, s'il est present, conserve
- * la reponse brute et ne doit pas etre copie comme code confirme sans controle.
+ * constructeur verifiee. vPIC ne renvoie aucune cle `EngineCode` : son champ
+ * moteur est `EngineModel`, parfois un code complet (« 2AR-FE »), parfois un
+ * simple prefixe (« PE ») ou une description (« DOHC GDI THETA-II »). Il est
+ * donc expose en `nhtsa.engine_model_nhtsa` (statut `unconfirmed_indication`),
+ * jamais comme code moteur. `nhtsa.engine_code_nhtsa` est conserve pour les
+ * clients existants mais reste toujours null.
  */
 class VinDecodeController extends Controller
 {
