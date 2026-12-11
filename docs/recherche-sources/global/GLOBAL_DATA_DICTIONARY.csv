@@ -1,0 +1,418 @@
+source,fichier,champ,role_autoparc,description_fr,exemple,type
+astra,TAS_Automobil.csv,chTypeApprovalNumber,homologation,N° de réception suisse (6 car.),1AA101,texte
+astra,TAS_Automobil.csv,VehicleType,,,Automobil,texte
+astra,TAS_Automobil.csv,versionNo,,,4,texte
+astra,TAS_Automobil.csv,definitive,,,2025-06-04,texte
+astra,TAS_Automobil.csv,chVehicleType,,,10,texte
+astra,TAS_Automobil.csv,chVehicleSubType,,,,texte
+astra,TAS_Automobil.csv,vehicleCategoryCode,technique,"Catégorie UE (M1, N1, ...)",M1,texte
+astra,TAS_Automobil.csv,makeCode,,,3003,texte
+astra,TAS_Automobil.csv,makeName,identite_marque,Marque,ALFA ROMEO,texte
+astra,TAS_Automobil.csv,commercialName,identite_modele,Dénomination commerciale (modèle + motorisation),145 1.9 TD,texte
+astra,TAS_Automobil.csv,type,code_chassis_type,Code de type constructeur (UE : type),"Toyota : XP13M, T27",texte
+astra,TAS_Automobil.csv,variant,code_chassis_type,"Variante ; pour Toyota contient le code modèle/châssis (KSP130, ZRT271) avec jokers ?",à normaliser : préfixe avant ? ou -,texte
+astra,TAS_Automobil.csv,version,code_variante_version,Version,,texte
+astra,TAS_Automobil.csv,chVinPrefix,vin_partiel,"Masque du VIN (WMI + VDS, points = libres)",VNK.L.D3.........,texte
+astra,TAS_Automobil.csv,chVehicleBodyFormCode,,,163,texte
+astra,TAS_Automobil.csv,chIsOffRoadVehicle,,,FALSE,texte
+astra,TAS_Automobil.csv,typeApprovalNumber,homologation,N° de réception CE (e11*2007/46*...) — clé de jointure vers RDW/Traficom,,texte
+astra,TAS_Automobil.csv,typeApprovalNumberExtFrom,,,,texte
+astra,TAS_Automobil.csv,typeApprovalNumberExtTo,,,,texte
+astra,TAS_Automobil.csv,manufacturerNameAndAdresse,,,"FCA ITALY S.p.A., I-10135 TORINO",texte
+astra,TAS_Automobil.csv,placeOfManufacture,,,,texte
+astra,TAS_Automobil.csv,locationOfTheManufacturerPlate,,,"im Motorraum, rechts auf Kühlertraverse",texte
+astra,TAS_Automobil.csv,locationOfTheVin,,,"im Motorraum, rechts, oben auf Federbeinabstützung",texte
+astra,TAS_Automobil.csv,identificationRemarks,,,,texte
+astra,TAS_Automobil.csv,numberOfAxles,,,2,texte
+astra,TAS_Automobil.csv,numberOfWheels,,,4,texte
+astra,TAS_Automobil.csv,axlesAndWheelsRemarks,,,,texte
+astra,TAS_Automobil.csv,gearboxEmissions1.chGearboxType,,,m5,texte
+astra,TAS_Automobil.csv,gearboxEmissions2.chGearboxType,,,,texte
+astra,TAS_Automobil.csv,gearboxEmissions3.chGearboxType,,,,texte
+astra,TAS_Automobil.csv,gearboxEmissions4.chGearboxType,,,,texte
+astra,TAS_Automobil.csv,chassisGearboxBrakesRemarks,,,", e3*71/320-91/422*0030,",texte
+astra,TAS_Automobil.csv,suspension,,,v+h= Schraubenfedern; Stossdämpfer,texte
+astra,TAS_Automobil.csv,steering,,,"mech., hydr. Lenkhilfe",texte
+astra,TAS_Automobil.csv,driveType,,,V,texte
+astra,TAS_Automobil.csv,driveTypeRemarks,,,,texte
+astra,TAS_Automobil.csv,maximumSpeedMechanicGearboxFrom,,,178,texte
+astra,TAS_Automobil.csv,maximumSpeedMechanicGearboxTo,,,,texte
+astra,TAS_Automobil.csv,maximumSpeedAutomaticGearboxFrom,,,,texte
+astra,TAS_Automobil.csv,maximumSpeedAutomaticGearboxTo,,,,texte
+astra,TAS_Automobil.csv,mainBrakeType,,,"Unterdruckhilfe, hydr. Kreise-X,
+Scheiben/Trommeln, ALB auf ",texte
+astra,TAS_Automobil.csv,secondaryBrakeType,,,Kreise der Betriebsbremse,texte
+astra,TAS_Automobil.csv,parkingBrakeType,,,"mech., Trommeln, bzw. Scheiben (ABS) auf HR",texte
+astra,TAS_Automobil.csv,sustainedActionBrakeType,,,,texte
+astra,TAS_Automobil.csv,manufacturerOfTheEngine,,,ALFA ROMEO,texte
+astra,TAS_Automobil.csv,engineType,code_moteur,Type de moteur déclaré (code moteur constructeur),"1KR-FE, 1NR-FE",texte
+astra,TAS_Automobil.csv,chWorkingPrinciple,,,Reihe-T,texte
+astra,TAS_Automobil.csv,offVehicleChargingIndex,,,FALSE,texte
+astra,TAS_Automobil.csv,chFuelType,technique,Carburant (code),D,texte
+astra,TAS_Automobil.csv,stroke,,,4,texte
+astra,TAS_Automobil.csv,numberOfCylinders,,,4,texte
+astra,TAS_Automobil.csv,engineCapacity,technique,Cylindrée (cm³),1929,texte
+astra,TAS_Automobil.csv,maximumNetPower,technique,Puissance nette max (kW),"66,00",texte
+astra,TAS_Automobil.csv,engineSpeedMaximumNetPower,,,4100,texte
+astra,TAS_Automobil.csv,maximumContinuousRatedPower,,,,texte
+astra,TAS_Automobil.csv,maximumTorque,,,"186,00",texte
+astra,TAS_Automobil.csv,engineSpeedMaximumTorque,,,2400,texte
+astra,TAS_Automobil.csv,exhaustEmissionTreatmentType,,,K,texte
+astra,TAS_Automobil.csv,exhaustEmissionTreatmentRemarks,,,1/82420043 oder 1/7747286,texte
+astra,TAS_Automobil.csv,mufflerType1,,,VS,texte
+astra,TAS_Automobil.csv,mufflerRemark1,,,1/F-L7621213/2,texte
+astra,TAS_Automobil.csv,mufflerType2,,,HS,texte
+astra,TAS_Automobil.csv,mufflerRemark2,,,1/F-L7621213/3,texte
+astra,TAS_Automobil.csv,mufflerType3,,,NS,texte
+astra,TAS_Automobil.csv,mufflerRemark3,,,1/60625536/3,texte
+astra,TAS_Automobil.csv,chEngineCodeAsMarkedOnTheEngine,code_moteur,Code moteur tel que frappé sur le bloc,1KR,texte
+astra,TAS_Automobil.csv,chLocationOfEngineCode1,,,,texte
+astra,TAS_Automobil.csv,chLocationOfEngineCode2,,,"vor Motornummer, vorn, auf Motorblock",texte
+astra,TAS_Automobil.csv,soundInsulationEngineCompartment,,,-,texte
+astra,TAS_Automobil.csv,engineRemarks,,,,texte
+astra,TAS_Automobil.csv,lengthMinimum,,,4093,texte
+astra,TAS_Automobil.csv,lengthMaximum,,,,texte
+astra,TAS_Automobil.csv,widthMinimum,,,1712,texte
+astra,TAS_Automobil.csv,widthMaximum,,,,texte
+astra,TAS_Automobil.csv,heightMinimum,,,1427,texte
+astra,TAS_Automobil.csv,heightMaximum,,,,texte
+astra,TAS_Automobil.csv,chFrontOverhangMinimum,,,887,texte
+astra,TAS_Automobil.csv,chFrontOverhangMaximum,,,,texte
+astra,TAS_Automobil.csv,rearOverhangMinimum,,,666,texte
+astra,TAS_Automobil.csv,rearOverhangMaximum,,,,texte
+astra,TAS_Automobil.csv,axleSpacingMinimum12,,,2540,texte
+astra,TAS_Automobil.csv,axleSpacingMaximum12,,,,texte
+astra,TAS_Automobil.csv,axleTrackMinimum1,,,1473,texte
+astra,TAS_Automobil.csv,axleTrackMaximum1,,,1477,texte
+astra,TAS_Automobil.csv,tyreAxleTrackMinimum1,,,"49,50",texte
+astra,TAS_Automobil.csv,tyreAxleTrackMaximum1,,,"43,0",texte
+astra,TAS_Automobil.csv,axleTrackMinimum2,,,1428,texte
+astra,TAS_Automobil.csv,axleTrackMaximum2,,,1441,texte
+astra,TAS_Automobil.csv,tyreAxleTrackMinimum2,,,"49,50",texte
+astra,TAS_Automobil.csv,tyreAxleTrackMaximum2,,,"43,0",texte
+astra,TAS_Automobil.csv,chNrOfSeatingPositionsMinimum,,,5,texte
+astra,TAS_Automobil.csv,chNrOfSeatingPositionsMaximum,,,,texte
+astra,TAS_Automobil.csv,chNrOfSeatingPositionsFrontMinimum,,,2,texte
+astra,TAS_Automobil.csv,chNrOfSeatingPositionsFrontMaximum,,,,texte
+astra,TAS_Automobil.csv,chNrOfDoors,,,2+1,texte
+astra,TAS_Automobil.csv,chPositionOfMirrors,,,links+rechts,texte
+astra,TAS_Automobil.csv,axleSpacingMinimum23,,,,texte
+astra,TAS_Automobil.csv,axleSpacingMaximum23,,,,texte
+astra,TAS_Automobil.csv,axleSpacingMinimum34,,,,texte
+astra,TAS_Automobil.csv,axleSpacingMaximum34,,,,texte
+astra,TAS_Automobil.csv,axleTrackMinimum3,,,,texte
+astra,TAS_Automobil.csv,axleTrackMaximum3,,,,texte
+astra,TAS_Automobil.csv,tyreAxleTrackMinimum3,,,,texte
+astra,TAS_Automobil.csv,tyreAxleTrackMaximum3,,,,texte
+astra,TAS_Automobil.csv,axleTrackMinimum4,,,,texte
+astra,TAS_Automobil.csv,axleTrackMaximum4,,,,texte
+astra,TAS_Automobil.csv,tyreAxleTrackMinimum4,,,,texte
+astra,TAS_Automobil.csv,tyreAxleTrackMaximum4,,,,texte
+astra,TAS_Automobil.csv,vehicleDimensionsRemarks,,,,texte
+astra,TAS_Automobil.csv,chTowableMassesBoolean,,,TRUE,texte
+astra,TAS_Automobil.csv,permissibleWeightAndMassesRemarks,,,,texte
+astra,TAS_Automobil.csv,chRemarks,,,"28) gilt auch für Nennleistungsdrehzahl 4200 /min
+29) gilt a",texte
+astra,TAS_Automobil.csv,chMassOfTheVehicleInRunningOrderMinimum,,,1285,texte
+astra,TAS_Automobil.csv,chMassOfTheVehicleInRunningOrderMaximum,,,,texte
+astra,TAS_Automobil.csv,technicallyPermissibleMaximumLadenMassMinimum,,,1730,texte
+astra,TAS_Automobil.csv,technicallyPermissibleMaximumLadenMassMaximum,,,,texte
+astra,TAS_Automobil.csv,chTechnicallyPermMassFrontAxleMin,,,950,texte
+astra,TAS_Automobil.csv,chTechnicallyPermMassFrontAxleMax,,,,texte
+astra,TAS_Automobil.csv,chTechnicallyPermMassRearAxleMin,,,850,texte
+astra,TAS_Automobil.csv,chTechnicallyPermMassRearAxleMax,,,,texte
+astra,TAS_Automobil.csv,chTechnicallyPermMassRoof,,,80,texte
+astra,TAS_Automobil.csv,chIsSuitableToCarryLoadsOnRoof,,,TRUE,texte
+astra,TAS_Automobil.csv,chTechPermTowMassBrakedTrailMech,,,1300,texte
+astra,TAS_Automobil.csv,chTechPermTowMassBrakedTrailAutom,,,,texte
+astra,TAS_Automobil.csv,chTechPermTowMassUnbrTrailerMech,,,350,texte
+astra,TAS_Automobil.csv,chTechPermTowMassUnbrTrailerAutom,,,,texte
+astra,TAS_Automobil.csv,chTechPermTowMassInertiaBrakedTrailMech,,,,texte
+astra,TAS_Automobil.csv,chTechPermTowMassInertiaBrakedTrailAutom,,,,texte
+astra,TAS_Automobil.csv,chTechPermTowMassCentAxTrailMech,,,,texte
+astra,TAS_Automobil.csv,chTechPermTowMassCentAxTrailAutom,,,,texte
+astra,TAS_Automobil.csv,chTechPermTowMassCentAxTrailAbsMech,,,,texte
+astra,TAS_Automobil.csv,chTechPermTowMassCentAxTrailAbsAutom,,,,texte
+astra,TAS_Automobil.csv,chTechPermTowMassTurntableTrailMech,,,,texte
+astra,TAS_Automobil.csv,chTechPermTowMassTurntableTrailAutom,,,,texte
+astra,TAS_Automobil.csv,chTechPermTowMassTurntableTrailAbsMech,,,,texte
+astra,TAS_Automobil.csv,chTechPermTowMassTurntableTrailAbsAutom,,,,texte
+astra,TAS_Automobil.csv,chTechPermTowMassSemiTrailerMech,,,,texte
+astra,TAS_Automobil.csv,chTechPermTowMassSemiTrailerAutom,,,,texte
+astra,TAS_Automobil.csv,chTechPermTowMassSemiTrailerAbsMech,,,,texte
+astra,TAS_Automobil.csv,chTechPermTowMassSemiTrailerAbsAutom,,,,texte
+astra,TAS_Automobil.csv,techPermMaxMassCombinTrailMech,,,,texte
+astra,TAS_Automobil.csv,techPermMaxMassCombinTrailAutom,,,,texte
+astra,TAS_Automobil.csv,chTechPermMaxStatVertMassCouplPtMech,,,,texte
+astra,TAS_Automobil.csv,chTechPermMaxStatVertMassCouplPtAutom,,,,texte
+astra,TAS_Automobil.csv,chTowFactorMech,,,,texte
+astra,TAS_Automobil.csv,chTowFactorAutom,,,,texte
+astra,TAS_Automobil.csv,chTyreRims,,,"175/65R14 82T, 185/60R14 82H; 5 1/2x14 ET43
+195/50R15 82H/82",texte
+astra,TAS_Automobil.csv,tyreRimsRemarks,,,,texte
+astra,TAS_Automobil.csv,chRemarksAddendum1,,,,texte
+astra,TAS_Automobil.csv,chRemarksAddendum2,,,,texte
+astra,TAS_Automobil.csv,chRemarksAddendum3,,,,texte
+astra,TAS_Automobil.csv,chRemarksAddendum4,,,,texte
+astra,TAS_Automobil.csv,chRemarksAddendum5,,,,texte
+astra,TAS_Automobil.csv,dateOfApproval,annee_homologation,Date de la réception par type suisse — ni année-modèle ni fabrication,1996-01-18,texte
+astra,TAS_Automobil.csv,dateOfLastChange,,,2025-06-04T05:55:05.744292Z,texte
+astra,TAS_Automobil.csv,changingPositions,,,68,texte
+astra,TAS_Automobil.csv,cancelationDate,,,,texte
+astra,TAS_Automobil.csv,reasonOfCancelation,,,,texte
+astra,TAS_Automobil.csv,dateOfApprovalExpiry,,,2000-12-31,texte
+astra,TAS_Automobil.csv,reasonOfApprovalExpiry,,,Z,texte
+astra,TAS_Automobil.csv,sourceChTypeApprovalNumber,,,,texte
+astra,TAS_Automobil.csv,sourceChTypeApprovalNumberParallel,,,,texte
+astra,TAS_Automobil.csv,goodToPrint,,,2025-06-04,texte
+astra,TAS_Automobil.csv,techTypeAdditionalInformation,,,930B4A,texte
+astra,TAS_Automobil.csv,exhaustRegNr,,,NA,texte
+astra,TAS_Automobil.csv,smokeRegNr,,,NA,texte
+astra,TAS_Automobil.csv,soundRegNr,,,NA,texte
+astra,TAS_Automobil.csv,consumptionRegNr,,,NA,texte
+astra,TAS_Automobil.csv,brakeRegNr,,,NA,texte
+astra,TAS_Automobil.csv,businessId,,,8500,texte
+astra,TAS_Emission.csv,chTypeApprovalNumber,homologation,N° de réception suisse (6 car.),1AA101,texte
+astra,TAS_Emission.csv,makeName,identite_marque,Marque,ALFA ROMEO,texte
+astra,TAS_Emission.csv,VehicleType,,,Automobil,texte
+astra,TAS_Emission.csv,commercialName,identite_modele,Dénomination commerciale (modèle + motorisation),145 1.9 TD,texte
+astra,TAS_Emission.csv,totalnumberchGearboxType,,,1,texte
+astra,TAS_Emission.csv,gearboxNumber,,,1,texte
+astra,TAS_Emission.csv,chGearboxType,,,m5,texte
+astra,TAS_Emission.csv,chMapping,,,,texte
+astra,TAS_Emission.csv,versionDefined,,,930A4A,texte
+astra,TAS_Emission.csv,chFinalDriveRatio,,,"3,17",texte
+astra,TAS_Emission.csv,primaryFuelConsumption,,,"6,40",texte
+astra,TAS_Emission.csv,primaryEmissionCo2,,,171,texte
+astra,TAS_Emission.csv,electricEnergyConsumption,,,,texte
+astra,TAS_Emission.csv,primaryFuelConsumptionWltp,,,,texte
+astra,TAS_Emission.csv,primaryEmissionCo2Wltp,,,,texte
+astra,TAS_Emission.csv,electricEnergyConsumptionWltp,,,,texte
+astra,TAS_Emission.csv,euRecommendationNumber,,,,texte
+astra,TAS_Emission.csv,approvalNumberExhaustEmission,,,e3*70/220-94/12*0094*4,texte
+astra,TAS_Emission.csv,approvalNumberExhaustEmissionExtFrom,,,,texte
+astra,TAS_Emission.csv,approvalNumberExhaustEmissionExtTo,,,,texte
+astra,TAS_Emission.csv,exhaustEmissionTestProcedureId,,,,texte
+astra,TAS_Emission.csv,approvalNumberSoundEmission,,,e3*70/157-92/97*0146*4,texte
+astra,TAS_Emission.csv,approvalNumberSoundEmissionExtFrom,,,,texte
+astra,TAS_Emission.csv,approvalNumberSoundEmissionExtTo,,,,texte
+astra,TAS_Emission.csv,soundEmissionTestProcedureId,,,,texte
+astra,TAS_Emission.csv,approvalNumberFuelConsumption,,,e3*80/1268-93/116*0221*3,texte
+astra,TAS_Emission.csv,approvalNumberFuelConsumptionExtFrom,,,,texte
+astra,TAS_Emission.csv,approvalNumberFuelConsumptionExtTo,,,,texte
+astra,TAS_Emission.csv,approvalNumberSmokeEmission,,,e3*72/306-89/491*0030*4,texte
+astra,TAS_Emission.csv,approvalNumberSmokeEmissionExtFrom,,,,texte
+astra,TAS_Emission.csv,approvalNumberSmokeEmissionExtTo,,,,texte
+astra,TAS_Emission.csv,exhaustEmissionLevelCode,,,AABB,texte
+astra,TAS_Emission.csv,exhaustEmissionLevelCodeShort,,,B02,texte
+astra,TAS_Emission.csv,primaryEmissionCo,,,"0,7200",texte
+astra,TAS_Emission.csv,primaryEmissionThc,,,"0,6600",texte
+astra,TAS_Emission.csv,primaryEmissionNox,,,,texte
+astra,TAS_Emission.csv,primaryEmissionThcAndNox,,,,texte
+astra,TAS_Emission.csv,scNo2,,,,texte
+astra,TAS_Emission.csv,scNh3,,,,texte
+astra,TAS_Emission.csv,scCo2,,,,texte
+astra,TAS_Emission.csv,scConsumption,,,,texte
+astra,TAS_Emission.csv,primaryEmissionParticulates,,,"0,0660",texte
+astra,TAS_Emission.csv,primaryEmissionNrOfParticles,,,,texte
+astra,TAS_Emission.csv,primaryEmissionExponentParticles,,,,texte
+astra,TAS_Emission.csv,primaryEmissionNmhc,,,,texte
+astra,TAS_Emission.csv,secondaryEmissionCo,,,"0,200",texte
+astra,TAS_Emission.csv,secondaryEmissionThc,,,,texte
+astra,TAS_Emission.csv,secondaryEmissionNox,,,,texte
+astra,TAS_Emission.csv,secondaryEmissionThcAndNox,,,,texte
+astra,TAS_Emission.csv,secondaryEmissionNmhc,,,"0,20",texte
+astra,TAS_Emission.csv,secondaryEmissionCh4,,,,texte
+astra,TAS_Emission.csv,tC_NO2,,,,texte
+astra,TAS_Emission.csv,tC_NH3,,,,texte
+astra,TAS_Emission.csv,tC_CO2,,,,texte
+astra,TAS_Emission.csv,tC_Consumption,,,,texte
+astra,TAS_Emission.csv,secondaryEmissionParticulates,,,,texte
+astra,TAS_Emission.csv,secondaryEmissionNrOfParticles,,,,texte
+astra,TAS_Emission.csv,secondaryEmissionExponentParticles,,,,texte
+astra,TAS_Emission.csv,emissionTestProcedureIVThc,,,"470,00",texte
+astra,TAS_Emission.csv,emissionTestProcedureVICo,,,,texte
+astra,TAS_Emission.csv,emissionTestProcedureVIThc,,,,texte
+astra,TAS_Emission.csv,elrTest,,,,texte
+astra,TAS_Emission.csv,soundEmissionLevelCode,,,GAAA,texte
+astra,TAS_Emission.csv,soundEmissionTestMethode,,,y,texte
+astra,TAS_Emission.csv,soundEmissionTestRemarks,,,,texte
+astra,TAS_Emission.csv,soundLevelDriveBy,,,"74,0",texte
+astra,TAS_Emission.csv,soundLevelStationary,,,"80,0",texte
+astra,TAS_Emission.csv,soundLevelStatEngineSpeed,,,3075,texte
+astra,TAS_Emission.csv,smokeEmissionLevelCode,,,RAAA,texte
+astra,TAS_Emission.csv,smokeCorrectedAbsorptionCoeff,,,"1,780",texte
+astra,TAS_Emission.csv,smokeEngineSpeed,,,5000,texte
+astra,TAS_Emission.csv,secondaryFuelConsumption,,,,texte
+astra,TAS_Emission.csv,secondaryEmissionCo2,,,,texte
+astra,TAS_Emission.csv,electricDriveModeRangeFrom,,,,texte
+astra,TAS_Emission.csv,electricDriveModeRangeTo,,,,texte
+astra,TAS_Emission.csv,secondaryFuelConsumptionWltp,,,,texte
+astra,TAS_Emission.csv,secondaryEmissionCo2Wltp,,,,texte
+astra,TAS_Emission.csv,electricDriveModeRangeFromWltp,,,,texte
+astra,TAS_Emission.csv,electricDriveModeRangeToWltp,,,,texte
+astra,TAS_Emission.csv,idlingRotationalSpeedMin,,,,texte
+astra,TAS_Emission.csv,idlingRotationalSpeedMax,,,,texte
+astra,TAS_Emission.csv,idlingCo,,,,texte
+astra,TAS_Emission.csv,idlingCo2,,,,texte
+astra,TAS_Emission.csv,idlingHc,,,,texte
+astra,TAS_Emission.csv,increasedIdlingRotationalSpeedMin,,,,texte
+astra,TAS_Emission.csv,increasedIdlingRotationalSpeedMax,,,,texte
+astra,TAS_Emission.csv,increasedIdlingCo,,,,texte
+astra,TAS_Emission.csv,increasedIdlingHc,,,,texte
+astra,TAS_Emission.csv,compressionIgnitionIdlingRotationalSpeedMin,,,,texte
+astra,TAS_Emission.csv,compressionIgnitionIdlingRotationalSpeedMax,,,,texte
+astra,TAS_Emission.csv,kValue,,,,texte
+astra,TAS_Emission.csv,gearAndEmissionGeneralRemarks,,,", , , , , ,",texte
+ademe,ademe-car-labelling.csv,Marque,identite_marque,Marque,RENAULT,texte
+ademe,ademe-car-labelling.csv,Libellé modèle,identite_modele,Libellé modèle,KANGOO,texte
+ademe,ademe-car-labelling.csv,Modèle,identite_modele,Modèle,KANGOO,texte
+ademe,ademe-car-labelling.csv,Groupe,,,RENAULT,texte
+ademe,ademe-car-labelling.csv,Description Commerciale,code_variante_version,Version commerciale,KANGOO (130ch),texte
+ademe,ademe-car-labelling.csv,Energie,technique,Énergie,ESSENCE,texte
+ademe,ademe-car-labelling.csv,Carrosserie,,,COMBISPACE,texte
+ademe,ademe-car-labelling.csv,Cylindrée,technique,Cylindrée (cm³),1332,texte
+ademe,ademe-car-labelling.csv,Gamme,,,INFERIEURE,texte
+ademe,ademe-car-labelling.csv,Puissance fiscale,,,7,texte
+ademe,ademe-car-labelling.csv,Puissance maximale,,,"96,000",texte
+ademe,ademe-car-labelling.csv,Puissance nominale électrique,,,"80,900",texte
+ademe,ademe-car-labelling.csv,Poids à vide,,,1519,texte
+ademe,ademe-car-labelling.csv,Rapport poids-puissance,,,"0,06",texte
+ademe,ademe-car-labelling.csv,Type de boite,,,AUTOMATIQUE,texte
+ademe,ademe-car-labelling.csv,Nombre rapports,,,7,texte
+ademe,ademe-car-labelling.csv,Conso basse vitesse Min,,,"8,461",texte
+ademe,ademe-car-labelling.csv,Conso basse vitesse Max,,,"9,020",texte
+ademe,ademe-car-labelling.csv,Conso moyenne vitesse Min,,,"6,372",texte
+ademe,ademe-car-labelling.csv,Conso moyenne vitesse Max,,,"7,204",texte
+ademe,ademe-car-labelling.csv,Conso haute vitesse Min,,,"5,681",texte
+ademe,ademe-car-labelling.csv,Conso haute vitesse Max,,,"6,695",texte
+ademe,ademe-car-labelling.csv,Conso T-haute vitesse Min,,,"6,990",texte
+ademe,ademe-car-labelling.csv,Conso T-haute vitesse Max,,,"8,845",texte
+ademe,ademe-car-labelling.csv,Conso vitesse mixte Min,,,"6,656",texte
+ademe,ademe-car-labelling.csv,Conso vitesse mixte Max,,,"7,871",texte
+ademe,ademe-car-labelling.csv,Conso elec Min,,,,texte
+ademe,ademe-car-labelling.csv,Conso elec Max,,,"179,000",texte
+ademe,ademe-car-labelling.csv,Autonomie elec Min,,,,texte
+ademe,ademe-car-labelling.csv,Autonomie elec Max,,,"200,000",texte
+ademe,ademe-car-labelling.csv,Autonomie elec urbain Min,,,,texte
+ademe,ademe-car-labelling.csv,Autonomie elec urbain Max,,,"265,000",texte
+ademe,ademe-car-labelling.csv,CO2 basse vitesse Min,,,"191,87",texte
+ademe,ademe-car-labelling.csv,CO2 basse vitesse Max,,,"204,52",texte
+ademe,ademe-car-labelling.csv,CO2 moyenne vitesse Min,,,"144,41",texte
+ademe,ademe-car-labelling.csv,CO2 moyenne vitesse Max,,,"163,26",texte
+ademe,ademe-car-labelling.csv,CO2 haute vitesse Min,,,"128,69",texte
+ademe,ademe-car-labelling.csv,CO2 haute vitesse Max,,,"151,70",texte
+ademe,ademe-car-labelling.csv,CO2 T-haute vitesse Min,,,"158,44",texte
+ademe,ademe-car-labelling.csv,CO2 T-haute vitesse Max,,,"200,55",texte
+ademe,ademe-car-labelling.csv,CO2 vitesse mixte Min,,,"150,86",texte
+ademe,ademe-car-labelling.csv,CO2 vitesse mixte Max,,,"178,42",texte
+ademe,ademe-car-labelling.csv,Essai CO2 type 1,,,"0,234",texte
+ademe,ademe-car-labelling.csv,Essai HC,,,"0,012",texte
+ademe,ademe-car-labelling.csv,Essai Nox,,,"0,022",texte
+ademe,ademe-car-labelling.csv,Essai HCNox,,,,texte
+ademe,ademe-car-labelling.csv,Essai particules,,,"0,001",texte
+ademe,ademe-car-labelling.csv,Masse OM Min,,,1594,texte
+ademe,ademe-car-labelling.csv,Masse OM Max,,,1594,texte
+ademe,ademe-car-labelling.csv,Bonus-Malus,,,Malus,texte
+ademe,ademe-car-labelling.csv,Barème Bonus-Malus,,,1901,texte
+ademe,ademe-car-labelling.csv,Prix véhicule,,,31000,texte
+kea,한국에너지공단_자동차_표시연비_정보_20260424.csv,모델명,identite_modele,Nom de modèle (coréen ou latin),한국쓰리축1톤롱바디EV트럭(포터),texte
+kea,한국에너지공단_자동차_표시연비_정보_20260424.csv,제조(수입사),identite_marque,Constructeur / importateur (coréen),주식회사 한국쓰리축,texte
+kea,한국에너지공단_자동차_표시연비_정보_20260424.csv,차종,technique,"Type de véhicule (승용차 = voiture, 화물차 = utilitaire)",화물차,texte
+kea,한국에너지공단_자동차_표시연비_정보_20260424.csv,유형,,,일반형,texte
+kea,한국에너지공단_자동차_표시연비_정보_20260424.csv,복합_연비,environnement,Consommation mixte (km/L),2.8,texte
+kea,한국에너지공단_자동차_표시연비_정보_20260424.csv,1회충전주행거리,,,185,texte
+kea,한국에너지공단_자동차_표시연비_정보_20260424.csv,도심_연비,,,3.2,texte
+kea,한국에너지공단_자동차_표시연비_정보_20260424.csv,고속도로_연비,,,2.4,texte
+kea,한국에너지공단_자동차_표시연비_정보_20260424.csv,등급,,,5등급,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,ajoneuvoluokka,technique,Catégorie UE,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,ensirekisterointipvm,annee_premiere_immatriculation,Date de 1re immatriculation (en Finlande ou ailleurs ; doc Traficom),,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,ajoneuvoryhma,,,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,ajoneuvonkaytto,,,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,variantti,code_chassis_type,Variante d'homologation (Toyota : ZZE121(W)),,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,versio,code_variante_version,Version d'homologation,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,kayttoonottopvm,annee_mise_en_service,"Date de mise en service (souvent proche de la fabrication ; AAAAMMJJ, 0000 = inconnue)",,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,vari,,,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,ovienLukumaara,,,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,korityyppi,,,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,ohjaamotyyppi,,,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,istumapaikkojenLkm,,,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,omamassa,,,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,teknSuurSallKokmassa,,,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,tieliikSuurSallKokmassa,,,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,ajonKokPituus,,,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,ajonLeveys,,,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,ajonKorkeus,,,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,kayttovoima,technique,"Énergie (code, voir luokitukset)",,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,iskutilavuus,technique,Cylindrée (cm³),,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,suurinNettoteho,,,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,sylintereidenLkm,,,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,ahdin,,,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,sahkohybridi,,,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,sahkohybridinluokka,,,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,merkkiSelvakielinen,identite_marque,Marque,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,mallimerkinta,identite_modele,"Désignation modèle libre (contient souvent le code châssis Toyota, ex. ZZE121L-DWMNKW)",,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,vaihteisto,,,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,vaihteidenLkm,,,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,kaupallinenNimi,identite_modele,Nom commercial,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,voimanvalJaTehostamistapa,,,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,tyyppihyvaksyntanro,homologation,N° de réception CE,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,yksittaisKayttovoima,,,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,kunta,,,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,NEDC_Co2,,,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,NEDC2_Co2,,,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,WLTP_Co2,,,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,WLTP2_Co2,,,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,matkamittarilukema,,,,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,valmistenumero2,vin_partiel,10 premiers caractères du VIN (WMI+VDS+chiffre),JTNBV56E20,texte
+traficom_parc,tieliikenteen_avoindata_30_09_2026.csv,jarnro,,,,texte
+traficom_wvta,wvta.zip/VERSIO.del (sans en-tête ; ordre = Aineistokuvaus.pdf),VERSIO_ID,,,,texte
+traficom_wvta,wvta.zip/VERSIO.del (sans en-tête ; ordre = Aineistokuvaus.pdf),HYVAKSYNTAMAA,,,,texte
+traficom_wvta,wvta.zip/VERSIO.del (sans en-tête ; ordre = Aineistokuvaus.pdf),DIREKTIIVI,,,,texte
+traficom_wvta,wvta.zip/VERSIO.del (sans en-tête ; ordre = Aineistokuvaus.pdf),HYVAKSYNTANUMERO,,,,texte
+traficom_wvta,wvta.zip/VERSIO.del (sans en-tête ; ordre = Aineistokuvaus.pdf),LAAJENNUSNRO,,,,texte
+traficom_wvta,wvta.zip/VERSIO.del (sans en-tête ; ordre = Aineistokuvaus.pdf),MUUTOS,,,,texte
+traficom_wvta,wvta.zip/VERSIO.del (sans en-tête ; ordre = Aineistokuvaus.pdf),VARIANTTINIMI,code_chassis_type,Variante,,texte
+traficom_wvta,wvta.zip/VERSIO.del (sans en-tête ; ordre = Aineistokuvaus.pdf),VERSIONIMI,code_variante_version,Version,,texte
+traficom_wvta,wvta.zip/VERSIO.del (sans en-tête ; ordre = Aineistokuvaus.pdf),TYYPPINIMI,code_chassis_type,Type,,texte
+traficom_wvta,wvta.zip/VERSIO.del (sans en-tête ; ordre = Aineistokuvaus.pdf),AJONEUVOLUOKKA,,,,texte
+traficom_wvta,wvta.zip/VERSIO.del (sans en-tête ; ordre = Aineistokuvaus.pdf),VALMISTAJA,,,,texte
+traficom_wvta,wvta.zip/VERSIO.del (sans en-tête ; ordre = Aineistokuvaus.pdf),ISKUTILAVUUS,,,,texte
+traficom_wvta,wvta.zip/VERSIO.del (sans en-tête ; ordre = Aineistokuvaus.pdf),MOOTTORINKOODI,code_moteur,"Code moteur (position 57 du fichier VERSIO, vérifiée sur des valeurs connues)",M20A-FXS:1VM,texte
+traficom_wvta,wvta.zip/VERSIO.del (sans en-tête ; ordre = Aineistokuvaus.pdf),POLTTOAINE,,,,texte
+traficom_wvta,wvta.zip/MERKKI.del,MERKINNIMI,identite_marque,Marque (table MERKKI),,texte
+traficom_wvta,wvta.zip/KAUPALLINENNIMI.del,KAUPALLINENNIMI,identite_modele,Nom commercial (table KAUPALLINENNIMI),,texte
+rdw,agg_focus_modele_type_variante_annee.csv,merk,identite_marque,Marque,TOYOTA,texte
+rdw,agg_focus_modele_type_variante_annee.csv,handelsbenaming,identite_modele,Dénomination commerciale,-,texte
+rdw,agg_focus_modele_type_variante_annee.csv,type,code_chassis_type,Type d'homologation,,texte
+rdw,agg_focus_modele_type_variante_annee.csv,variant,code_chassis_type,Variante,,texte
+rdw,agg_focus_modele_type_variante_annee.csv,uitvoering,code_variante_version,Exécution (version),,texte
+rdw,agg_focus_modele_type_variante_annee.csv,typegoedkeuringsnummer,homologation,N° de réception CE,,texte
+rdw,agg_focus_modele_type_variante_annee.csv,europese_voertuigcategorie,,,N1,texte
+rdw,agg_focus_modele_type_variante_annee.csv,jaar,annee_premiere_admission,"Année de 1re admission sur la route (datum_eerste_toelating, partout dans le monde)",1989,texte
+rdw,agg_focus_modele_type_variante_annee.csv,cilinderinhoud,technique,Cylindrée (cm³),2997,texte
+rdw,agg_focus_modele_type_variante_annee.csv,n,comptage,Nombre de véhicules immatriculés (agrégat),1,texte
+rdw,tgk_aandrijving_motorcode_focus.csv,typegoedkeuringsnummer,homologation,N° de réception CE,e1*2001/116*0127*11,texte
+rdw,tgk_aandrijving_motorcode_focus.csv,codevarianttgk,,,CF3A,texte
+rdw,tgk_aandrijving_motorcode_focus.csv,codeuitvoeringtgk,code_variante_version,Code exécution TGK (Toyota : GUN125L-CNFMHW(5H)),13B4DV11,texte
+rdw,tgk_aandrijving_motorcode_focus.csv,motorcode,code_moteur,Code moteur (table TGK Aandrijving),1NZ-FE,texte
+rdw,tgk_aandrijving_motorcode_focus.csv,cilinderinhoud,technique,Cylindrée (cm³),2148.00,texte
+rdw,tgk_aandrijving_motorcode_focus.csv,codebrandstoftypemotor,,,M,texte
+rdw,tgk_aandrijving_motorcode_focus.csv,n_lignes_tgk,,,1,texte
+rdw,tgk_handelsbenaming_focus.csv,typegoedkeuringsnummer,homologation,N° de réception CE,e1*2001/116*0127*12,texte
+rdw,tgk_handelsbenaming_focus.csv,codevariantgk,code_chassis_type,Code variante TGK (Toyota : GUN125(4C)),CF1A,texte
+rdw,tgk_handelsbenaming_focus.csv,codeuitvoeringtgk,code_variante_version,Code exécution TGK (Toyota : GUN125L-CNFMHW(5H)),13D4DV18,texte
+rdw,tgk_handelsbenaming_focus.csv,handelsbenamingfabrikant,identite_modele,Dénomination fabricant,208 CDI,texte
+rdw,tgk_handelsbenaming_focus.csv,typeaanduidingfabrikant,code_chassis_type,Désignation de type fabricant,,texte
+rdw,tgk_handelsbenaming_focus.csv,n_lignes_tgk,,,1,texte
+rdw,agg_marque_voertuigsoort.csv,merk,identite_marque,Marque,3A3,texte
+rdw,agg_marque_voertuigsoort.csv,voertuigsoort,,,Personenauto,texte
+rdw,agg_marque_voertuigsoort.csv,n,comptage,Nombre de véhicules immatriculés (agrégat),5,texte
+mlit,global_sources/mlit/<édition>/*.xls(x) (une feuille par constructeur),車名,identite_marque,Nom du constructeur (japonais),,texte
+mlit,global_sources/mlit/<édition>/*.xls(x) (une feuille par constructeur),通称名,identite_modele,Nom commercial (katakana),カローラ,texte
+mlit,global_sources/mlit/<édition>/*.xls(x) (une feuille par constructeur),型式,code_chassis_type,型式 (katashiki) = préfixe d'émissions + code de modèle/châssis,6AA-ZWE219 ; 5BA-M900S,texte
+mlit,global_sources/mlit/<édition>/*.xls(x) (une feuille par constructeur),類別区分番号,code_variante_version,N° de classification (variante),,texte
+mlit,global_sources/mlit/<édition>/*.xls(x) (une feuille par constructeur),原動機 型式,code_moteur,型式 du moteur (code moteur),"2ZR, 1KR, M20A",texte
+mlit,global_sources/mlit/<édition>/*.xls(x) (une feuille par constructeur),総排気量,technique,Cylindrée (L),,texte
+mlit,global_sources/mlit/<édition>/*.xls(x) (une feuille par constructeur),annee_liste,annee_liste,"Édition de la liste (R8 = mars 2026, véhicules en vente fin 2025) — ni année-modèle ni fabrication",,texte
+eea,non téléchargé,(à documenter),,Dictionnaire non récupéré : table-definition.xlsx hébergée sur sdi.eea.europa.eu (HTTP 503 le 10/12/2026),,

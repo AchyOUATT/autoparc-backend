@@ -1,0 +1,31 @@
+# Conditions de réutilisation (dont commerciale) des sources
+
+*Revue documentaire faite le 10/12/2026 (UTC+0). Chaque affirmation renvoie à une page officielle consultée ce jour-là. **Ceci n'est pas un avis juridique.** Tout ce qui n'est pas écrit explicitement par la source est marqué « non vérifié ».*
+
+## 1. Tableau de synthèse
+
+| Source | Fichiers | Texte officiel | Usage commercial dans AutoParc | Statut |
+|---|---|---|---|---|
+| NHTSA ODI : rappels, plaintes, enquêtes, TSB, communications (`static.nhtsa.gov/odi/ffdd/…`) | 21 fichiers + 4 dictionnaires | Conditions d'utilisation NHTSA, https://www.nhtsa.gov/about-nhtsa/terms-use : *« Information presented on this web site is considered public information and may be distributed or copied. »* Aucune garantie d'exactitude ni d'exhaustivité (*« makes no claims, promises or guarantees about the accuracy, completeness, or adequacy »*). | Diffusion et copie autorisées ; aucune restriction commerciale n'est écrite | **Probablement permis**. L'absence de restriction commerciale est une déduction du texte, pas une mention explicite |
+| Résumés rédigés par les constructeurs (TSB `SUMMARY`, MFR_COMMS `Concise Summary`, textes des rappels) | dans les fichiers ci-dessus | Pas de mention particulière sur la page NHTSA | Ces textes sont rédigés ou fournis par les constructeurs, pas par l'État fédéral. Le principe du domaine public des œuvres fédérales américaines ne les couvre donc pas forcément | **Non vérifié**. Recommandation : n'afficher que des extraits courts, toujours sourcés, et ne pas republier les textes en masse |
+| vPIC (API) | `makes.json`, `variables.json`, décodage VIN | FAQ https://vpic.nhtsa.dot.gov/api/home/index/faq : *« Is there a licensing requirement or registration requirement to use the APIs? No, NHTSA is a government agency and the services provided on the API are free for use by the public as an offering as a part of our Open Data initiatives »*. Pas de quota journalier, mais *« if you are planning on large batch processes we ask that you time them either at night (based on EST, or on the weekend) »*. | Gratuit, sans licence ni inscription | **Permis selon la FAQ.** Respecter la demande de traitement par lots la nuit ou le week-end |
+| vPIC (base autonome) | `vPICList_lite_2026_11` | Page « About » https://vpic.nhtsa.dot.gov/about/ : *« allowing the data to be freely used by the public »*. Les bases autonomes sont *« intended for use by developers and researchers who prefer to use a local database instead of calling the vPIC API »* et *« limited to VIN Decoding functionality only »*. Téléchargement : https://vpic.nhtsa.dot.gov/downloads/ | Libre usage déclaré | **Probablement permis**. Le catalogue data.gov de la base « vPIC Modifier » affiche `unknown-license` : aucune licence formelle n'est publiée |
+| EPA / DOE (fueleconomy.gov) | `vehicles.csv.zip` | Avertissement en vigueur, https://www.fueleconomy.gov/feg/disclaimer.shtml : *« Unless otherwise noted, we will not assert its rights in the documents against you, although we request the following credit line be used when data, documents, or figures (excluding photographs) are used elsewhere: “Courtesy of FuelEconomy.gov, U.S. Dept. of Energy.” »* Les photos de véhicules sont fournies par les constructeurs ou WardsAuto | Utilisation possible avec la mention demandée ; **photos exclues** | **Contradiction relevée.** L'ancienne page https://www.fueleconomy.gov/feg/ORNL-disclaimer.htm dit : *« These documents may be freely distributed and used for non-commercial, scientific and educational purposes. »* **Usage commercial non vérifié** tant que fueleconomy.gov n'a pas confirmé par écrit quelle page fait foi |
+
+## 2. Obligations et précautions pratiques
+
+1. **Citer la source et la date** de chaque donnée affichée (par ex. « Source : NHTSA, fichier FLAT_RCL du 09/12/2026 »), et ajouter « Courtesy of FuelEconomy.gov, U.S. Dept. of Energy. » pour les données EPA.
+2. **Ne pas laisser croire** que NHTSA, le DOE ou l'EPA approuvent AutoParc. Les deux sites excluent toute caution (*« does not constitute endorsement »*).
+3. **Avertir l'utilisateur sur l'exactitude.** Ces données sont fournies sans garantie, sont limitées au marché américain, et ne constituent ni une preuve de compatibilité ni un diagnostic.
+4. **Données personnelles** : ne pas importer les champs de localisation ou de concessionnaire de FLAT_CMPL (`CITY`, `STATE`, `DEALER_NAME`, `DEALER_TEL`, `DEALER_CITY`, `DEALER_ZIP`) ni le texte libre `CDESCR`, même s'ils sont publics.
+5. **VIN des clients** : décoder en local (base vPIC autonome) quand c'est possible, pour ne pas envoyer les VIN des clients à un service tiers. Aujourd'hui, `VinDecodeService` les envoie à l'API publique NHTSA. Le cadre juridique applicable au Burkina Faso n'a pas été étudié (**non vérifié**).
+6. **Marques** : les noms de marques et de modèles appartiennent à leurs propriétaires. Les employer pour décrire un produit est un usage courant, mais cela n'a pas été vérifié juridiquement.
+7. **Volume API** : programmer les traitements par lots de l'API vPIC la nuit, heure de l'Est américain, ou le week-end, comme le demande la FAQ. La FAQ ne donne pas d'heures précises ; ses heures ouvrées sont 6 AM–6 PM EST, soit 11:00–23:00 à Ouagadougou en hiver. Hors de ces heures, il est donc 23:00–11:00 à Ouagadougou.
+
+## 3. Points non vérifiés / à confirmer
+
+- Si la page https://www.fueleconomy.gov/feg/disclaimer.shtml remplace bien l'ancienne restriction « non-commercial » de la page ORNL. Action proposée : écrire à `fueleconomy@ornl.gov` (adresse indiquée sur le site, **non vérifiée aujourd'hui**). Le message est à rédiger et à envoyer par l'utilisateur.
+- Le statut de droit d'auteur des résumés de TSB et des textes de rappel rédigés par les constructeurs.
+- La licence formelle de la base vPIC autonome : aucune n'est publiée, data.gov affiche `unknown-license` sur la fiche vPIC Modifier, et la page data.transportation.gov `fmyn-qyh5` n'a pas de champ licence.
+- Les règles de protection des données personnelles au Burkina Faso pour le traitement des VIN.
+- Je n'ai trouvé aucune page NHTSA consacrée spécifiquement à la licence des fichiers ODI. Seules les conditions générales du site ont été citées.
