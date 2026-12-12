@@ -1,0 +1,512 @@
+dataset,source_files,position,column,documented_name,documented_type,observed_type,description,doc_source,rows,null_pct,distinct,len_min,len_max,example_values,nullable,primary_key
+src.rcl,FLAT_RCL_PRE_2010.zip;FLAT_RCL_POST_2010.zip,1,record_id,RECORD_ID,NUMBER(9),mostly integer (>95%),"Running Sequence Number, Which Uniquely Identifies The Record",https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt,330795,0.0,330795,1,7,,,oui
+src.rcl,FLAT_RCL_PRE_2010.zip;FLAT_RCL_POST_2010.zip,2,campno,CAMPNO,CHAR(12),text,NHTSA Recall Number,https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt,330795,0.0,30533,9,9,24T014000 | 21V058000 | 22V365000,,
+src.rcl,FLAT_RCL_PRE_2010.zip;FLAT_RCL_POST_2010.zip,3,maketxt,MAKETXT,CHAR(25),text,Vehicle/Equipment Make,https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt,330795,0.0,3448,1,25,MERCEDES-BENZ | FORD | HONDA,,
+src.rcl,FLAT_RCL_PRE_2010.zip;FLAT_RCL_POST_2010.zip,4,modeltxt,MODELTXT,CHAR(256),text,Vehicle/Equipment Model,https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt,330795,0.0,19247,1,46,HiCOUNTRY R/T HR1 | TORMENTA R/T FSR309 | TORMENTA M/T FSR310,,
+src.rcl,FLAT_RCL_PRE_2010.zip;FLAT_RCL_POST_2010.zip,5,yeartxt,YEARTXT,CHAR(4),integer,"Vehicle/Equipment Model Year, 9999 If Unknown Or N/A",https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt,330795,0.0,80,4,4,9999 | 2020 | 2021,,
+src.rcl,FLAT_RCL_PRE_2010.zip;FLAT_RCL_POST_2010.zip,6,mfgcampno,MFGCAMPNO,CHAR(20),text,Manufacturer Campaign Number,https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt,330795,38.68,12749,1,20,2021020025 | See Recall Schedule | 25TB13/25LB06/WRE25,,
+src.rcl,FLAT_RCL_PRE_2010.zip;FLAT_RCL_POST_2010.zip,7,compname,COMPNAME,CHAR(256),text,Component Description,https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt,330795,0.0,671,5,112,ELECTRICAL SYSTEM:SOFTWARE | TIRES:MARKINGS | COMMUNICATION: AUTO CRASH NOTIFICATION,,
+src.rcl,FLAT_RCL_PRE_2010.zip;FLAT_RCL_POST_2010.zip,8,mfgname,MFGNAME,CHAR(40),text,Manufacturer that filed Part 573 Defect/Noncompliance Report,https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt,330795,0.0,3900,2,40,"Mercedes-Benz USA, LLC | Prinx Chengshan Tire North America, Inc. | Toyota Motor Engineering & Manufacturing",,
+src.rcl,FLAT_RCL_PRE_2010.zip;FLAT_RCL_POST_2010.zip,9,bgman,BGMAN,CHAR(8),integer,Begin Date of Manufacturing,https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt,330795,56.84,7960,8,8,20060101 | 19970401 | 20160805,,
+src.rcl,FLAT_RCL_PRE_2010.zip;FLAT_RCL_POST_2010.zip,10,endman,ENDMAN,CHAR(8),integer,End Date of Manufacturing,https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt,330795,56.76,7824,8,8,20220218 | 20250807 | 20140620,,
+src.rcl,FLAT_RCL_PRE_2010.zip;FLAT_RCL_POST_2010.zip,11,rcltypecd,RCLTYPECD,CHAR(4),text,"Vehicle, Equipment, Child Restraint, Or Tire Part 573 Defect/Noncompliance Report",https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt,330795,0.0,6,1,1,V | T | E,,
+src.rcl,FLAT_RCL_PRE_2010.zip;FLAT_RCL_POST_2010.zip,12,potaff,POTAFF,NUMBER(9),integer,Potential Number of Units Affected,https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt,330795,0.0,10498,1,8,541632 | 1292258 | 242722,,
+src.rcl,FLAT_RCL_PRE_2010.zip;FLAT_RCL_POST_2010.zip,13,odate,ODATE,CHAR(8),integer,Date Manufacturer Notified Owners,https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt,330795,4.25,11047,8,8,20250127 | 20210312 | 20220708,,
+src.rcl,FLAT_RCL_PRE_2010.zip;FLAT_RCL_POST_2010.zip,14,influenced_by,INFLUENCED_BY,CHAR(36),text,Recall Initiated By (MFR/OVSC/ODI),https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt,330795,0.0,3,3,4,MFR | ODI | OVSC,,
+src.rcl,FLAT_RCL_PRE_2010.zip;FLAT_RCL_POST_2010.zip,15,mfgtxt,MFGTXT,CHAR(40),text,Manufacturers of Recalled Vehicles/Equipment/Child Restraint/Tires,https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt,330795,0.0,2855,2,40,"Mercedes-Benz USA, LLC | Ford Motor Company | Prinx Chengshan Tire North America, Inc.",,
+src.rcl,FLAT_RCL_PRE_2010.zip;FLAT_RCL_POST_2010.zip,16,rcdate,RCDATE,CHAR(8),date YYYYMMDD,Part 573 Defect/Noncompliance Report Received Date,https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt,330795,0.0,10480,8,8,20241209 | 20210205 | 20220520,,
+src.rcl,FLAT_RCL_PRE_2010.zip;FLAT_RCL_POST_2010.zip,17,datea,DATEA,CHAR(8),date YYYYMMDD,Record Creation Date,https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt,330795,0.0,6869,8,8,20241209 | 20210208 | 20220523,,
+src.rcl,FLAT_RCL_PRE_2010.zip;FLAT_RCL_POST_2010.zip,18,rpno,RPNO,CHAR(3),mostly integer (>95%),Regulation Part Number,https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt,330795,94.64,14,3,3,571 | 567 | 573,,
+src.rcl,FLAT_RCL_PRE_2010.zip;FLAT_RCL_POST_2010.zip,19,fmvss,FMVSS,CHAR(3),mostly integer (>95%),Federal Motor Vehicle Safety Standard Number,https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt,330795,74.43,77,2,3,139 | 111 | 108,,
+src.rcl,FLAT_RCL_PRE_2010.zip;FLAT_RCL_POST_2010.zip,20,desc_defect,DESC_DEFECT,CHAR(6000),text,Defect Summary,https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt,330795,2.49,27428,25,1982,"Prinx Chengshan Tire North America, Inc. | Mercedes-Benz USA, LLC (MBUSA) is recall | Toyota Motor Engineering & Manufacturing",,
+src.rcl,FLAT_RCL_PRE_2010.zip;FLAT_RCL_POST_2010.zip,21,conequence_defect,CONEQUENCE_DEFECT,CHAR(2000),text,Consequence Summary,https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt,330795,5.33,18880,1,759,Tires that do not provide sufficient tra | Failure of the eCall system may result i | A disabled eCall system would prevent a ,,
+src.rcl,FLAT_RCL_PRE_2010.zip;FLAT_RCL_POST_2010.zip,22,corrective_action,CORRECTIVE_ACTION,CHAR(6000),text,Corrective Summary,https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt,330795,2.46,27449,13,1678,"Dealers will inspect and repair, or full | MBUSA will notify owners, and the commun | The communication module software will b",,
+src.rcl,FLAT_RCL_PRE_2010.zip;FLAT_RCL_POST_2010.zip,23,notes,NOTES,CHAR(2000),text,Recall Notes,https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt,330795,10.69,12665,8,1875,Owners may also contact the National Hig | OWNERS MAY ALSO CONTACT THE NATIONAL HIG | CUSTOMERS MAY CONTACT THE NATIONAL HIGHW,,
+src.rcl,FLAT_RCL_PRE_2010.zip;FLAT_RCL_POST_2010.zip,24,rcl_cmpt_id,RCL_CMPT_ID,CHAR(27),integer,Number That Uniquely Identifies A Recalled Component,https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt,330795,0.0,197785,27,27,000127729005664637000000305 | 000127729005664658000000305 | 000127729005664576000000305,,
+src.rcl,FLAT_RCL_PRE_2010.zip;FLAT_RCL_POST_2010.zip,25,mfr_comp_name,MFR_COMP_NAME,CHAR(50),text,Manufacturer-Supplied Component Name,https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt,330795,46.09,5666,2,50,"SW HERMES | SW communication module | Computer, Parking Assist",,
+src.rcl,FLAT_RCL_PRE_2010.zip;FLAT_RCL_POST_2010.zip,26,mfr_comp_desc,MFR_COMP_DESC,CHAR(200),text,Manufacturer-Supplied Component Description,https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt,330795,47.16,6790,1,200,Control Module Unit Software | SW communication module | Parking Assist ECU,,
+src.rcl,FLAT_RCL_PRE_2010.zip;FLAT_RCL_POST_2010.zip,27,mfr_comp_ptno,MFR_COMP_PTNO,CHAR(100),text,Manufacturer-Supplied Component Part Number,https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt,330795,47.3,10028,2,100,N/A | A2479027803 | A2229023217,,
+src.rcl,FLAT_RCL_PRE_2010.zip;FLAT_RCL_POST_2010.zip,28,do_not_drive,DO_NOT_DRIVE,CHAR(3),text,Consumer Advisory: Do Not Drive,https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt,330795,0.0,2,2,3,No | Yes,,
+src.rcl,FLAT_RCL_PRE_2010.zip;FLAT_RCL_POST_2010.zip,29,park_outside,PARK_OUTSIDE,CHAR(3),text,Consumer Advisory: Park Outside,https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt,330795,0.0,2,2,3,No | Yes,,
+src.cmpl,FLAT_CMPL.zip,1,cmplid,CMPLID,CHAR(9),integer,NHTSA'S INTERNAL UNIQUE SEQUENCE NUMBER.,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,0.0,2275517,1,7,,,oui
+src.cmpl,FLAT_CMPL.zip,2,odino,ODINO,CHAR(9),integer,NHTSA'S INTERNAL REFERENCE NUMBER.,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,0.0,1638559,1,9,,,
+src.cmpl,FLAT_CMPL.zip,3,mfr_name,MFR_NAME,CHAR(40),text,MANUFACTURER'S NAME,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,0.0,1785,2,40,"General Motors, LLC | Ford Motor Company | Chrysler (FCA US, LLC)",,
+src.cmpl,FLAT_CMPL.zip,4,maketxt,MAKETXT,CHAR(25),text,VEHICLE/EQUIPMENT MAKE,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,0.0,2147,1,25,FORD | CHEVROLET | DODGE,,
+src.cmpl,FLAT_CMPL.zip,5,modeltxt,MODELTXT,CHAR(256),text,VEHICLE/EQUIPMENT MODEL,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,0.0,10250,1,54,F-150 | EXPLORER | GRAND CHEROKEE,,
+src.cmpl,FLAT_CMPL.zip,6,yeartxt,YEARTXT,CHAR(4),integer,"MODEL YEAR, 9999 IF UNKNOWN or N/A",https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,0.0,74,4,4,2006 | 2007 | 2005,,
+src.cmpl,FLAT_CMPL.zip,7,crash,CRASH,CHAR(1),flag Y/N,"WAS VEHICLE INVOLVED IN A CRASH, 'Y' OR 'N'",https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,0.0,2,1,1,N | Y,,
+src.cmpl,FLAT_CMPL.zip,8,faildate,FAILDATE,CHAR(8),integer,DATE OF INCIDENT (YYYYMMDD),https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,4.84,13759,8,8,19010101 | 20160601 | 20160701,,
+src.cmpl,FLAT_CMPL.zip,9,fire,FIRE,CHAR(1),flag Y/N,WAS VEHICLE INVOLVED IN A FIRE 'Y' OR 'N',https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,0.0,2,1,1,N | Y,,
+src.cmpl,FLAT_CMPL.zip,10,injured,INJURED,NUMBER(2),integer,NUMBER OF PERSONS INJURED,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,0.0,37,1,2,0 | 1 | 2,,
+src.cmpl,FLAT_CMPL.zip,11,deaths,DEATHS,NUMBER(2),integer,NUMBER OF FATALITIES,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,0.0,23,1,2,0 | 1 | 2,,
+src.cmpl,FLAT_CMPL.zip,12,compdesc,COMPDESC,CHAR(128),text,SPECIFIC COMPONENT'S DESCRIPTION,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,0.01,773,4,112,ELECTRICAL SYSTEM | ENGINE | POWER TRAIN,,
+src.cmpl,FLAT_CMPL.zip,13,city,CITY,CHAR(30),text,CONSUMER'S CITY,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,0.0,102561,1,30,HOUSTON | CHICAGO | SAN DIEGO,,
+src.cmpl,FLAT_CMPL.zip,14,state,STATE,CHAR(2),text,CONSUMER'S STATE CODE,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,0.0,81,1,2,CA | TX | FL,,
+src.cmpl,FLAT_CMPL.zip,15,vin,VIN,CHAR(11),text,VEHICLE'S VIN#,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,14.68,412935,1,11,,,
+src.cmpl,FLAT_CMPL.zip,16,datea,DATEA,CHAR(8),date YYYYMMDD,DATE ADDED TO FILE (YYYYMMDD),https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,0.0,11108,8,8,20040422 | 20020514 | 19990217,,
+src.cmpl,FLAT_CMPL.zip,17,ldate,LDATE,CHAR(8),date YYYYMMDD,DATE COMPLAINT RECEIVED BY NHTSA (YYYYMMDD),https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,0.0,11609,8,8,20040115 | 19990201 | 20100204,,
+src.cmpl,FLAT_CMPL.zip,18,miles,MILES,NUMBER(7),integer,VEHICLE MILEAGE AT FAILURE,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,50.25,97853,1,7,60000 | 80000 | 50000,,
+src.cmpl,FLAT_CMPL.zip,19,occurences,OCCURENCES,NUMBER(4),integer,NUMBER OF OCCURRENCES,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,57.27,262,1,4,1 | 2 | 3,,
+src.cmpl,FLAT_CMPL.zip,20,cdescr,CDESCR,CHAR(2048),text,DESCRIPTION OF THE COMPLAINT,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,0.0,1645599,1,2048,,,
+src.cmpl,FLAT_CMPL.zip,21,cmpl_type,CMPL_TYPE,CHAR(4),text,SOURCE OF COMPLAINT CODE:,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,0.0,17,2,4,IVOQ | EVOQ | LETR,,
+src.cmpl,FLAT_CMPL.zip,22,police_rpt_yn,POLICE_RPT_YN,CHAR(1),flag Y/N,WAS INCIDENT REPORTED TO POLICE 'Y' OR 'N',https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,0.0,2,1,1,N | Y,,
+src.cmpl,FLAT_CMPL.zip,23,purch_dt,PURCH_DT,CHAR(8),integer,DATE PURCHASED (YYYYMMDD),https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,83.2,11282,8,8,20000301 | 19990801 | 19990301,,
+src.cmpl,FLAT_CMPL.zip,24,orig_owner_yn,ORIG_OWNER_YN,CHAR(1),flag Y/N,WAS ORIGINAL OWNER 'Y' OR 'N',https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,3.2,2,1,1,N | Y,,
+src.cmpl,FLAT_CMPL.zip,25,anti_brakes_yn,ANTI_BRAKES_YN,CHAR(1),flag Y/N,ANTI-LOCK BRAKES 'Y' OR 'N',https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,3.2,2,1,1,N | Y,,
+src.cmpl,FLAT_CMPL.zip,26,cruise_cont_yn,CRUISE_CONT_YN,CHAR(1),flag Y/N,CRUISE CONTROL 'Y' OR 'N',https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,3.2,2,1,1,N | Y,,
+src.cmpl,FLAT_CMPL.zip,27,num_cyls,NUM_CYLS,NUMBER(2),integer,NUMBER OF CYLINDERS,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,79.85,45,1,2,6 | 4 | 8,,
+src.cmpl,FLAT_CMPL.zip,28,drive_train,DRIVE_TRAIN,CHAR(4),text,"DRIVE TRAIN TYPE [AWD,4WD,FWD,RWD]",https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,77.43,6,1,3,FWD | 4WD | RWD,,
+src.cmpl,FLAT_CMPL.zip,29,fuel_sys,FUEL_SYS,CHAR(4),text,FUEL SYSTEM CODE:,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,85.09,7,1,2,FI | F | G,,
+src.cmpl,FLAT_CMPL.zip,30,fuel_type,FUEL_TYPE,CHAR(4),text,FUEL TYPE CODE:,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,74.0,6,1,2,GS | DS | BF,,
+src.cmpl,FLAT_CMPL.zip,31,trans_type,TRANS_TYPE,CHAR(4),text,"VEHICLE TRANSMISSION TYPE [AUTO, MAN]",https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,85.46,4,1,4,AUTO | MAN |  ,,
+src.cmpl,FLAT_CMPL.zip,32,veh_speed,VEH_SPEED,NUMBER(3),integer,VEHICLE SPEED,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,48.26,367,1,3,0 | 65 | 35,,
+src.cmpl,FLAT_CMPL.zip,33,dot,DOT,CHAR(20),text,DEPARTMENT OF TRANSPORTATION TIRE IDENTIFIER,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,99.41,8494,1,20,FILL IN | UNKNOWN | PLEASE FILL IN,,
+src.cmpl,FLAT_CMPL.zip,34,tire_size,TIRE_SIZE,CHAR(30),text,TIRE SIZE,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,99.28,3239,1,25,265/75R16 | LT265/75R16 | 225/75R15,,
+src.cmpl,FLAT_CMPL.zip,35,loc_of_tire,LOC_OF_TIRE,CHAR(4),text,LOCATION OF TIRE CODE:,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,99.26,6,3,4,FSW | PSR | DSR,,
+src.cmpl,FLAT_CMPL.zip,36,tire_fail_type,TIRE_FAIL_TYPE,CHAR(4),text,TYPE OF TIRE FAILURE CODE:,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,99.32,7,3,3,TSP | BLW | TTL,,
+src.cmpl,FLAT_CMPL.zip,37,orig_equip_yn,ORIG_EQUIP_YN,CHAR(1),flag Y/N,WAS PART ORIGINAL EQUIPMENT 'Y' OR 'N',https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,99.32,2,1,1,N | Y,,
+src.cmpl,FLAT_CMPL.zip,38,manuf_dt,MANUF_DT,CHAR(8),integer,DATE OF MANUFACTURE (YYYYMMDD),https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,99.71,3701,8,8,20091201 | 20070101 | 20041201,,
+src.cmpl,FLAT_CMPL.zip,39,seat_type,SEAT_TYPE,CHAR(4),text,TYPE OF CHILD SEAT CODE:,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,99.7,4,1,2,C | I | B,,
+src.cmpl,FLAT_CMPL.zip,40,restraint_type,RESTRAINT_TYPE,CHAR(4),text,INSTALLATION SYSTEM CODE;,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,99.73,6,1,1,A | B | D,,
+src.cmpl,FLAT_CMPL.zip,41,dealer_name,DEALER_NAME,CHAR(40),text,DEALER'S NAME,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,87.64,108628,1,40,UNKNOWN | N/A | CARMAX,,
+src.cmpl,FLAT_CMPL.zip,42,dealer_tel,DEALER_TEL,CHAR(20),text,DEALER'S TELEPHONE NUMBER,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,98.86,13410,2,20,7724616000 | 7708679136 | 5715366273,,
+src.cmpl,FLAT_CMPL.zip,43,dealer_city,DEALER_CITY,CHAR(30),text,DEALER'S CITY,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,89.66,20693,1,30,HOUSTON | COLUMBUS | SPRINGFIELD,,
+src.cmpl,FLAT_CMPL.zip,44,dealer_state,DEALER_STATE,CHAR(2),text,DEALER'S STATE CODE,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,89.68,69,2,2,CA | FL | TX,,
+src.cmpl,FLAT_CMPL.zip,45,dealer_zip,DEALER_ZIP,CHAR(10),mostly integer (>95%),DEALER'S ZIPCODE,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,92.27,15896,1,10,99999 | 95661 | 22182,,
+src.cmpl,FLAT_CMPL.zip,46,prod_type,PROD_TYPE,CHAR(4),text,PRODUCT TYPE CODE:,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,0.0,4,1,1,V | T | E,,
+src.cmpl,FLAT_CMPL.zip,47,repaired_yn,REPAIRED_YN,CHAR(1),flag Y/N,WAS DEFECTIVE TIRE REPAIRED 'Y' OR 'N',https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,98.17,2,1,1,N | Y,,
+src.cmpl,FLAT_CMPL.zip,48,medical_attn,MEDICAL_ATTN,CHAR(1),flag Y/N,WAS MEDICAL ATTENTION REQUIRED 'Y' OR 'N',https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,0.0,2,1,1,N | Y,,
+src.cmpl,FLAT_CMPL.zip,49,vehicles_towed_yn,VEHICLES_TOWED_YN,CHAR(1),flag Y/N,WAS VEHICLE TOWED 'Y' OR 'N',https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,3.2,2,1,1,N | Y,,
+src.cmpl,FLAT_CMPL.zip,50,state_of_incident,STATE_OF_INCIDENT,CHAR(2),text,INCIDENT STATE CODE,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,96.52,58,2,2,CA | TX | FL,,
+src.cmpl,FLAT_CMPL.zip,51,vehicle_operator,VEHICLE_OPERATOR,CHAR(40),text,VEHICLE OPERATOR'S NAME,https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt,2275517,100.0,6,9,32,"Waymo LLC | Tesla, Inc. | Avride Inc.",,
+src.inv,FLAT_INV.zip,1,nhtsa_action_number,NHTSA ACTION NUMBER,CHAR(10),text,NHTSA Identification Number,https://static.nhtsa.gov/odi/ffdd/inv/INV.txt,154518,0.0,5363,6,7,EA15001 | PE19004 | DP18003,,
+src.inv,FLAT_INV.zip,2,make,MAKE,CHAR(25),text,Vehicle/Equipment Make,https://static.nhtsa.gov/odi/ffdd/inv/INV.txt,154518,0.88,673,2,25,HONDA | DODGE | KIA,,
+src.inv,FLAT_INV.zip,3,model,MODEL,CHAR(256),text,Vehicle/Equipment Model,https://static.nhtsa.gov/odi/ffdd/inv/INV.txt,154518,0.88,3717,1,28,ELEMENT | SOUL | ACCORD,,
+src.inv,FLAT_INV.zip,4,year,YEAR,CHAR(4),integer,"Model Year,",https://static.nhtsa.gov/odi/ffdd/inv/INV.txt,154518,0.88,64,4,4,2005 | 2004 | 2006,,
+src.inv,FLAT_INV.zip,5,compname,COMPNAME,CHAR(256),text,Component Description,https://static.nhtsa.gov/odi/ffdd/inv/INV.txt,154518,0.88,431,4,112,"AIR BAGS | AIR BAGS:FRONTAL | SERVICE BRAKES, HYDRAULIC",,
+src.inv,FLAT_INV.zip,6,mfr_name,MFR_NAME,CHAR(40),text,Manufacturer's Name,https://static.nhtsa.gov/odi/ffdd/inv/INV.txt,154518,0.88,597,3,40,"Chrysler (FCA US, LLC) | Honda (American Honda Motor Co.) | Kia America, Inc.",,
+src.inv,FLAT_INV.zip,7,odate,ODATE,CHAR(8),date YYYYMMDD,Date Opened (YYYYMMDD),https://static.nhtsa.gov/odi/ffdd/inv/INV.txt,154518,0.1,3514,8,8,20150224 | 20190329 | 20180821,,
+src.inv,FLAT_INV.zip,8,cdate,CDATE,CHAR(8),date YYYYMMDD,Date Closed (YYYYMMDD),https://static.nhtsa.gov/odi/ffdd/inv/INV.txt,154518,48.9,3340,8,8,20211222 | 20190510 | 20150302,,
+src.inv,FLAT_INV.zip,9,campno,CAMPNO,CHAR(9),text,"Recall Campaign Number, if applicable",https://static.nhtsa.gov/odi/ffdd/inv/INV.txt,154518,18.61,2826,6,9,18V934000 | 19V204000 | 18V907000,,
+src.inv,FLAT_INV.zip,10,subject,SUBJECT,CHAR(200),text,Summary Description,https://static.nhtsa.gov/odi/ffdd/inv/INV.txt,154518,0.0,3799,2,160,Air Bag Inflator Rupture | Non-crash Vehicle Fires | ENGINE COMPARTMENT FIRES,,
+src.inv,FLAT_INV.zip,11,summary,SUMMARY,CHAR(6000),text,Summary Detail,https://static.nhtsa.gov/odi/ffdd/inv/INV.txt,154518,0.36,2721,1,5902,"The Office of Defects Investigation (ODI | During this Preliminary Evaluation (PE), | There is no summary currently available",,
+src.tsbs,TSBS_RECEIVED_*.zip (7 fichiers),1,nhtsa_id_number,NHTSA ID Number,NUMBER(9),integer,NHTSA identifier for this communication.,https://static.nhtsa.gov/odi/ffdd/tsbs/TSBS.txt,5949771,0.0,262445,5,8,,,
+src.tsbs,TSBS_RECEIVED_*.zip (7 fichiers),2,replacement_service_bulletin_number,Replacement Service Bulletin Number,CHAR(16),text,Replacement service bulletin number.,https://static.nhtsa.gov/odi/ffdd/tsbs/TSBS.txt,5949771,98.72,6991,1,16,SB-05-09-40-002F | SB-09-09-40-001B | ]'=.PPPPPPPP;,,
+src.tsbs,TSBS_RECEIVED_*.zip (7 fichiers),3,date_added_to_file,Date Added to File,DATE (YYYYMMDD),date YYYYMMDD,Date this communication was added to this file.,https://static.nhtsa.gov/odi/ffdd/tsbs/TSBS.txt,5949771,0.0,6043,8,8,20170815 | 20180521 | 20180604,,
+src.tsbs,TSBS_RECEIVED_*.zip (7 fichiers),4,tsb_document_id,TSB/Document ID,CHAR(128),text,Identifier the manufacturer uses to identify the communication and the way it can be located by those searching for it.,https://static.nhtsa.gov/odi/ffdd/tsbs/TSBS.txt,5949771,0.0,200701,1,25,,,
+src.tsbs,TSBS_RECEIVED_*.zip (7 fichiers),5,mfr_communication_date,Mfr Communication Date,DATE (YYYYMMDD),integer,Date the communication was disseminated by the manufacturer.,https://static.nhtsa.gov/odi/ffdd/tsbs/TSBS.txt,5949771,0.2,9133,8,8,20140201 | 20151201 | 20220916,,
+src.tsbs,TSBS_RECEIVED_*.zip (7 fichiers),6,mfr_internal_campaign_id_software_version,Mfr Internal Campaign ID/Software Version,CHAR(128),text,Manufacturer's unique identifier for the service campaign if this communication is a related one.,https://static.nhtsa.gov/odi/ffdd/tsbs/TSBS.txt,5949771,97.73,4984,1,233,General Communication | M1555 | V 24.6.4,,
+src.tsbs,TSBS_RECEIVED_*.zip (7 fichiers),7,communication_type,Communication Type,CHAR(40),text,Communication Type. Valid values are below (a link to the valid values will be provided in the future):,https://static.nhtsa.gov/odi/ffdd/tsbs/TSBS.txt,5949771,0.0,6,5,36,Service Bulletin/Repair Instructions | Other | Service Campaign,,
+src.tsbs,TSBS_RECEIVED_*.zip (7 fichiers),8,make,Make,CHAR(128),text,Make for the product(s) involved in the communication.,https://static.nhtsa.gov/odi/ffdd/tsbs/TSBS.txt,5949771,0.0,881,1,25,CHEVROLET | AUDI | GMC,,
+src.tsbs,TSBS_RECEIVED_*.zip (7 fichiers),9,model,Model,CHAR(256),text,Model for the product(s) involved in the communication.,https://static.nhtsa.gov/odi/ffdd/tsbs/TSBS.txt,5949771,0.0,10966,1,42,TAHOE | SUBURBAN | YUKON,,
+src.tsbs,TSBS_RECEIVED_*.zip (7 fichiers),10,model_year,Model Year,CHAR(4),integer,"Model Year for the product(s) involved in the communication, 9999 if unknown.",https://static.nhtsa.gov/odi/ffdd/tsbs/TSBS.txt,5949771,0.0,75,4,4,2014 | 2013 | 2015,,
+src.tsbs,TSBS_RECEIVED_*.zip (7 fichiers),11,nhtsa_components,NHTSA Components,CHAR(256),text,"NHTSA Component(s) of the products involved in communications, up to five comma separated values.",https://static.nhtsa.gov/odi/ffdd/tsbs/TSBS.txt,5949771,0.0,762,5,112,ELECTRICAL SYSTEM | EQUIPMENT | UNKNOWN OR OTHER,,
+src.tsbs,TSBS_RECEIVED_*.zip (7 fichiers),12,mfr_component_system,Mfr Component System,CHAR(516),text,Manufacturer's top-level component of the products involved in communications.,https://static.nhtsa.gov/odi/ffdd/tsbs/TSBS.txt,5949771,99.05,1451,1,208,Diagnostic Tester | Engine | Body,,
+src.tsbs,TSBS_RECEIVED_*.zip (7 fichiers),13,mfr_component_subsystem,Mfr Component Subsystem,CHAR(516),text,Manufacturer's component subsystem of the top-level component identified above.,https://static.nhtsa.gov/odi/ffdd/tsbs/TSBS.txt,5949771,99.4,794,2,512,Diagnostic Tester | oil | Oil separator/roof console,,
+src.tsbs,TSBS_RECEIVED_*.zip (7 fichiers),14,summary,Summary,CHAR(4000),text,"Description of the communication’s most pertinent information, any related vehicle component information, and the general purpose for the communication.",https://static.nhtsa.gov/odi/ffdd/tsbs/TSBS.txt,5949771,0.0,201807,1,4000,,,
+src.mfr_comms,MFR_COMMS_RECEIVED_*.zip (7 fichiers),1,tsb_document_id,TSB/Document ID,non documenté,mostly integer (>95%),TSB/Document ID (en-tête CSV),en-tête du CSV,1240807,0.0,262429,5,15,,,
+src.mfr_comms,MFR_COMMS_RECEIVED_*.zip (7 fichiers),2,make,Make,non documenté,text,Make (en-tête CSV),en-tête du CSV,1240807,0.0,882,1,25,CHEVROLET | AUDI | GMC,,
+src.mfr_comms,MFR_COMMS_RECEIVED_*.zip (7 fichiers),3,model,Model,non documenté,text,Model (en-tête CSV),en-tête du CSV,1240807,0.0,10970,1,42,SILVERADO 1500 | SIERRA 1500 | TAHOE,,
+src.mfr_comms,MFR_COMMS_RECEIVED_*.zip (7 fichiers),4,model_year,Model Year,non documenté,text,Model Year (en-tête CSV ; liste séparée par des virgules),en-tête du CSV,1240807,0.0,8397,4,274,9999 | 2015 | 2017,,
+src.mfr_comms,MFR_COMMS_RECEIVED_*.zip (7 fichiers),5,concise_summary,Concise Summary,non documenté,text,Concise Summary (en-tête CSV),en-tête du CSV,1240807,0.0,201600,1,4000,,,
+src.epa_vehicles,vehicles.csv.zip,1,barrels08,barrels08,non documenté (type observé seulement),decimal,annual petroleum consumption in barrels for fuelType1 (1),https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,385,4,19,16.528333333333336 | 15.65842105263158 | 14.167142857142858,,
+src.epa_vehicles,vehicles.csv.zip,2,barrelsa08,barrelsa08,non documenté (type observé seulement),decimal,annual petroleum consumption in barrels for fuelType2 (1),https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,115,3,19,0.0 | 5.806363636363637 | 4.913076923076923,,
+src.epa_vehicles,vehicles.csv.zip,3,charge120,charge120,non documenté (type observé seulement),decimal,time to charge an electric vehicle in hours at 120 V,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,2,3,3,0.0 | 3.2,,
+src.epa_vehicles,vehicles.csv.zip,4,charge240,charge240,non documenté (type observé seulement),decimal,time to charge an electric vehicle in hours at 240 V,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,122,3,5,0.0 | 12.0 | 8.0,,
+src.epa_vehicles,vehicles.csv.zip,5,city08,city08,non documenté (type observé seulement),integer,"city MPG for fuelType1 (2), (11)",https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,145,1,3,15 | 17 | 18,,
+src.epa_vehicles,vehicles.csv.zip,6,city08u,city08u,non documenté (type observé seulement),decimal,"unrounded city MPG for fuelType1 (2), (3)",https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,6867,3,8,0.0 | 17.0 | 18.0,,
+src.epa_vehicles,vehicles.csv.zip,7,citya08,citya08,non documenté (type observé seulement),integer,city MPG for fuelType2 (2),https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,98,1,3,0 | 11 | 9,,
+src.epa_vehicles,vehicles.csv.zip,8,citya08u,citya08u,non documenté (type observé seulement),decimal,"unrounded city MPG for fuelType2 (2), (3)",https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,735,3,8,0.0 | 10.8505 | 9.2264,,
+src.epa_vehicles,vehicles.csv.zip,9,citycd,citycd,non documenté (type observé seulement),decimal,city gasoline consumption (gallons/100 miles) in charge depleting mode (4),https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,20,3,6,0.0 | 0.1 | 0.9,,
+src.epa_vehicles,vehicles.csv.zip,10,citye,citye,non documenté (type observé seulement),decimal,city electricity consumption in kWh/100 miles,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,751,3,7,0.0 | 30.0 | 27.0,,
+src.epa_vehicles,vehicles.csv.zip,11,cityuf,cityuf,non documenté (type observé seulement),decimal,EPA city utility factor (share of electricity) for PHEV,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,181,3,6,0.0 | 0.651 | 0.63,,
+src.epa_vehicles,vehicles.csv.zip,12,co2,co2,non documenté (type observé seulement),integer,tailpipe CO2 in grams/mile for fuelType1 (5),https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,634,1,3,-1 | 0 | 407,,
+src.epa_vehicles,vehicles.csv.zip,13,co2a,co2a,non documenté (type observé seulement),integer,tailpipe CO2 in grams/mile for fuelType2 (5),https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,221,1,3,-1 | 491 | 512,,
+src.epa_vehicles,vehicles.csv.zip,14,co2tailpipeagpm,co2tailpipeagpm,non documenté (type observé seulement),decimal,tailpipe CO2 in grams/mile for fuelType2 (5),https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,239,3,18,0.0 | 572.2727272727273 | 629.5,,
+src.epa_vehicles,vehicles.csv.zip,15,co2tailpipegpm,co2tailpipegpm,non documenté (type observé seulement),decimal,description non trouvée sur la page officielle,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,719,3,18,493.72222222222223 | 467.7368421052632 | 444.35,,
+src.epa_vehicles,vehicles.csv.zip,16,comb08,comb08,non documenté (type observé seulement),integer,"combined MPG for fuelType1 (2), (11)",https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,136,1,3,18 | 19 | 21,,
+src.epa_vehicles,vehicles.csv.zip,17,comb08u,comb08u,non documenté (type observé seulement),decimal,"unrounded combined MPG for fuelType1 (2), (3)",https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,9980,3,8,0.0 | 19.0 | 23.0,,
+src.epa_vehicles,vehicles.csv.zip,18,comba08,comba08,non documenté (type observé seulement),integer,combined MPG for fuelType2 (2),https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,93,1,3,0 | 11 | 13,,
+src.epa_vehicles,vehicles.csv.zip,19,comba08u,comba08u,non documenté (type observé seulement),decimal,"unrounded combined MPG for fuelType2 (2),  (3)",https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,764,3,8,0.0 | 12.6855 | 10.3667,,
+src.epa_vehicles,vehicles.csv.zip,20,combe,combe,non documenté (type observé seulement),decimal,combined electricity consumption in kWh/100 miles,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,846,3,7,0.0 | 29.0 | 32.0,,
+src.epa_vehicles,vehicles.csv.zip,21,combinedcd,combinedcd,non documenté (type observé seulement),decimal,combined gasoline consumption (gallons/100 miles) in charge depleting mode (4),https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,16,3,6,0.0 | 0.1 | 0.5,,
+src.epa_vehicles,vehicles.csv.zip,22,combineduf,combineduf,non documenté (type observé seulement),decimal,EPA combined utility factor (share of electricity) for PHEV,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,169,3,6,0.0 | 0.434 | 0.668,,
+src.epa_vehicles,vehicles.csv.zip,23,cylinders,cylinders,non documenté (type observé seulement),mostly integer (>95%),engine cylinders,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,3.43,10,1,2,4 | 6 | 8,,
+src.epa_vehicles,vehicles.csv.zip,24,displ,displ,non documenté (type observé seulement),text,engine displacement in liters,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,3.42,69,1,4,2.0 | 3.0 | 2.5,,
+src.epa_vehicles,vehicles.csv.zip,25,drive,drive,non documenté (type observé seulement),text,description non trouvée sur la page officielle,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,2.34,7,13,26,Front-Wheel Drive | Rear-Wheel Drive | All-Wheel Drive,,
+src.epa_vehicles,vehicles.csv.zip,26,engid,engid,non documenté (type observé seulement),integer,EPA model type index,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,2772,1,5,0 | 1 | 2,,
+src.epa_vehicles,vehicles.csv.zip,27,eng_dscr,eng_dscr,non documenté (type observé seulement),text,engine descriptor; see http://www.fueleconomy.gov/feg/findacarhelp.shtml#engine,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,36.53,628,1,46,SIDI | (FFS) | SIDI & PFI,,
+src.epa_vehicles,vehicles.csv.zip,28,fescore,fescore,non documenté (type observé seulement),integer,EPA Fuel Economy Score (-1 = Not available),https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,11,1,2,-1 | 5 | 4,,
+src.epa_vehicles,vehicles.csv.zip,29,fuelcost08,fuelcost08,non documenté (type observé seulement),integer,annual fuel cost for fuelType1 ($) (7),https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,91,1,5,3800 | 2700 | 3000,,
+src.epa_vehicles,vehicles.csv.zip,30,fuelcosta08,fuelcosta08,non documenté (type observé seulement),integer,annual fuel cost for fuelType2 ($) (7),https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,36,1,4,0 | 4000 | 3400,,
+src.epa_vehicles,vehicles.csv.zip,31,fueltype,fueltype,non documenté (type observé seulement),text,fuel type with fuelType1 and fuelType2 (if applicable),https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,16,3,27,Regular | Premium | Electricity,,
+src.epa_vehicles,vehicles.csv.zip,32,fueltype1,fueltype1,non documenté (type observé seulement),text,"fuel type 1.  For single fuel vehicles, this will be the only fuel.  For dual fuel vehicles, this will be the conventional fuel.",https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,7,6,17,Regular Gasoline | Premium Gasoline | Electricity,,
+src.epa_vehicles,vehicles.csv.zip,33,ghgscore,ghgscore,non documenté (type observé seulement),integer,EPA GHG score (-1 = Not available),https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,11,1,2,-1 | 5 | 4,,
+src.epa_vehicles,vehicles.csv.zip,34,ghgscorea,ghgscorea,non documenté (type observé seulement),integer,EPA GHG score for dual fuel vehicle running on the alternative fuel (-1 = Not available),https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,11,1,2,-1 | 4 | 3,,
+src.epa_vehicles,vehicles.csv.zip,35,highway08,highway08,non documenté (type observé seulement),integer,"highway MPG for fuelType1 (2), (11)",https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,127,1,3,24 | 26 | 22,,
+src.epa_vehicles,vehicles.csv.zip,36,highway08u,highway08u,non documenté (type observé seulement),decimal,"unrounded highway MPG for fuelType1 (2), (3)",https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,7271,3,8,0.0 | 24.0 | 23.0,,
+src.epa_vehicles,vehicles.csv.zip,37,highwaya08,highwaya08,non documenté (type observé seulement),integer,highway MPG for fuelType2 (2),https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,85,1,3,0 | 13 | 12,,
+src.epa_vehicles,vehicles.csv.zip,38,highwaya08u,highwaya08u,non documenté (type observé seulement),decimal,"unrounded highway MPG for fuelType2 (2),(3)",https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,748,3,8,0.0 | 15.9906 | 12.2114,,
+src.epa_vehicles,vehicles.csv.zip,39,highwaycd,highwaycd,non documenté (type observé seulement),text,highway gasoline consumption (gallons/100 miles) in charge depleting mode (4),https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,12,3,6,0.0 | 0.1 | 0.1865,,
+src.epa_vehicles,vehicles.csv.zip,40,highwaye,highwaye,non documenté (type observé seulement),decimal,highway electricity consumption in kWh/100 miles,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,729,3,7,0.0 | 34.0 | 43.0,,
+src.epa_vehicles,vehicles.csv.zip,41,highwayuf,highwayuf,non documenté (type observé seulement),decimal,EPA highway utility factor (share of electricity) for PHEV,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,173,3,6,0.0 | 0.58 | 0.572,,
+src.epa_vehicles,vehicles.csv.zip,42,hlv,hlv,non documenté (type observé seulement),integer,hatchback luggage volume (cubic feet) (8),https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,41,1,2,0 | 12 | 15,,
+src.epa_vehicles,vehicles.csv.zip,43,hpv,hpv,non documenté (type observé seulement),integer,hatchback passenger volume (cubic feet) (8),https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,54,1,3,0 | 85 | 84,,
+src.epa_vehicles,vehicles.csv.zip,44,id,id,non documenté (type observé seulement),integer,vehicle record id,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,50744,1,5,20139 | 16307 | 43602,,oui
+src.epa_vehicles,vehicles.csv.zip,45,lv2,lv2,non documenté (type observé seulement),integer,2-door luggage volume (cubic feet) (8),https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,29,1,2,0 | 13 | 5,,
+src.epa_vehicles,vehicles.csv.zip,46,lv4,lv4,non documenté (type observé seulement),integer,4-door luggage volume (cubic feet) (8),https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,53,1,2,0 | 14 | 13,,
+src.epa_vehicles,vehicles.csv.zip,47,make,make,non documenté (type observé seulement),text,manufacturer (division),https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,146,3,34,Chevrolet | Ford | GMC,,
+src.epa_vehicles,vehicles.csv.zip,48,model,model,non documenté (type observé seulement),text,model name (carline),https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,5769,1,52,F150 Pickup 2WD | F150 Pickup 4WD | Mustang,,
+src.epa_vehicles,vehicles.csv.zip,49,mpgdata,mpgdata,non documenté (type observé seulement),flag Y/N,has My MPG data; see yourMpgVehicle and yourMpgDriverVehicle,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,2,1,1,N | Y,,
+src.epa_vehicles,vehicles.csv.zip,50,phevblended,phevblended,non documenté (type observé seulement),text,"if true, this vehicle operates on a blend of gasoline and electricity in charge depleting mode",https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,2,4,5,false | true,,
+src.epa_vehicles,vehicles.csv.zip,51,pv2,pv2,non documenté (type observé seulement),integer,2-door passenger volume (cubic feet) (8),https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,79,1,3,0 | 70 | 84,,
+src.epa_vehicles,vehicles.csv.zip,52,pv4,pv4,non documenté (type observé seulement),integer,4-door passenger volume (cubic feet) (8),https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,79,1,3,0 | 91 | 97,,
+src.epa_vehicles,vehicles.csv.zip,53,range,range,non documenté (type observé seulement),integer,description non trouvée sur la page officielle,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,303,1,3,0 | 300 | 330,,
+src.epa_vehicles,vehicles.csv.zip,54,rangecity,rangecity,non documenté (type observé seulement),decimal,description non trouvée sur la page officielle,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,432,3,8,0.0 | 322.0 | 308.0,,
+src.epa_vehicles,vehicles.csv.zip,55,rangecitya,rangecitya,non documenté (type observé seulement),decimal,EPA city range for fuelType2,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,228,3,7,0.0 | 21.4 | 27.1,,
+src.epa_vehicles,vehicles.csv.zip,56,rangehwy,rangehwy,non documenté (type observé seulement),decimal,description non trouvée sur la page officielle,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,416,3,8,0.0 | 264.0 | 287.0,,
+src.epa_vehicles,vehicles.csv.zip,57,rangehwya,rangehwya,non documenté (type observé seulement),decimal,EPA highway range for fuelType2,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,218,3,7,0.0 | 22.82 | 17.4,,
+src.epa_vehicles,vehicles.csv.zip,58,trany,trany,non documenté (type observé seulement),text,transmission,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.02,40,12,32,Automatic 4-spd | Manual 5-spd | Automatic (S8),,
+src.epa_vehicles,vehicles.csv.zip,59,ucity,ucity,non documenté (type observé seulement),decimal,unadjusted city MPG for fuelType1; see the description of the EPA test procedures,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,10144,3,8,20.0 | 21.0 | 19.0,,
+src.epa_vehicles,vehicles.csv.zip,60,ucitya,ucitya,non documenté (type observé seulement),decimal,unadjusted city MPG for fuelType2; see the description of the EPA test procedures,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,712,3,8,0.0 | 13.4 | 11.5,,
+src.epa_vehicles,vehicles.csv.zip,61,uhighway,uhighway,non documenté (type observé seulement),decimal,unadjusted highway MPG for fuelType1; see the description of the EPA test procedures,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,10380,3,8,32.0 | 31.0 | 33.0,,
+src.epa_vehicles,vehicles.csv.zip,62,uhighwaya,uhighwaya,non documenté (type observé seulement),decimal,unadjusted highway MPG for fuelType2; see the description of the EPA test procedures,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,676,3,8,0.0 | 22.2 | 16.7,,
+src.epa_vehicles,vehicles.csv.zip,63,vclass,vclass,non documenté (type observé seulement),text,description non trouvée sur la page officielle,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,35,4,34,Compact Cars | Midsize Cars | Subcompact Cars,,
+src.epa_vehicles,vehicles.csv.zip,64,year,year,non documenté (type observé seulement),integer,model year,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,44,4,4,1984 | 1985 | 2018,,
+src.epa_vehicles,vehicles.csv.zip,65,yousavespend,yousavespend,non documenté (type observé seulement),integer,"you save/spend over 5 years compared to an average car ($). Savings are positive; a greater amount spent yields a negative number. For dual fuel vehicles, this is the cost savings for gasoline",https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,96,1,6,-8750 | -3250 | -4750,,
+src.epa_vehicles,vehicles.csv.zip,66,basemodel,basemodel,non documenté (type observé seulement),text,base model name,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,1512,1,39,Sierra | F150 | 911,,
+src.epa_vehicles,vehicles.csv.zip,67,guzzler,guzzler,non documenté (type observé seulement),text,description non trouvée sur la page officielle,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,94.33,3,1,1,G | T | S,,
+src.epa_vehicles,vehicles.csv.zip,68,trans_dscr,trans_dscr,non documenté (type observé seulement),text,transmission descriptor; see http://www.fueleconomy.gov/feg/findacarhelp.shtml#trany,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,70.35,52,3,15,CLKUP | SIL | 2MODE CLKUP,,
+src.epa_vehicles,vehicles.csv.zip,69,tcharger,tcharger,non documenté (type observé seulement),text,"if T, this vehicle is turbocharged",https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,76.43,1,1,1,T,,
+src.epa_vehicles,vehicles.csv.zip,70,scharger,scharger,non documenté (type observé seulement),text,"if S, this vehicle is supercharged",https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,97.68,1,1,1,S,,
+src.epa_vehicles,vehicles.csv.zip,71,atvtype,atvtype,non documenté (type observé seulement),text,description non trouvée sur la page officielle,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,86.13,10,2,14,Hybrid | EV | FFV,,
+src.epa_vehicles,vehicles.csv.zip,72,fueltype2,fueltype2,non documenté (type observé seulement),text,"fuel type 2. For dual fuel vehicles, this will be the alternative fuel (e.g., E85, Electricity, CNG, LPG).  For single fuel vehicles, this field is not used",https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,96.0,4,3,11,E85 | Electricity | Natural Gas,,
+src.epa_vehicles,vehicles.csv.zip,73,rangea,rangea,non documenté (type observé seulement),text,EPA range for fuelType2,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,96.0,254,1,11,290 | 270 | 280,,
+src.epa_vehicles,vehicles.csv.zip,74,evmotor,evmotor,non documenté (type observé seulement),text,electric motor (kW),https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,92.63,635,3,51,48V Li-Ion | 288V Ni-MH | 44V Li-Ion,,
+src.epa_vehicles,vehicles.csv.zip,75,mfrcode,mfrcode,non documenté (type observé seulement),text,3-character manufacturer code,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,60.71,58,3,3,GMX | BMX | TYX,,
+src.epa_vehicles,vehicles.csv.zip,76,c240dscr,c240dscr,non documenté (type observé seulement),text,electric vehicle charger description,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,99.72,5,14,16,standard charger | 3.6 kW charger | single charger,,
+src.epa_vehicles,vehicles.csv.zip,77,charge240b,charge240b,non documenté (type observé seulement),decimal,time to charge an electric vehicle in hours at 240 V using the alternate charger,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,19,3,4,0.0 | 4.75 | 8.0,,
+src.epa_vehicles,vehicles.csv.zip,78,c240bdscr,c240bdscr,non documenté (type observé seulement),text,description non trouvée sur la page officielle,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,99.73,7,12,44,80 amp dual charger | with 72A high power charger connector op | with 48A high power charger connector op,,
+src.epa_vehicles,vehicles.csv.zip,79,createdon,createdon,non documenté (type observé seulement),text,date the vehicle record was created,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,479,28,28,Tue Jan 01 00:00:00 EST 2013 | Thu Sep 25 00:00:00 EDT 2025 | Sun Aug 25 00:00:00 EDT 2024,,
+src.epa_vehicles,vehicles.csv.zip,80,modifiedon,modifiedon,non documenté (type observé seulement),text,date the vehicle record was last modified,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,335,28,28,Tue Jan 01 00:00:00 EST 2013 | Mon Sep 26 00:00:00 EDT 2016 | Wed Apr 05 00:00:00 EDT 2017,,
+src.epa_vehicles,vehicles.csv.zip,81,startstop,startstop,non documenté (type observé seulement),flag Y/N,"vehicle has stop-start technology (Y, N, or blank for older vehicles)",https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,62.45,2,1,1,N | Y,,
+src.epa_vehicles,vehicles.csv.zip,82,phevcity,phevcity,non documenté (type observé seulement),integer,EPA composite gasoline-electricity city MPGe for plug-in hybrid vehicles,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,64,1,3,0 | 29 | 24,,
+src.epa_vehicles,vehicles.csv.zip,83,phevhwy,phevhwy,non documenté (type observé seulement),integer,EPA composite gasoline-electricity highway MPGe for plug-in hybrid vehicles,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,57,1,2,0 | 38 | 27,,
+src.epa_vehicles,vehicles.csv.zip,84,phevcomb,phevcomb,non documenté (type observé seulement),integer,EPA composite gasoline-electricity combined city-highway MPGe for plug-in hybrid vehicles,https://www.fueleconomy.gov/feg/ws/index.shtml#vehicle,50744,0.0,61,1,3,0 | 25 | 28,,
+src.vpic_makes,makes.json,1,make_id,make_id,JSON,integer,,https://vpic.nhtsa.dot.gov/api/,12473,0.0,12473,3,5,2571 | 3542 | 3226,,oui
+src.vpic_makes,makes.json,2,make_name,make_name,JSON,text,,https://vpic.nhtsa.dot.gov/api/,12473,0.0,12473,1,72,GRA-TER INDUSTRIES INC | TATE'S CUSTOMIZATIONS | INLAND VENTURE,,oui
+src.vpic_variables,variables.json,1,datatype,datatype,JSON,text,,https://vpic.nhtsa.dot.gov/api/,145,0.0,4,3,7,lookup | int | string,,
+src.vpic_variables,variables.json,2,description,description,JSON,text,,https://vpic.nhtsa.dot.gov/api/,145,0.0,145,17,1474,<p>Engine brake is the horsepower (hp) a | <p>Gross vehicle weight rating (GVWR) is | <p>Gross combination weight rating (GCWR,,
+src.vpic_variables,variables.json,3,groupname,groupname,JSON,text,,https://vpic.nhtsa.dot.gov/api/,145,4.14,26,6,49,Engine | General | Mechanical/Battery,,
+src.vpic_variables,variables.json,4,id,id,JSON,integer,,https://vpic.nhtsa.dot.gov/api/,145,0.0,145,1,3,75 | 96 | 173,,oui
+src.vpic_variables,variables.json,5,name,name,JSON,text,,https://vpic.nhtsa.dot.gov/api/,145,0.0,145,4,79,Engine Model | SAE Automation Level From | NCSA Note,,oui
+vpic.abs,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.abs,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.adaptivecruisecontrol,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.adaptivecruisecontrol,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.adaptivedrivingbeam,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.adaptivedrivingbeam,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.airbaglocations,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,6,,,,,,non,oui
+vpic.airbaglocations,vPICList_lite_2026_11.backup,2,name,name,character varying(50),character varying(50),,catalogue PostgreSQL de la restauration locale,6,,,,,,non,
+vpic.airbaglocfront,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,2,,,,,,non,oui
+vpic.airbaglocfront,vPICList_lite_2026_11.backup,2,name,name,character varying(50),character varying(50),,catalogue PostgreSQL de la restauration locale,2,,,,,,non,
+vpic.airbaglocknee,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.airbaglocknee,vPICList_lite_2026_11.backup,2,name,name,character varying(50),character varying(50),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.autobrake,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.autobrake,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.automaticpedestrainalertingsound,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.automaticpedestrainalertingsound,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.autoreversesystem,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.autoreversesystem,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.axleconfiguration,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,5,,,,,,non,oui
+vpic.axleconfiguration,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,5,,,,,,non,
+vpic.batterytype,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,9,,,,,,non,oui
+vpic.batterytype,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,9,,,,,,non,
+vpic.bedtype,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,4,,,,,,non,oui
+vpic.bedtype,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,4,,,,,,non,
+vpic.blindspotintervention,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.blindspotintervention,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.blindspotmonitoring,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.blindspotmonitoring,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.bodycab,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,12,,,,,,non,oui
+vpic.bodycab,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,12,,,,,,non,
+vpic.bodystyle,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,71,,,,,,non,oui
+vpic.bodystyle,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,71,,,,,,non,
+vpic.brakesystem,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,5,,,,,,non,oui
+vpic.brakesystem,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,5,,,,,,non,
+vpic.busfloorconfigtype,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,4,,,,,,non,oui
+vpic.busfloorconfigtype,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,4,,,,,,non,
+vpic.bustype,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,7,,,,,,non,oui
+vpic.bustype,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,7,,,,,,non,
+vpic.can_aacn,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.can_aacn,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.chargerlevel,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.chargerlevel,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.combinedbrakingsystem,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.combinedbrakingsystem,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.conversion,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,6,,,,,,non,oui
+vpic.conversion,vPICList_lite_2026_11.backup,2,fromelementid,fromelementid,integer,integer,,catalogue PostgreSQL de la restauration locale,6,,,,,,non,
+vpic.conversion,vPICList_lite_2026_11.backup,3,toelementid,toelementid,integer,integer,,catalogue PostgreSQL de la restauration locale,6,,,,,,non,
+vpic.conversion,vPICList_lite_2026_11.backup,4,formula,formula,character varying(1000),character varying(1000),,catalogue PostgreSQL de la restauration locale,6,,,,,,non,
+vpic.coolingtype,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,2,,,,,,non,oui
+vpic.coolingtype,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,2,,,,,,non,
+vpic.country,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,199,,,,,,non,oui
+vpic.country,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,199,,,,,,non,
+vpic.country,vPICList_lite_2026_11.backup,3,displayorder,displayorder,integer,integer,,catalogue PostgreSQL de la restauration locale,199,,,,,,oui,
+vpic.custommotorcycletype,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,21,,,,,,non,oui
+vpic.custommotorcycletype,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,21,,,,,,non,
+vpic.daytimerunninglight,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.daytimerunninglight,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.decodingoutput,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,0,,,,,,non,oui
+vpic.decodingoutput,vPICList_lite_2026_11.backup,2,addedon,addedon,timestamp without time zone,timestamp without time zone,,catalogue PostgreSQL de la restauration locale,0,,,,,,non,
+vpic.decodingoutput,vPICList_lite_2026_11.backup,3,groupname,groupname,character varying(100),character varying(100),,catalogue PostgreSQL de la restauration locale,0,,,,,,oui,
+vpic.decodingoutput,vPICList_lite_2026_11.backup,4,variable,variable,character varying(100),character varying(100),,catalogue PostgreSQL de la restauration locale,0,,,,,,oui,
+vpic.decodingoutput,vPICList_lite_2026_11.backup,5,value,value,character varying(500),character varying(500),,catalogue PostgreSQL de la restauration locale,0,,,,,,oui,
+vpic.decodingoutput,vPICList_lite_2026_11.backup,6,keys,keys,character varying(100),character varying(100),,catalogue PostgreSQL de la restauration locale,0,,,,,,oui,
+vpic.decodingoutput,vPICList_lite_2026_11.backup,7,wmiid,wmiid,integer,integer,,catalogue PostgreSQL de la restauration locale,0,,,,,,oui,
+vpic.decodingoutput,vPICList_lite_2026_11.backup,8,patternid,patternid,integer,integer,,catalogue PostgreSQL de la restauration locale,0,,,,,,oui,
+vpic.decodingoutput,vPICList_lite_2026_11.backup,9,vinschemaid,vinschemaid,integer,integer,,catalogue PostgreSQL de la restauration locale,0,,,,,,oui,
+vpic.decodingoutput,vPICList_lite_2026_11.backup,10,elementid,elementid,integer,integer,,catalogue PostgreSQL de la restauration locale,0,,,,,,oui,
+vpic.decodingoutput,vPICList_lite_2026_11.backup,11,attributeid,attributeid,character varying(500),character varying(500),,catalogue PostgreSQL de la restauration locale,0,,,,,,oui,
+vpic.decodingoutput,vPICList_lite_2026_11.backup,12,createdon,createdon,timestamp without time zone,timestamp without time zone,,catalogue PostgreSQL de la restauration locale,0,,,,,,oui,
+vpic.decodingoutput,vPICList_lite_2026_11.backup,13,code,code,character varying(50),character varying(50),,catalogue PostgreSQL de la restauration locale,0,,,,,,oui,
+vpic.decodingoutput,vPICList_lite_2026_11.backup,14,datatype,datatype,character varying(50),character varying(50),,catalogue PostgreSQL de la restauration locale,0,,,,,,oui,
+vpic.decodingoutput,vPICList_lite_2026_11.backup,15,decode,decode,character varying(50),character varying(50),,catalogue PostgreSQL de la restauration locale,0,,,,,,oui,
+vpic.decodingoutput,vPICList_lite_2026_11.backup,16,source,source,character varying(50),character varying(50),,catalogue PostgreSQL de la restauration locale,0,,,,,,oui,
+vpic.defaultvalue,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,186,,,,,,non,oui
+vpic.defaultvalue,vPICList_lite_2026_11.backup,2,elementid,elementid,integer,integer,,catalogue PostgreSQL de la restauration locale,186,,,,,,non,
+vpic.defaultvalue,vPICList_lite_2026_11.backup,3,vehicletypeid,vehicletypeid,integer,integer,,catalogue PostgreSQL de la restauration locale,186,,,,,,non,
+vpic.defaultvalue,vPICList_lite_2026_11.backup,4,defaultvalue,defaultvalue,character varying(500),character varying(500),,catalogue PostgreSQL de la restauration locale,186,,,,,,oui,
+vpic.defaultvalue,vPICList_lite_2026_11.backup,5,createdon,createdon,timestamp without time zone,timestamp without time zone,,catalogue PostgreSQL de la restauration locale,186,,,,,,oui,
+vpic.defaultvalue,vPICList_lite_2026_11.backup,6,updatedon,updatedon,timestamp without time zone,timestamp without time zone,,catalogue PostgreSQL de la restauration locale,186,,,,,,oui,
+vpic.defs_body,vPICList_lite_2026_11.backup,1,id,id,smallint,smallint,,catalogue PostgreSQL de la restauration locale,150,,,,,,non,oui
+vpic.defs_body,vPICList_lite_2026_11.backup,2,def,def,character varying(500),character varying(500),,catalogue PostgreSQL de la restauration locale,150,,,,,,oui,
+vpic.defs_body,vPICList_lite_2026_11.backup,3,body_type,body_type,character varying(2),character varying(2),,catalogue PostgreSQL de la restauration locale,150,,,,,,oui,
+vpic.defs_body,vPICList_lite_2026_11.backup,4,from_year,from_year,smallint,smallint,,catalogue PostgreSQL de la restauration locale,150,,,,,,non,oui
+vpic.defs_body,vPICList_lite_2026_11.backup,5,to_year,to_year,smallint,smallint,,catalogue PostgreSQL de la restauration locale,150,,,,,,oui,
+vpic.defs_body,vPICList_lite_2026_11.backup,6,mode,mode,smallint,smallint,,catalogue PostgreSQL de la restauration locale,150,,,,,,non,oui
+vpic.defs_make,vPICList_lite_2026_11.backup,1,id,id,smallint,smallint,,catalogue PostgreSQL de la restauration locale,110,,,,,,non,oui
+vpic.defs_make,vPICList_lite_2026_11.backup,2,def,def,character varying(35),character varying(35),,catalogue PostgreSQL de la restauration locale,110,,,,,,oui,
+vpic.defs_make,vPICList_lite_2026_11.backup,3,ncic_code,ncic_code,character varying(10),character varying(10),,catalogue PostgreSQL de la restauration locale,110,,,,,,oui,
+vpic.defs_make,vPICList_lite_2026_11.backup,4,make_type,make_type,character varying(1),character varying(1),,catalogue PostgreSQL de la restauration locale,110,,,,,,oui,
+vpic.defs_make,vPICList_lite_2026_11.backup,5,from_year,from_year,smallint,smallint,,catalogue PostgreSQL de la restauration locale,110,,,,,,non,oui
+vpic.defs_make,vPICList_lite_2026_11.backup,6,to_year,to_year,smallint,smallint,,catalogue PostgreSQL de la restauration locale,110,,,,,,oui,
+vpic.defs_make,vPICList_lite_2026_11.backup,7,mode,mode,smallint,smallint,,catalogue PostgreSQL de la restauration locale,110,,,,,,non,
+vpic.defs_model,vPICList_lite_2026_11.backup,1,make,make,smallint,smallint,,catalogue PostgreSQL de la restauration locale,2146,,,,,,non,oui
+vpic.defs_model,vPICList_lite_2026_11.backup,2,id,id,smallint,smallint,,catalogue PostgreSQL de la restauration locale,2146,,,,,,non,oui
+vpic.defs_model,vPICList_lite_2026_11.backup,3,def,def,character varying(300),character varying(300),,catalogue PostgreSQL de la restauration locale,2146,,,,,,oui,
+vpic.defs_model,vPICList_lite_2026_11.backup,4,model_type,model_type,character varying(2),character varying(2),,catalogue PostgreSQL de la restauration locale,2146,,,,,,oui,
+vpic.defs_model,vPICList_lite_2026_11.backup,5,includes,includes,character varying,character varying,,catalogue PostgreSQL de la restauration locale,2146,,,,,,oui,
+vpic.defs_model,vPICList_lite_2026_11.backup,6,from_year,from_year,smallint,smallint,,catalogue PostgreSQL de la restauration locale,2146,,,,,,non,oui
+vpic.defs_model,vPICList_lite_2026_11.backup,7,to_year,to_year,smallint,smallint,,catalogue PostgreSQL de la restauration locale,2146,,,,,,oui,
+vpic.defs_model,vPICList_lite_2026_11.backup,8,mode,mode,smallint,smallint,,catalogue PostgreSQL de la restauration locale,2146,,,,,,non,oui
+vpic.destinationmarket,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,35,,,,,,non,oui
+vpic.destinationmarket,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,35,,,,,,non,
+vpic.drivetype,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,23,,,,,,non,oui
+vpic.drivetype,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,23,,,,,,non,
+vpic.dynamicbrakesupport,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.dynamicbrakesupport,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.ecs,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.ecs,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.edr,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.edr,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.electrificationlevel,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,6,,,,,,non,oui
+vpic.electrificationlevel,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,6,,,,,,non,
+vpic.element,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,161,,,,,,non,oui
+vpic.element,vPICList_lite_2026_11.backup,2,name,name,character varying(100),character varying(100),,catalogue PostgreSQL de la restauration locale,161,,,,,,non,
+vpic.element,vPICList_lite_2026_11.backup,3,code,code,character varying(50),character varying(50),,catalogue PostgreSQL de la restauration locale,161,,,,,,oui,
+vpic.element,vPICList_lite_2026_11.backup,4,lookuptable,lookuptable,character varying(50),character varying(50),,catalogue PostgreSQL de la restauration locale,161,,,,,,oui,
+vpic.element,vPICList_lite_2026_11.backup,5,description,description,character varying,character varying,,catalogue PostgreSQL de la restauration locale,161,,,,,,oui,
+vpic.element,vPICList_lite_2026_11.backup,6,isprivate,isprivate,boolean,boolean,,catalogue PostgreSQL de la restauration locale,161,,,,,,oui,
+vpic.element,vPICList_lite_2026_11.backup,7,groupname,groupname,character varying(100),character varying(100),,catalogue PostgreSQL de la restauration locale,161,,,,,,oui,
+vpic.element,vPICList_lite_2026_11.backup,8,datatype,datatype,character varying(50),character varying(50),,catalogue PostgreSQL de la restauration locale,161,,,,,,oui,
+vpic.element,vPICList_lite_2026_11.backup,9,minallowedvalue,minallowedvalue,integer,integer,,catalogue PostgreSQL de la restauration locale,161,,,,,,oui,
+vpic.element,vPICList_lite_2026_11.backup,10,maxallowedvalue,maxallowedvalue,integer,integer,,catalogue PostgreSQL de la restauration locale,161,,,,,,oui,
+vpic.element,vPICList_lite_2026_11.backup,11,isqs,isqs,boolean,boolean,,catalogue PostgreSQL de la restauration locale,161,,,,,,oui,
+vpic.element,vPICList_lite_2026_11.backup,12,decode,decode,character varying(50),character varying(50),,catalogue PostgreSQL de la restauration locale,161,,,,,,oui,
+vpic.element,vPICList_lite_2026_11.backup,13,weight,weight,integer,integer,,catalogue PostgreSQL de la restauration locale,161,,,,,,oui,
+vpic.engineconfiguration,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,5,,,,,,non,oui
+vpic.engineconfiguration,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,5,,,,,,non,
+vpic.enginemodel,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,346,,,,,,non,oui
+vpic.enginemodel,vPICList_lite_2026_11.backup,2,name,name,character varying(500),character varying(500),,catalogue PostgreSQL de la restauration locale,346,,,,,,non,
+vpic.enginemodel,vPICList_lite_2026_11.backup,3,description,description,character varying(500),character varying(500),,catalogue PostgreSQL de la restauration locale,346,,,,,,oui,
+vpic.enginemodelpattern,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,2510,,,,,,non,oui
+vpic.enginemodelpattern,vPICList_lite_2026_11.backup,2,enginemodelid,enginemodelid,integer,integer,,catalogue PostgreSQL de la restauration locale,2510,,,,,,non,
+vpic.enginemodelpattern,vPICList_lite_2026_11.backup,3,elementid,elementid,integer,integer,,catalogue PostgreSQL de la restauration locale,2510,,,,,,non,
+vpic.enginemodelpattern,vPICList_lite_2026_11.backup,4,attributeid,attributeid,character varying(500),character varying(500),,catalogue PostgreSQL de la restauration locale,2510,,,,,,non,
+vpic.enginemodelpattern,vPICList_lite_2026_11.backup,5,createdon,createdon,timestamp without time zone,timestamp without time zone,,catalogue PostgreSQL de la restauration locale,2510,,,,,,oui,
+vpic.enginemodelpattern,vPICList_lite_2026_11.backup,6,updatedon,updatedon,timestamp without time zone,timestamp without time zone,,catalogue PostgreSQL de la restauration locale,2510,,,,,,oui,
+vpic.entertainmentsystem,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,2,,,,,,non,oui
+vpic.entertainmentsystem,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,2,,,,,,non,
+vpic.errorcode,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,15,,,,,,non,oui
+vpic.errorcode,vPICList_lite_2026_11.backup,2,name,name,character varying(500),character varying(500),,catalogue PostgreSQL de la restauration locale,15,,,,,,non,
+vpic.errorcode,vPICList_lite_2026_11.backup,3,additionalerrortext,additionalerrortext,character varying(500),character varying(500),,catalogue PostgreSQL de la restauration locale,15,,,,,,oui,
+vpic.errorcode,vPICList_lite_2026_11.backup,4,weight,weight,integer,integer,,catalogue PostgreSQL de la restauration locale,15,,,,,,oui,
+vpic.evdriveunit,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,4,,,,,,non,oui
+vpic.evdriveunit,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,4,,,,,,non,
+vpic.forwardcollisionwarning,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.forwardcollisionwarning,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.fueldeliverytype,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,9,,,,,,non,oui
+vpic.fueldeliverytype,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,9,,,,,,non,
+vpic.fueltankmaterial,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,6,,,,,,non,oui
+vpic.fueltankmaterial,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,6,,,,,,non,
+vpic.fueltanktype,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,4,,,,,,non,oui
+vpic.fueltanktype,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,4,,,,,,non,
+vpic.fueltype,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,14,,,,,,non,oui
+vpic.fueltype,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,14,,,,,,non,
+vpic.grossvehicleweightrating,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,16,,,,,,non,oui
+vpic.grossvehicleweightrating,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,16,,,,,,non,
+vpic.grossvehicleweightrating,vPICList_lite_2026_11.backup,3,sortorder,sortorder,integer,integer,,catalogue PostgreSQL de la restauration locale,16,,,,,,oui,
+vpic.grossvehicleweightrating,vPICList_lite_2026_11.backup,4,minrangeweight,minrangeweight,integer,integer,,catalogue PostgreSQL de la restauration locale,16,,,,,,oui,
+vpic.grossvehicleweightrating,vPICList_lite_2026_11.backup,5,maxrangeweight,maxrangeweight,integer,integer,,catalogue PostgreSQL de la restauration locale,16,,,,,,oui,
+vpic.keylessignition,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.keylessignition,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.lanecenteringassistance,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.lanecenteringassistance,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.lanedeparturewarning,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.lanedeparturewarning,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.lanekeepsystem,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.lanekeepsystem,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.lowerbeamheadlamplightsource,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,16,,,,,,non,oui
+vpic.lowerbeamheadlamplightsource,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,16,,,,,,non,
+vpic.make,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,12426,,,,,,non,oui
+vpic.make,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,12426,,,,,,non,
+vpic.make,vPICList_lite_2026_11.backup,3,createdon,createdon,timestamp without time zone,timestamp without time zone,,catalogue PostgreSQL de la restauration locale,12426,,,,,,oui,
+vpic.make,vPICList_lite_2026_11.backup,4,updatedon,updatedon,timestamp without time zone,timestamp without time zone,,catalogue PostgreSQL de la restauration locale,12426,,,,,,oui,
+vpic.make_model,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,32444,,,,,,non,oui
+vpic.make_model,vPICList_lite_2026_11.backup,2,makeid,makeid,integer,integer,,catalogue PostgreSQL de la restauration locale,32444,,,,,,non,
+vpic.make_model,vPICList_lite_2026_11.backup,3,modelid,modelid,integer,integer,,catalogue PostgreSQL de la restauration locale,32444,,,,,,non,
+vpic.make_model,vPICList_lite_2026_11.backup,4,createdon,createdon,timestamp without time zone,timestamp without time zone,,catalogue PostgreSQL de la restauration locale,32444,,,,,,oui,
+vpic.make_model,vPICList_lite_2026_11.backup,5,updatedon,updatedon,timestamp without time zone,timestamp without time zone,,catalogue PostgreSQL de la restauration locale,32444,,,,,,oui,
+vpic.manufacturer,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,23203,,,,,,non,oui
+vpic.manufacturer,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,23203,,,,,,non,
+vpic.manufacturer_make,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,13125,,,,,,non,oui
+vpic.manufacturer_make,vPICList_lite_2026_11.backup,2,manufacturerid,manufacturerid,integer,integer,,catalogue PostgreSQL de la restauration locale,13125,,,,,,non,
+vpic.manufacturer_make,vPICList_lite_2026_11.backup,3,makeid,makeid,integer,integer,,catalogue PostgreSQL de la restauration locale,13125,,,,,,non,
+vpic.model,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,32444,,,,,,non,oui
+vpic.model,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,32444,,,,,,non,
+vpic.model,vPICList_lite_2026_11.backup,3,createdon,createdon,timestamp without time zone,timestamp without time zone,,catalogue PostgreSQL de la restauration locale,32444,,,,,,oui,
+vpic.model,vPICList_lite_2026_11.backup,4,updatedon,updatedon,timestamp without time zone,timestamp without time zone,,catalogue PostgreSQL de la restauration locale,32444,,,,,,oui,
+vpic.motorcyclechassistype,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,4,,,,,,non,oui
+vpic.motorcyclechassistype,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,4,,,,,,non,
+vpic.motorcyclesuspensiontype,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,4,,,,,,non,oui
+vpic.motorcyclesuspensiontype,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,4,,,,,,non,
+vpic.nonlanduse,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.nonlanduse,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.parkassist,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.parkassist,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.pattern,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,1685489,,,,,,non,oui
+vpic.pattern,vPICList_lite_2026_11.backup,2,vinschemaid,vinschemaid,integer,integer,,catalogue PostgreSQL de la restauration locale,1685489,,,,,,non,
+vpic.pattern,vPICList_lite_2026_11.backup,3,keys,keys,character varying(50),character varying(50),,catalogue PostgreSQL de la restauration locale,1685489,,,,,,non,
+vpic.pattern,vPICList_lite_2026_11.backup,4,elementid,elementid,integer,integer,,catalogue PostgreSQL de la restauration locale,1685489,,,,,,non,
+vpic.pattern,vPICList_lite_2026_11.backup,5,attributeid,attributeid,character varying(500),character varying(500),,catalogue PostgreSQL de la restauration locale,1685489,,,,,,non,
+vpic.pattern,vPICList_lite_2026_11.backup,6,createdon,createdon,timestamp without time zone,timestamp without time zone,,catalogue PostgreSQL de la restauration locale,1685489,,,,,,oui,
+vpic.pattern,vPICList_lite_2026_11.backup,7,updatedon,updatedon,timestamp without time zone,timestamp without time zone,,catalogue PostgreSQL de la restauration locale,1685489,,,,,,oui,
+vpic.pattern,vPICList_lite_2026_11.backup,8,keys_regex,keys_regex,text,text,,catalogue PostgreSQL de la restauration locale,1685489,,,,,,oui,
+vpic.pedestrianautomaticemergencybraking,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.pedestrianautomaticemergencybraking,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.pretensioner,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,2,,,,,,non,oui
+vpic.pretensioner,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,2,,,,,,non,
+vpic.rearautomaticemergencybraking,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.rearautomaticemergencybraking,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.rearcrosstrafficalert,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.rearcrosstrafficalert,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.rearvisibilitycamera,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.rearvisibilitycamera,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.seatbeltsall,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.seatbeltsall,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.semiautomaticheadlampbeamswitching,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.semiautomaticheadlampbeamswitching,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.steering,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,2,,,,,,non,oui
+vpic.steering,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,2,,,,,,non,
+vpic.tpms,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,2,,,,,,non,oui
+vpic.tpms,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,2,,,,,,non,
+vpic.tractioncontrol,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.tractioncontrol,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.trailerbodytype,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,29,,,,,,non,oui
+vpic.trailerbodytype,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,29,,,,,,non,
+vpic.trailertype,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,9,,,,,,non,oui
+vpic.trailertype,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,9,,,,,,non,
+vpic.transmission,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,12,,,,,,non,oui
+vpic.transmission,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,12,,,,,,non,
+vpic.turbo,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,2,,,,,,non,oui
+vpic.turbo,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,2,,,,,,non,
+vpic.valvetraindesign,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,4,,,,,,non,oui
+vpic.valvetraindesign,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,4,,,,,,non,
+vpic.vehiclespecpattern,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,232703,,,,,,non,oui
+vpic.vehiclespecpattern,vPICList_lite_2026_11.backup,2,vspecschemapatternid,vspecschemapatternid,integer,integer,,catalogue PostgreSQL de la restauration locale,232703,,,,,,non,
+vpic.vehiclespecpattern,vPICList_lite_2026_11.backup,3,iskey,iskey,boolean,boolean,,catalogue PostgreSQL de la restauration locale,232703,,,,,,non,
+vpic.vehiclespecpattern,vPICList_lite_2026_11.backup,4,elementid,elementid,integer,integer,,catalogue PostgreSQL de la restauration locale,232703,,,,,,non,
+vpic.vehiclespecpattern,vPICList_lite_2026_11.backup,5,attributeid,attributeid,character varying(500),character varying(500),,catalogue PostgreSQL de la restauration locale,232703,,,,,,non,
+vpic.vehiclespecpattern,vPICList_lite_2026_11.backup,6,createdon,createdon,timestamp without time zone,timestamp without time zone,,catalogue PostgreSQL de la restauration locale,232703,,,,,,oui,
+vpic.vehiclespecpattern,vPICList_lite_2026_11.backup,7,updatedon,updatedon,timestamp without time zone,timestamp without time zone,,catalogue PostgreSQL de la restauration locale,232703,,,,,,oui,
+vpic.vehiclespecschema,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,6639,,,,,,non,oui
+vpic.vehiclespecschema,vPICList_lite_2026_11.backup,2,makeid,makeid,integer,integer,,catalogue PostgreSQL de la restauration locale,6639,,,,,,non,
+vpic.vehiclespecschema,vPICList_lite_2026_11.backup,3,createdon,createdon,timestamp without time zone,timestamp without time zone,,catalogue PostgreSQL de la restauration locale,6639,,,,,,non,
+vpic.vehiclespecschema,vPICList_lite_2026_11.backup,4,updatedon,updatedon,timestamp without time zone,timestamp without time zone,,catalogue PostgreSQL de la restauration locale,6639,,,,,,oui,
+vpic.vehiclespecschema,vPICList_lite_2026_11.backup,5,vehicletypeid,vehicletypeid,integer,integer,,catalogue PostgreSQL de la restauration locale,6639,,,,,,oui,
+vpic.vehiclespecschema,vPICList_lite_2026_11.backup,6,sourcedate,sourcedate,timestamp without time zone,timestamp without time zone,,catalogue PostgreSQL de la restauration locale,6639,,,,,,oui,
+vpic.vehiclespecschema,vPICList_lite_2026_11.backup,7,tobeqced,tobeqced,boolean,boolean,,catalogue PostgreSQL de la restauration locale,6639,,,,,,oui,
+vpic.vehiclespecschema_model,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,7531,,,,,,non,oui
+vpic.vehiclespecschema_model,vPICList_lite_2026_11.backup,2,vehiclespecschemaid,vehiclespecschemaid,integer,integer,,catalogue PostgreSQL de la restauration locale,7531,,,,,,non,
+vpic.vehiclespecschema_model,vPICList_lite_2026_11.backup,3,modelid,modelid,integer,integer,,catalogue PostgreSQL de la restauration locale,7531,,,,,,non,
+vpic.vehiclespecschema_year,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,12367,,,,,,non,oui
+vpic.vehiclespecschema_year,vPICList_lite_2026_11.backup,2,vehiclespecschemaid,vehiclespecschemaid,integer,integer,,catalogue PostgreSQL de la restauration locale,12367,,,,,,non,
+vpic.vehiclespecschema_year,vPICList_lite_2026_11.backup,3,year,year,integer,integer,,catalogue PostgreSQL de la restauration locale,12367,,,,,,non,
+vpic.vehicletype,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,9,,,,,,non,oui
+vpic.vehicletype,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,9,,,,,,non,
+vpic.vehicletype,vPICList_lite_2026_11.backup,3,displayorder,displayorder,integer,integer,,catalogue PostgreSQL de la restauration locale,9,,,,,,oui,
+vpic.vehicletype,vPICList_lite_2026_11.backup,4,formtype,formtype,integer,integer,,catalogue PostgreSQL de la restauration locale,9,,,,,,oui,
+vpic.vehicletype,vPICList_lite_2026_11.backup,5,description,description,character varying(4000),character varying(4000),,catalogue PostgreSQL de la restauration locale,9,,,,,,oui,
+vpic.vehicletype,vPICList_lite_2026_11.backup,6,includeinequipplant,includeinequipplant,boolean,boolean,,catalogue PostgreSQL de la restauration locale,9,,,,,,oui,
+vpic.vindescriptor,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,69,,,,,,non,oui
+vpic.vindescriptor,vPICList_lite_2026_11.backup,2,descriptor,descriptor,character varying(17),character varying(17),,catalogue PostgreSQL de la restauration locale,69,,,,,,non,
+vpic.vindescriptor,vPICList_lite_2026_11.backup,3,modelyear,modelyear,integer,integer,,catalogue PostgreSQL de la restauration locale,69,,,,,,non,
+vpic.vindescriptor,vPICList_lite_2026_11.backup,4,createdon,createdon,timestamp without time zone,timestamp without time zone,,catalogue PostgreSQL de la restauration locale,69,,,,,,oui,
+vpic.vindescriptor,vPICList_lite_2026_11.backup,5,updatedon,updatedon,timestamp without time zone,timestamp without time zone,,catalogue PostgreSQL de la restauration locale,69,,,,,,oui,
+vpic.vinexception,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,18806,,,,,,non,oui
+vpic.vinexception,vPICList_lite_2026_11.backup,2,vin,vin,character varying(17),character varying(17),,catalogue PostgreSQL de la restauration locale,18806,,,,,,non,
+vpic.vinexception,vPICList_lite_2026_11.backup,3,checkdigit,checkdigit,boolean,boolean,,catalogue PostgreSQL de la restauration locale,18806,,,,,,non,
+vpic.vinexception,vPICList_lite_2026_11.backup,4,createdon,createdon,timestamp without time zone,timestamp without time zone,,catalogue PostgreSQL de la restauration locale,18806,,,,,,oui,
+vpic.vinexception,vPICList_lite_2026_11.backup,5,updatedon,updatedon,timestamp without time zone,timestamp without time zone,,catalogue PostgreSQL de la restauration locale,18806,,,,,,oui,
+vpic.vinschema,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,25374,,,,,,non,oui
+vpic.vinschema,vPICList_lite_2026_11.backup,2,name,name,character varying(255),character varying(255),,catalogue PostgreSQL de la restauration locale,25374,,,,,,non,
+vpic.vinschema,vPICList_lite_2026_11.backup,3,sourcewmi,sourcewmi,character varying(6),character varying(6),,catalogue PostgreSQL de la restauration locale,25374,,,,,,oui,
+vpic.vinschema,vPICList_lite_2026_11.backup,4,createdon,createdon,timestamp without time zone,timestamp without time zone,,catalogue PostgreSQL de la restauration locale,25374,,,,,,oui,
+vpic.vinschema,vPICList_lite_2026_11.backup,5,updatedon,updatedon,timestamp without time zone,timestamp without time zone,,catalogue PostgreSQL de la restauration locale,25374,,,,,,oui,
+vpic.vinschema,vPICList_lite_2026_11.backup,6,tobeqced,tobeqced,boolean,boolean,,catalogue PostgreSQL de la restauration locale,25374,,,,,,oui,
+vpic.vspecschemapattern,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,17774,,,,,,non,oui
+vpic.vspecschemapattern,vPICList_lite_2026_11.backup,2,schemaid,schemaid,integer,integer,,catalogue PostgreSQL de la restauration locale,17774,,,,,,non,
+vpic.wheelbasetype,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,6,,,,,,non,oui
+vpic.wheelbasetype,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,6,,,,,,non,
+vpic.wheeliemitigation,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,3,,,,,,non,oui
+vpic.wheeliemitigation,vPICList_lite_2026_11.backup,2,name,name,character varying(250),character varying(250),,catalogue PostgreSQL de la restauration locale,3,,,,,,non,
+vpic.wmi,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,13048,,,,,,non,oui
+vpic.wmi,vPICList_lite_2026_11.backup,2,wmi,wmi,character varying(6),character varying(6),,catalogue PostgreSQL de la restauration locale,13048,,,,,,non,
+vpic.wmi,vPICList_lite_2026_11.backup,3,manufacturerid,manufacturerid,integer,integer,,catalogue PostgreSQL de la restauration locale,13048,,,,,,oui,
+vpic.wmi,vPICList_lite_2026_11.backup,4,makeid,makeid,integer,integer,,catalogue PostgreSQL de la restauration locale,13048,,,,,,oui,
+vpic.wmi,vPICList_lite_2026_11.backup,5,vehicletypeid,vehicletypeid,integer,integer,,catalogue PostgreSQL de la restauration locale,13048,,,,,,oui,
+vpic.wmi,vPICList_lite_2026_11.backup,6,createdon,createdon,timestamp without time zone,timestamp without time zone,,catalogue PostgreSQL de la restauration locale,13048,,,,,,oui,
+vpic.wmi,vPICList_lite_2026_11.backup,7,updatedon,updatedon,timestamp without time zone,timestamp without time zone,,catalogue PostgreSQL de la restauration locale,13048,,,,,,oui,
+vpic.wmi,vPICList_lite_2026_11.backup,8,countryid,countryid,integer,integer,,catalogue PostgreSQL de la restauration locale,13048,,,,,,oui,
+vpic.wmi,vPICList_lite_2026_11.backup,9,publicavailabilitydate,publicavailabilitydate,timestamp without time zone,timestamp without time zone,,catalogue PostgreSQL de la restauration locale,13048,,,,,,oui,
+vpic.wmi,vPICList_lite_2026_11.backup,10,trucktypeid,trucktypeid,integer,integer,,catalogue PostgreSQL de la restauration locale,13048,,,,,,oui,
+vpic.wmi,vPICList_lite_2026_11.backup,11,processedon,processedon,timestamp without time zone,timestamp without time zone,,catalogue PostgreSQL de la restauration locale,13048,,,,,,oui,
+vpic.wmi,vPICList_lite_2026_11.backup,12,noncompliant,noncompliant,boolean,boolean,,catalogue PostgreSQL de la restauration locale,13048,,,,,,oui,
+vpic.wmi,vPICList_lite_2026_11.backup,13,noncompliantsetbyovsc,noncompliantsetbyovsc,boolean,boolean,,catalogue PostgreSQL de la restauration locale,13048,,,,,,oui,
+vpic.wmi_make,vPICList_lite_2026_11.backup,1,wmiid,wmiid,integer,integer,,catalogue PostgreSQL de la restauration locale,14237,,,,,,non,oui
+vpic.wmi_make,vPICList_lite_2026_11.backup,2,makeid,makeid,integer,integer,,catalogue PostgreSQL de la restauration locale,14237,,,,,,non,oui
+vpic.wmi_vinschema,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,41885,,,,,,non,oui
+vpic.wmi_vinschema,vPICList_lite_2026_11.backup,2,wmiid,wmiid,integer,integer,,catalogue PostgreSQL de la restauration locale,41885,,,,,,non,
+vpic.wmi_vinschema,vPICList_lite_2026_11.backup,3,vinschemaid,vinschemaid,integer,integer,,catalogue PostgreSQL de la restauration locale,41885,,,,,,non,
+vpic.wmi_vinschema,vPICList_lite_2026_11.backup,4,yearfrom,yearfrom,integer,integer,,catalogue PostgreSQL de la restauration locale,41885,,,,,,non,
+vpic.wmi_vinschema,vPICList_lite_2026_11.backup,5,yearto,yearto,integer,integer,,catalogue PostgreSQL de la restauration locale,41885,,,,,,oui,
+vpic.wmi_vinschema,vPICList_lite_2026_11.backup,6,orgid,orgid,integer,integer,,catalogue PostgreSQL de la restauration locale,41885,,,,,,oui,
+vpic.wmiyearvalidchars,vPICList_lite_2026_11.backup,1,id,id,integer,integer,,catalogue PostgreSQL de la restauration locale,8796274,,,,,,non,oui
+vpic.wmiyearvalidchars,vPICList_lite_2026_11.backup,2,wmi,wmi,character varying(10),character varying(10),,catalogue PostgreSQL de la restauration locale,8796274,,,,,,non,
+vpic.wmiyearvalidchars,vPICList_lite_2026_11.backup,3,year,year,integer,integer,,catalogue PostgreSQL de la restauration locale,8796274,,,,,,non,
+vpic.wmiyearvalidchars,vPICList_lite_2026_11.backup,4,position,position,integer,integer,,catalogue PostgreSQL de la restauration locale,8796274,,,,,,oui,
+vpic.wmiyearvalidchars,vPICList_lite_2026_11.backup,5,char,char,character varying(1),character varying(1),,catalogue PostgreSQL de la restauration locale,8796274,,,,,,oui,
+vpic.wmiyearvalidchars_cacheexceptions,vPICList_lite_2026_11.backup,1,WMI,WMI,ARRAY,ARRAY,,catalogue PostgreSQL de la restauration locale,0,,,,,,oui,
+vpic.wmiyearvalidchars_cacheexceptions,vPICList_lite_2026_11.backup,2,CreatedOn,CreatedOn,ARRAY,ARRAY,,catalogue PostgreSQL de la restauration locale,0,,,,,,oui,
+vpic.wmiyearvalidchars_cacheexceptions,vPICList_lite_2026_11.backup,3,Id,Id,integer,integer,,catalogue PostgreSQL de la restauration locale,0,,,,,,oui,
