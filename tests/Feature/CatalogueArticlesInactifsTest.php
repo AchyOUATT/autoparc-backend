@@ -3,8 +3,10 @@
 namespace Tests\Feature;
 
 use App\Models\Accessory;
+use App\Models\CustomerNeed;
 use App\Models\Part;
 use App\Models\User;
+use App\Services\FcmService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
@@ -143,5 +145,42 @@ class CatalogueArticlesInactifsTest extends TestCase
             ->assertOk()
             ->assertJsonPath('data.id', $this->accessoireInactif->id)
             ->assertJsonPath('data.is_active', false);
+    }
+
+    public function test_creer_un_brouillon_ne_notifie_pas_les_clients_mais_la_creation_active_reste_inchangee(): void
+    {
+        Sanctum::actingAs(User::factory()->create(['role' => 'admin', 'is_active' => true]));
+        $this->mock(FcmService::class)
+            ->shouldReceive('sendToTokens')
+            ->once();
+
+        CustomerNeed::create([
+            'type' => 'part',
+            'description' => 'Recherche une pièce',
+            'part_category_id' => $this->pieceActive->part_category_id,
+            'firebase_uid' => 'client-brouillon-test',
+        ]);
+
+        $fiche = [
+            'name' => 'Pièce de démonstration',
+            'part_category_id' => $this->pieceActive->part_category_id,
+            'condition' => 'new',
+            'selling_price' => 15000,
+            'stock_quantity' => 2,
+        ];
+        $id = $this->postJson('/api/parts', $fiche + ['is_active' => false])
+            ->assertCreated()->assertJsonPath('data.is_active', false)->json('data.id');
+
+        $this->assertContains($id, $this->identifiants('/api/parts?inactive_only=1'));
+        $this->assertDatabaseMissing('app_notifications', [
+            'recipient_id' => 'client-brouillon-test',
+            'type' => 'part_match',
+        ]);
+
+        $this->postJson('/api/parts', $fiche + ['is_active' => true])->assertCreated();
+        $this->assertDatabaseHas('app_notifications', [
+            'recipient_id' => 'client-brouillon-test',
+            'type' => 'part_match',
+        ]);
     }
 }
