@@ -108,7 +108,7 @@ class PartController extends Controller
         // le formulaire. Le chemin etait tout aussi casse ici.
         $part->refresh()->load(['category', 'manufacturer', 'oemNumbers', 'fitments']);
 
-        if ($part->owner_partner_account_id === null) {
+        if ($part->is_active && $part->owner_partner_account_id === null) {
             $this->notifyPartNeedMatch($part);
         }
 
